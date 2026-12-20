@@ -1,4 +1,5 @@
 """Generate a production release in a clean private export of the existing Next.js and API sources."""
+from mobile import enhance_home, apply
 from pathlib import Path
 import sys, json, re, shutil
 
@@ -58,13 +59,14 @@ assert 'Stripe' not in home
 assert 'id="mailboxes"' in home and 'syncProduct()' in home and 'href="/pricing"' in home
 assert 'href="/mail/login"' in home and 'href="/dashboard"' in home and 'href="/login"' in home
 assert '/billing/checkout' not in home
+home=enhance_home(home)
 # Framework route handler returns a full document so the existing URLs and hash anchors stay valid.
 (app/'page.js').rename(app/'_previous-home.jsx')
 (app/'_homepage.json').write_text(json.dumps({'body':home},ensure_ascii=False))
 (app/'route.js').write_text("""import doc from './_homepage.json';
 export const dynamic='force-dynamic';
 export function GET(){
- return new Response(doc.body,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-dakiya-ui':'workspace-v2.1'}});
+ return new Response(doc.body,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-dakiya-ui':'mobile-v3'}});
 }
 """)
 rates=app/'local-prices.json'
@@ -159,12 +161,13 @@ server=api/'src/server.js'
 s=server.read_text()
 assert "app.use('/api', requireUser, requireVerified, ...resources, webhooks," in s
 server.write_text(patch(s,"app.get('/health', (req, res) => res.json({ ok: true }));",
-    "app.get('/health', (req, res) => res.set('X-Dakiya-API','workspace-v2').json({ ok: true }));"))
+    "app.get('/health', (req, res) => res.set('X-Dakiya-API','mobile-v3').json({ ok: true }));"))
 
 mail=api/'src/routes/mail.js'
 src=mail.read_text()
 marker="webmail.get('/mail/messages',"
 assert marker in src and 'const ownMessage' in src and 'const deskBad=' not in src
 mail.write_text(src.replace(marker,(addon/'organizer.inc').read_text()+'\n'+marker,1))
+apply(web,api)
 # Leave the production configuration, auth middleware, payment providers, queue and worker untouched.
 print('Preserved application pages',len(list(app.rglob('page.js'))),'plus the root HTML handler')

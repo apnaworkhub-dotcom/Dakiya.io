@@ -1,0 +1,11 @@
+:root{--mode-bg:#fff;--mode-text:#374064;--mode-edge:#dce0f0}
+:root[data-theme=dark]{color-scheme:dark;--mode-bg:#1d2438;--mode-text:#ebeaff;--mode-edge:#38435f}
+:root body .dk-mode{display:inline-grid;place-items:center;flex:none;vertical-align:middle;position:relative;width:42px;height:42px;padding:0;margin:0;border:1px solid var(--mode-edge);border-radius:13px;background:var(--mode-bg);color:var(--mode-text);line-height:1}
+:root body .dk-mode svg{width:19px;height:19px;margin:0;pointer-events:none;display:block;color:inherit}
+.dk-mode .dk-light,.dk-mode .dk-dark,html[data-mode=light] .dk-mode .dk-system,html[data-mode=dark] .dk-mode .dk-system{display:none}
+html[data-mode=light] .dk-mode .dk-light,html[data-mode=dark] .dk-mode .dk-dark{display:block}
+:root body .dk-mode select{display:block;position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;min-height:0;max-width:100%;cursor:pointer;padding:0;font-size:16px;background:var(--mode-bg);color:var(--mode-text);border:0}
+.dk-mode option{color:var(--mode-text);background:var(--mode-bg)}
+:root body .dk-mode:hover{border-color:#8576ec}
+:root body .dk-mode:focus-within{outline:3px solid #8473f8;outline-offset:2px}
+@media(max-width:380px){:root body .dk-mode{width:38px;height:40px}}

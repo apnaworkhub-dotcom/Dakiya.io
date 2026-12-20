@@ -1,0 +1,51 @@
+html[data-theme=dark]{
+ --paper:#0d1220;--surface:#161d2e;--raised:#202a40;--line:#2a354d;--line-2:#3e4a67;
+ --ink:#f2f4ff;--ink-2:#c2cbe2;--ink-3:#a2aec9;--accent:#b9aeff;--primary:#8976ff;
+ --violet:#b7a2ff;--blue:#96beff;--green:#5fe2bc;--amber:#ffcb78;--red:#ffa5b8;
+ --soft:#2a2850;--deep:#100f22;--glow:#332c62;--grad:linear-gradient(135deg,#6251de,#7962ed);
+ background:var(--paper);color:var(--ink)
+}
+html[data-theme=dark] body{background:var(--paper);color:var(--ink)}
+html[data-theme=dark] body :is(.brand,h1,h2,h3,.label,.auth-form .label,.auth-form h1,.section-title,.panel .stats b,.plan .amount b,.dk-foot-brand){color:var(--ink)}
+html[data-theme=dark] body :is(.muted,.check,.auth-form .check,.side nav a,.site-nav .links a:not(.btn),.site-foot a,.join span,.shell table th,.site .lede,.dk-foot nav a,.pw button,.site .plan .sizes button,.shell .dk-quota .muted,.hero .lede,.page-head p,.admin-head p){color:var(--ink-2)}
+html[data-theme=dark] body .logo{stroke:#ad9fff}
+html[data-theme=dark] body .logo path:nth-child(2){stroke:var(--green)}
+html[data-theme=dark] body :is(.site,.shell .main){background:linear-gradient(145deg,#11172a,#0d1220 70%);color:var(--ink)}
+html[data-theme=dark] body :is(.panel,.card,.modal,.site-nav,.side,.site .plan,.site .news,.site .cta,.dk-chart,.dk-links a,.dk-metrics button,.dk-toolrow dialog,.auth-box,.auth-card,.auth-card .body,.auth-pop-box,.dk-queue,.auth-pop-box .body,.dk-tools select,.dk-activity p button,.dk-toolrow button,.btn,.popover,.dropdown,.menu,.dk-region select,.site .plan .sizes button,.shell.admin .side,.shell.admin .admin-head){
+ background:var(--surface);border-color:var(--line);color:var(--ink);box-shadow:none
+}
+html[data-theme=dark] body .dk-access,html[data-theme=dark] body .auth{background:radial-gradient(ellipse at 14% 55%,#28255a,transparent 56%),var(--paper)}
+html[data-theme=dark] .dk-access>header{background:#111827;border-color:var(--line)}
+html[data-theme=dark] body .auth-box{box-shadow:0 16px 60px #05091552}
+html[data-theme=dark] body :is(input.input,.site .promo input,.input,select,textarea,.code-input,.auth-form .code-input,.dk-editor textarea){color:var(--ink);background:var(--paper);border-color:var(--line-2)}
+html[data-theme=dark] body :is(input,textarea)::placeholder{color:var(--ink-3)}
+html[data-theme=dark] body :is(.toggle,.auth-switch,.auth-pop-box .auth-switch,.join,.seal,.sizes,.dk-track,.shell .meter,.shell table th,.dk-toolrow kbd,.shell pre,.shell .panel .value,.shell .tbl tbody tr:hover,.shell .dk-zero){background:var(--raised);color:var(--ink-2);border-color:var(--line)}
+html[data-theme=dark] body :is(.auth-switch button,.auth-switch a,.site .toggle button,.dk-toolrow kbd,.dk-links a,.dk-results a){color:var(--ink-2)}
+html[data-theme=dark] body :is(.site .toggle button.on,.auth-switch button.on,.auth-switch a.on,.dk-links a:hover,.dk-results a:hover,.dk-results a:first-child,.btn:hover,.shell .side nav a.on,.shell .side nav a:hover,.shell.admin .side nav a.on,.shell.admin .side nav a:hover,.shell .dk-quota .dk-util,.dk-links a:first-child){color:#d8d1ff;background:#34305c;border-color:#5b5491}
+html[data-theme=dark] body :is(.btn.primary,.site .btn.primary,.auth-form .btn.primary,.shell .btn.primary,.dk-tools button,.dk-metrics button[aria-pressed=true],.shell .dk-bill .plan .btn.primary,.shell.admin .stats>div:first-child,.shell.admin .admin-tag,.plans .sizes button.on,.site .plans .sizes button.on,.dk-mail .dk-write,.dk-mail .dk-fab){color:#fff;background:#604ce0;border-color:#7865e9}
+html[data-theme=dark] body :is(.site,.shell) .plans .sizes button.on :is(b,span){color:#fff}
+html[data-theme=dark] body .btn.primary:hover{background:#5040c2;color:white}
+html[data-theme=dark] body :is(.site .plan.hot,.shell .dk-bill .plan.hot,.shell .dk-quota,.shell.admin .admin-head){background:linear-gradient(150deg,#28264e,#171e32 72%);border-color:#6459aa}
+html[data-theme=dark] body .shell .dk-bill .plan{background-color:var(--surface);border-color:var(--line)}
+html[data-theme=dark] body .shell .dk-bill .plan.hot{border-color:#8579e6}
+html[data-theme=dark] body .shell .dk-bill .plan .btn:disabled{color:#cdc9ea;background:#2e304d;border-color:#3e4361}
+html[data-theme=dark] body :is(.site .plan.hot .amount b,.shell .dk-bill .plan.hot .amount b,.shell.admin .side .brand small){color:var(--accent);-webkit-text-fill-color:currentColor}
+html[data-theme=dark] body :is(.site .toggle button span,.site .toggle button.on span,.strength li.ok){color:var(--green)}
+html[data-theme=dark] body :is(.success,.chips span,.after li::before,.shell .dk-bill .plan .tag,.dk-mail .dk-user){color:#88ebca;background:#123f3e;border-color:#226258}
+html[data-theme=dark] body :is(.error,.notice.error,.dk-error,.dk-editor [role=alert],.btn.danger){color:#ffb3c3;background:#402135;border-color:#783647}
+html[data-theme=dark] body :is(.notice.warn,.warning){color:#ffda94;background:#403322;border-color:#755725}
+html[data-theme=dark] body .dk-axis+div line{stroke:#424e71}
+html[data-theme=dark] body .dk-draw polyline{stroke:#ab9bff}
+html[data-theme=dark] body .dk-mail{--text:var(--ink);--dim:var(--ink-2);--border:var(--line);--dk:#a698ff;background:var(--paper);color:var(--text)}
+html[data-theme=dark] body :is(.dk-shell main,.dk-row.unread){background:var(--surface)}
+html[data-theme=dark] body .dk-row{background:var(--paper)}
+html[data-theme=dark] body :is(.dk-mail header label,.dk-mail button:hover,.dk-mail a:hover,.dk-row:hover){background:var(--raised)}
+html[data-theme=dark] body :is(.dk-mail a,.dk-mail button,.dk-editor button){color:var(--ink-2)}
+html[data-theme=dark] body .dk-mail .dk-open,html[data-theme=dark] body .dk-mail .dk-brand{color:var(--ink)}
+html[data-theme=dark] body :is(.dk-mail aside [aria-current=page],.dk-mail em,.dk-row.picked){color:#dbd4ff;background:#342f5a}
+html[data-theme=dark] body .dk-mail header input{color:var(--ink)}
+html[data-theme=dark] body .dk-shell article iframe{background:#fff;color-scheme:light;border-radius:12px}
+html[data-theme=dark] body .dk-editor .btn.primary{color:white;background:#604ce0}
+html[data-theme=dark] body .dk-mail .dk-write{color:white;background:#604ce0}
+html[data-theme=dark] body .dk-mail .dk-user{color:#88ebca;background:#123f3e}
+html[data-theme=dark] body .shell.admin .stats>div:first-child :is(span,b){color:white}

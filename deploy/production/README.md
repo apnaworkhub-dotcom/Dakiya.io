@@ -15,3 +15,11 @@ The web and API images form one release. Use the original, clean private export 
 The report at GET /api/workspace/activity accepts days of 7, 30 or 90 and a channel of all, direct or broadcasts. It is restricted to the verified dashboard account. The daily UTC summaries and CSV include no addresses or message content. Sent includes delivered and reported mail. The separate delivered metric counts confirmed deliveries only. The dashboard page finder uses the current account's navigation. The sign-in form, sessions, mail login and payment endpoints remain owned by the private installation.
 
 Test activity.test.mjs in an isolated Node test directory with activity.inc, Zod 3 and PGlite installed. Run check-build.sh with NEW_WEB, PREVIOUS_WEB and REPORT set to compare routes before switching. Verify the X-Dakiya-UI header on the homepage, X-Dakiya-API on /health and the report authorization response over HTTPS.
+
+## Mobile and appearance
+
+The mobile-v3 web and API images use the same component and template hooks as the private application. The site and dashboard share the dakiya.theme preference. System is the default. Explicit choices are local to each browser. Switching to System removes the saved override. The selector is in the header on the site and in the workspace toolbar on dashboard pages.
+
+Billing uses the width available to the plan grid, with one, two or four columns. Narrow payment tables show labelled fields. The workspace footer follows page content and moves to the bottom of the viewport on short pages.
+
+The verification message branch is limited to sign-up, sign-in and password reset codes. The reusable API wrapper, custom mail, plain text, validation, rate limits and credentials stay separate. The raster mark is the existing Dakiya header vector exported at 100 pixels for mail clients. Keep web/public/dakiya-mail-v3.png with each release. Run node deploy/production/verification.test.mjs for offline checks. Test color schemes in the target mail clients as some providers apply their own colors.
