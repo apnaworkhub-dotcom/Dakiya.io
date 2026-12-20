@@ -44,6 +44,17 @@ syncProduct();
 async function refresh()""")
 home=home.replace('</head>','<link rel="icon" href="/favicon.png"></head>')
 home=re.sub(r'<form hidden class="buy".*?</form>','',home,flags=re.S)
+# Use provider-neutral checkout descriptions for all languages on this installation.
+start=home.index("const messages=")+len("const messages=")
+stop=home.index(";\nconst {currencies,",start)
+words=json.loads(home[start:stop])
+for lang,line in words.items():
+    line.pop('pay',None)
+    line['estimate']=re.split(r'(?<=\.) |(?<=।) |(?<=。)',line['estimate'])[0]
+    line['base']=re.split(r'(?<=\.) |(?<=।) |(?<=。)',line['base'])[0]
+home=home[:start]+json.dumps(words,ensure_ascii=False)+home[stop:]
+home=home.replace('Stripe confirms the final currency at checkout.','Checkout confirms the final currency.')
+assert 'Stripe' not in home
 assert 'id="mailboxes"' in home and 'syncProduct()' in home and 'href="/pricing"' in home
 assert 'href="/mail/login"' in home and 'href="/dashboard"' in home and 'href="/login"' in home
 assert '/billing/checkout' not in home
@@ -53,7 +64,7 @@ assert '/billing/checkout' not in home
 (app/'route.js').write_text("""import doc from './_homepage.json';
 export const dynamic='force-dynamic';
 export function GET(){
- return new Response(doc.body,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-dakiya-ui':'international-v1'}});
+ return new Response(doc.body,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-dakiya-ui':'workspace-v2'}});
 }
 """)
 rates=app/'local-prices.json'
@@ -66,14 +77,74 @@ export async function GET(){
  return Response.json(data||{},{status:data?200:503,headers:{'cache-control':data?'public,max-age=3600':'no-store'}});
 }
 """)
+def patch(src,marker,replacement):
+    if src.count(marker)!=1:
+        raise SystemExit('Unexpected source for '+marker[:90])
+    return src.replace(marker,replacement,1)
+
+# Reuse the application's original forms, login handlers, session handling and page addresses.
+components=web/'components'
+for source,target in [('AuthShell.jsx','AuthShell.js'),('Brand.jsx','Logo.js')]:
+    assert (components/target).is_file()
+    shutil.copyfile(addon/source,components/target)
+illustration=re.search(r'<svg viewBox="0 0 540 500".*?</svg>',home,re.S)[0]
+assert '<script' not in illustration and 'href=' not in illustration
+(components/'_illustration.json').write_text(json.dumps({'svg':illustration}))
+
+# Retain original quota and setup sections below the new report.
 dash=app/'dashboard/page.js'
 s=dash.read_text()
-assert '</PageHead>' in s
-dash.write_text(s.replace('</PageHead>', '''</PageHead>
-      <div className="dk-shortcuts" aria-label="Quick links">
-        <a href="/mail">Open webmail ↗</a><a href="/dashboard/mailbox">Manage mailboxes</a>
-        <a href="/dashboard/domains">Sending domains</a><a href="/dashboard/api-keys">API keys</a>
-      </div>''',1))
+s=patch(s,"import Link from 'next/link';","import Link from 'next/link';\nimport Activity from './Activity';")
+s=patch(s,'title="Overview" desc="How your sending looked over the last 30 days."',
+        'title="Email overview" desc="Track delivery and engagement across your workspace."')
+s=patch(s,'</PageHead>', '''</PageHead>
+      <div className="dk-links" aria-label="Quick links">
+        <a href="/mail">Open webmail ↗</a><a href="/dashboard/emails">Email logs</a>
+        <a href="/dashboard/mailbox">Mailboxes</a><a href="/dashboard/domains">Domains</a>
+        <a href="/dashboard/api-keys">API keys</a>
+      </div>
+      <Activity />''')
+stats=s.index('<div className="stats">')
+start=s.rindex('<section',0,stats)
+end=s.index('</section>',s.index('<div className="bars"',stats))+len('</section>')
+assert '<Meter ' in s[:start] and s[start:end].count('<section')==2
+dash.write_text((s[:start].rstrip()+s[end:]).replace('const max = Math.max(1, ...s.days.map((d) => d.total));','').replace('num, pct, useApi','num, useApi'))
+layout=app/'dashboard/layout.js'
+s=layout.read_text()
+pos=s.index('import ')
+s=s[:pos]+"import WorkspaceTools from './WorkspaceTools';\n"+s[pos:]
+layout.write_text(patch(s,'<div className="inner">','<div className="inner"><WorkspaceTools />'))
+for module in ['WorkspaceTools.jsx','Activity.jsx']:
+    shutil.copyfile(addon/module,app/'dashboard'/module)
+
+# Price conversions are informational. Checkout still uses server-side plan and coupon validation.
+pricing=app/'pricing/page.js'
+data=json.loads(re.search(r'const \{currencies,zones,snapshot\}=(.*?);\n',home)[1])
+(pricing.parent/'_countries.json').write_text(json.dumps(data))
+shutil.copyfile(addon/'Region.jsx',pricing.parent/'Region.jsx')
+s=pricing.read_text()
+s=patch(s,'export default function Pricing() {',"""import {useRegion} from './Region';
+export default function Pricing() {
+  const regional=useRegion();""")
+s=patch(s,'<form className="promo"', '{regional.picker}\n        <form className="promo"')
+s=patch(s,'<b>{list ? `$${Number.isInteger(shown) ? shown : shown.toFixed(2)}` : \'$0\'}</b>',
+    '<b>{regional.format(shown)}</b>')
+s=patch(s,'<div className="amount">','''{regional.converted&&list>0?<div className="muted small">US${Number(shown.toFixed(2))} per month</div>:null}
+              <div className="amount">''')
+s=s.replace('Plans for every budget','Find your email plan').replace('Start free. Starter is $5 a month. Pro and Scale come in several sizes, so you pay for the volume you send. Every plan includes the API, campaigns, tracking, webhooks and a mailbox for your brand.', 'Choose your sending volume. Every plan includes the email API, campaigns, tracking, webhooks and a mailbox on your domain.')
+s=s.replace('<s>${yearly ?', '<s>US${yearly ?')
+pricing.write_text(s)
+
+report=api/'src/routes/webhooks.js'
+s=report.read_text()
+assert 'req.user.id' in s and "r.get('/stats'" in s and "from '../db.js'" in s
+report.write_text(patch(s,"r.get('/stats',",(addon/'activity.inc').read_text()+"\nr.get('/stats',"))
+server=api/'src/server.js'
+s=server.read_text()
+assert "app.use('/api', requireUser, requireVerified, ...resources, webhooks," in s
+server.write_text(patch(s,"app.get('/health', (req, res) => res.json({ ok: true }));",
+    "app.get('/health', (req, res) => res.set('X-Dakiya-API','workspace-v2').json({ ok: true }));"))
+
 mail=api/'src/routes/mail.js'
 src=mail.read_text()
 marker="webmail.get('/mail/messages',"
