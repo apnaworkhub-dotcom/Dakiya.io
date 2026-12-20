@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="en" data-country=""><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dakiya | Email API, bulk campaigns and business mailboxes</title>
+<meta name="description" content="Send transactional email, run campaigns and reply from your own domain with Dakiya. Start free with 1,000 emails per month, up to 100 a day.">
+<link rel="canonical" href="https://dakiya.io/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--orange:#ffac66;--line:#29313c;--text:#adb7c6;--mint:#72e0b4}
+body{margin:0;background:#090d14;color:#fafafa;font:1rem/1.55 system-ui,sans-serif}
+body:before{display:block;content:"";height:3px;background:linear-gradient(90deg,#ffa451 33%,white 33% 67%,#57d49c 67%)}
+header,section,footer{width:min(1170px,90%);margin:auto}
+header,nav,.row,.logo,.actions,.switch{display:flex;align-items:center;gap:24px}
+header,.row{justify-content:space-between}
+header{height:84px;font-size:.91rem}
+a{color:inherit;text-decoration:none}
+nav a,footer a,p{color:var(--text)}
+a:hover,button:hover{color:var(--orange)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.logo{font-size:1.25rem;letter-spacing:.04em;font-weight:800;gap:9px}
+.button,button{display:inline-flex;align-items:center;justify-content:center;background:#131923;border:1px solid #37404d;border-radius:9px;padding:12px 20px;font:inherit;font-weight:600;color:white;cursor:pointer}
+.primary{background:var(--orange);color:#191109;border-color:transparent}
+.primary:hover{background:#ffc18b;color:#131109}
+header .button{padding:9px 16px}
+#menu{display:none}
+.hero{background:radial-gradient(ellipse at 85% 50%,#15463655,transparent 46%),radial-gradient(ellipse at 10% 0,#672a111f,transparent 55%)}
+section{padding:88px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.052em;line-height:1.06}
+h1{font-size:clamp(3.25rem,5.1vw,4.4rem);margin:18px 0 22px}
+h1 span,.accent{color:var(--orange)}
+h2{font-size:clamp(2.1rem,3.5vw,3rem);margin:12px 0 20px}
+.eyebrow{color:var(--mint);text-transform:uppercase;letter-spacing:.13em;font-size:.8rem;font-weight:650}
+.lead{font-size:1.14rem;max-width:48ch;line-height:1.65}
+.actions{gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+small,.small{font-size:.88rem;color:var(--text)}
+.panel{min-width:0;background:linear-gradient(135deg,#161e29,#0d131d);border:1px solid #35414c;border-radius:18px;box-shadow:0 24px 60px #0004}
+.demo{padding:24px}
+.demo .row{gap:8px}
+.switch{gap:2px;background:#090f18;border-radius:8px;padding:4px}
+.switch button,.tabs button{border:0;background:transparent;padding:6px 10px;color:#b9c4d2;font-size:.875rem;border-radius:6px}
+button[aria-pressed=true]{background:#2b3746;color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 8px}
+.stats strong{display:block;font-size:clamp(1.2rem,2vw,1.6rem);letter-spacing:-.035em}
+.chart{width:100%;display:block}
+.event{padding:13px 0;border-top:1px solid var(--line);font-size:.89rem}
+.event:last-child{padding-bottom:0}
+.event span:last-child{color:var(--mint)}
+.event span:first-child{display:flex;align-items:center;gap:10px}
+.event svg{color:#aab7cc}
+#features,#plans,footer{border-top:1px solid var(--line)}
+#features{grid-template-columns:.84fr 1.16fr}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:24px 0}
+.tabs button{font-size:1rem;padding:10px 14px;border:1px solid var(--line)}
+.tabs button[aria-pressed=true]{color:var(--orange);background:#32241e;border-color:#906442}
+.link{display:inline-block;text-decoration:underline;text-underline-offset:5px;color:var(--orange);margin-top:18px}
+.example{padding:24px;overflow:hidden}
+.example .row{border-bottom:1px solid var(--line);padding-bottom:16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#a0eacc;font:.9rem/1.8 monospace;margin-bottom:0}
+#copy{padding:6px 12px;font-size:.875rem}
+[hidden]{display:none!important}
+.mail{margin:20px 0 0;background:white;color:#16202d;padding:24px;border-radius:10px}
+.mail p{margin-top:12px;color:#394456}
+#plans{padding:62px 0}
+details{padding:18px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+details p{padding-top:12px}
+footer{padding:36px 0 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px}
+footer div{display:grid;gap:9px;font-size:.9rem;align-content:start}
+@media(max-width:990px){
+header{position:relative;height:72px}#menu{display:flex;padding:9px 12px}nav{display:none}nav.open{display:grid;position:absolute;z-index:1;top:100%;width:100%;padding:24px;background:#131b27;border:1px solid var(--line);border-radius:12px}header .row{gap:12px}
+.split,#features{grid-template-columns:1fr;gap:36px}section{padding:48px 0}section,footer{max-width:680px}h1{font-size:clamp(2.65rem,8.7vw,4.2rem)}.lead{max-width:100%}}
+@media(max-width:540px){
+header .primary{display:none}.demo,.example{padding:16px}.stats small{font-size:.79rem}.event{font-size:.82rem}.actions a{width:100%}.tabs button{padding:9px;font-size:.89rem}.logo{font-size:1rem}.lead{font-size:1.04rem}.demo .row strong{font-size:.91rem}.stats{gap:4px}.switch button{padding:6px 8px}footer div{width:44%}footer div:first-child{width:100%}}
+
+:root{color-scheme:light;--line:#dee3f3;--text:#505b75;--orange:#513ee2;--mint:#04795f}
+body{background:white;color:#101937}
+body:before{display:none}
+header{height:80px}
+.hero{background:radial-gradient(ellipse at 82% 54%,#d6d6ff,transparent 47%),linear-gradient(135deg,#f6faff,#f2f1ff 70%,#e8eaff);border-block:1px solid #e9eafa}
+.hero section{padding:45px 0 56px}
+.hero .eyebrow{color:#5745c9}
+h1{font-size:clamp(4rem,6.9vw,6rem);letter-spacing:-.065em;line-height:1.01}
+h1 span{background:linear-gradient(100deg,#4234ce,#8259ff);background-clip:text;color:transparent}
+.world{position:relative;line-height:0}
+.receipt{display:flex;align-items:center;gap:10px;position:absolute;font-size:clamp(.77rem,1.18vw,1rem);font-weight:600;line-height:1.4;padding:13px 17px;border-radius:15px;background:#fffffff5;box-shadow:0 14px 38px #38339125}
+.receipt b{display:grid;place-items:center;background:#d6f8ed;color:#03755d;width:30px;height:30px;border-radius:50%}
+.r1{right:0;top:10%}.r2{left:0;bottom:10%}.r2 b{background:#eceaff;color:#5543d5}
+.button,button,nav.open{background:white;color:#212746;border-color:#d4d9e8}
+.button{box-shadow:0 3px 6px #1714620b}
+.primary,.primary:hover{background:#5141e6;color:white;box-shadow:0 5px 13px #5141e62b}
+.primary:hover{background:#3929c4}
+.panel{background:white;border-color:#dfe3f3;box-shadow:0 15px 55px #1e236010}
+.example{background:#141a35;color:white}.example small{color:#c3cadf}.example .row{border-color:#353e61}
+.tabs button,.switch button{color:#47506e}
+.tabs button[aria-pressed=true],.switch button[aria-pressed=true]{background:#edeaff;color:#4434c2;border-color:#b6adfa}
+.switch{background:#f5f6fb}
+#tracking{border-top:1px solid var(--line)}
+.chart>path:first-of-type{stroke:#dadfeb}
+#points circle{fill:#099376}#line{stroke:#099376}
+#plans{background:#f6f7ff;border:0;border-radius:24px;padding:52px 5%;margin-bottom:65px}
+@media(max-width:990px){.hero section{gap:16px}.world{max-width:510px;width:100%;margin:auto}h1{font-size:clamp(3rem,12vw,5rem)}#tracking .demo{order:2}}
+@media(max-width:540px){.receipt{padding:8px 12px}.hero .eyebrow{font-size:.74rem;letter-spacing:.06em}.hero section{padding:38px 0}.lead{overflow-wrap:anywhere}#plans{padding:32px 6%}}
+/* Language and pricing controls */
+select{font:inherit;color:#242e4b;cursor:pointer;max-width:100%;border:1px solid #d4d9e8;background:white;border-radius:9px;padding:10px 14px;min-height:44px}
+.picker{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;color:#2e3856;min-height:44px;cursor:pointer}
+.picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.picker:focus-within{outline:3px solid #6254e8;outline-offset:4px;border-radius:6px}
+.picker:after,.volume:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 3px 4px 1px}
+header .row,nav{gap:18px}
+header a{white-space:nowrap}
+header .row{font-size:.9rem}
+h1,h2,h3,.receipt,footer{overflow-wrap:anywhere}
+.split>*{min-width:0}
+h1{font-size:clamp(3.6rem,6.4vw,5.7rem)}
+html:is(:lang(fr),:lang(pt),:lang(es),:lang(de)) h1{font-size:clamp(2.8rem,4.65vw,4.15rem)}
+html:lang(ja) h1{font-size:clamp(1.85rem,3.75vw,3.25rem);line-height:1.3}
+html:is(:lang(hi),:lang(ar)) :is(h1,h2,.eyebrow){line-height:1.32;letter-spacing:normal}
+html:is(:lang(zh),:lang(ja)) :is(h1,h2){letter-spacing:-.025em}
+html:lang(ar) .receipt,html:lang(hi) .receipt{line-height:1.6}
+pre,.logo,.chart{direction:ltr}
+pre{text-align:left}
+.example .row,.event,.demo>.row,.tabs,.switch{flex-wrap:wrap}
+.stats{gap:6px}
+.stats small{display:block;overflow-wrap:anywhere}
+.pricelead{margin-top:10px;color:#4c3bcc;font-weight:600;display:block}
+#plans{border:0;width:min(1170px,90%);max-width:none;background:#f3f5ff;padding:clamp(18px,3vw,44px);margin-bottom:0}
+#plans h2{margin-bottom:12px}
+.plan-top,.price-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.price-controls{margin:30px 0 16px}
+#period{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:5px;border-radius:12px;background:white;border:1px solid #dfe2f3}
+#period button{border:0;padding:10px 14px;font-size:.95rem;color:#404965}
+#period [aria-pressed=true]{background:#5141e6;color:white}
+#period small{font-size:.83rem;font-weight:600;color:#047459;padding:0 8px;text-align:center}
+.price-currency{display:flex;align-items:center;gap:10px;max-width:100%;font-size:.95rem;color:#404965;font-weight:600}
+.price-currency .picker{background:white;padding:0 14px;border:1px solid #dfe2f3;border-radius:10px;color:#4031bb}
+.price-currency select{max-width:none}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.tier{display:flex;flex-direction:column;align-items:start;gap:10px;padding:clamp(15px,1.6vw,25px);border:1px solid #dfe2f3;border-radius:16px;background:white;min-width:0}
+.tier:nth-child(2){box-shadow:inset 0 3px #5b4bf2;border-color:#c7c4fd}
+.tier h3{font-size:1.2rem}
+.tier .amount{font-size:clamp(1.55rem,2.2vw,2rem);font-weight:730;line-height:1.2;letter-spacing:-.044em;overflow-wrap:anywhere;max-width:100%;color:#192144}
+.tier .compact{font-size:1.23rem;letter-spacing:-.025em}
+.tier .unit{display:block;font-size:.92rem;color:var(--text)}
+.tier .dollars{font-size:.88rem;color:var(--text);margin-top:-6px}
+.tier .quota,.volume{display:flex;align-items:center;min-height:44px;color:#29344f;font-weight:600;font-size:.95rem;margin-top:6px}
+.volume{position:relative;align-self:stretch}
+.volume select{width:100%;appearance:none;background:#f7f8ff;padding:8px;padding-inline-end:25px;text-overflow:ellipsis;font-size:.925rem}
+.volume:after{position:absolute;inset-inline-end:10px;pointer-events:none}
+.tier .bonus{font-size:.91rem;color:#047459}
+#note{font-size:.95rem}
+#plans .link{margin-top:12px}
+.faq{padding:66px 0}
+footer div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1160px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+header{position:relative;height:72px}#menu{display:flex;padding:9px 12px}nav{display:none}nav.open{display:grid;position:absolute;z-index:5;top:100%;width:100%;padding:22px;border:1px solid var(--line);border-radius:12px;background:white}
+}
+@media(max-width:990px){#plans{max-width:680px}h1{font-size:clamp(2.6rem,10.8vw,5rem)}html:is(:lang(fr),:lang(pt),:lang(es),:lang(de)) h1{font-size:clamp(2.25rem,9.35vw,4.25rem)}html:lang(ja) h1{font-size:clamp(1.4rem,7.8vw,3rem)}.faq{gap:4px}.price-controls{gap:12px}}
+@media(max-width:720px){header .primary{display:none}header,header .row{gap:10px}.receipt{max-width:85%}.stats small{font-size:.78rem}.demo .stats strong{font-size:1.12rem}.tabs button{padding:9px}.hero .eyebrow{font-size:.82rem}.tier{gap:6px}.price-currency{flex-wrap:wrap}#period button{padding:8px 10px}.picker svg{width:16px}.price-controls{margin-top:18px}}
+@media(max-width:580px){.cards{grid-template-columns:1fr;gap:10px}.tier{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px}.tier h3{grid-row:1;grid-column:1}.tier .amount{grid-area:1/2;text-align:end;font-size:1.35rem}.tier .compact{font-size:1.05rem}.tier .unit{grid-area:2/2;text-align:end}.tier .dollars{grid-area:3/2;text-align:end;margin:0}.tier .quota,.volume{grid-column:1/-1;margin:0;min-height:34px}.volume{grid-row:4}.volume select{width:100%}.tier .bonus{grid-column:1/-1}.tier .limit{grid-area:2/1;font-size:.8rem}#plans{padding:16px}.hero .eyebrow{letter-spacing:.03em}#period{justify-content:center}#period small{padding:2px 3px}.example .row{gap:10px}header .row{font-size:.84rem}header #menu{padding:8px}.logo{gap:5px}.logo svg{width:27px}.picker{gap:4px}#plans h2{font-size:1.85rem}.receipt{font-size:.78rem}}
+@media(max-width:480px){header .signin{display:none}.mobile-login{display:block!important}.stats small{font-size:.76rem}.demo,.example{padding:14px}.switch button,.tabs button{min-height:40px}.event span:first-child{max-width:60%}#plans .price-controls{display:grid;grid-template-columns:minmax(0,1fr)}.price-currency{justify-content:space-between}#plans .price-currency .picker{padding:0 9px}.hero .actions{margin-top:20px}}
+@media(max-width:370px){#menu{font-size:.8rem}.logo{font-size:.92rem}.tier .amount.compact{font-size:.98rem}.tier{padding:12px}.stats strong{font-size:1rem}.tabs{gap:4px}.tabs button{font-size:.84rem;padding:7px}#plans{padding:12px}}
+.buy{grid-column:1/-1;margin-top:auto;padding-top:10px}.buy button{font-size:.92rem;padding:10px}.narrowdash{display:none}@media(max-width:720px){.narrowdash{display:block;color:#4933ca;font-weight:600;margin-top:14px}}</style></head>
+<body>
+<header><a class="logo" href="https://dakiya.io/"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" stroke="#5241da" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18a10 10 0 010 20H3zM3 11l13 11L32 5"/><path stroke="#0f927b" d="M15 6l4-4m3 4 4-4"/></svg>DAKIYA</a>
+<nav id="nav"><a data-i="products" class="" href="#features">Products</a><a data-i="pricing" class="" href="#plans">Pricing</a><a data-i="docs" class="" href="https://dakiya.io/docs">Docs</a><a data-i="check" class="" href="https://dakiya.io/tools/domain-check">Domain check</a><a data-i="inbox" class="" href="https://dakiya.io/mail/login">Web inbox</a><a style="display:none" class="mobile-login" href="/dashboard" data-i="dash">Dashboard</a></nav>
+<div class="row"><label class="picker"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span id="languageText" aria-hidden="true">EN</span><select data-label="lang" id="language" dir="auto"></select></label><a data-i="signin" class="signin" href="https://dakiya.io/login">Sign in</a><a data-i="dash" class="button primary" href="/dashboard">Dashboard</a><button data-i="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<main><div class="hero"><section class="split"><div><div class="eyebrow"><span data-i="api" >Email API</span> · <span data-i="campaigns" >Campaigns</span> · <span data-i="boxes" >Mailboxes</span></div>
+<h1><bdi data-i="headline" >One domain.</bdi><br><span data-i="accent" >Every email.</span></h1><p data-i="pitch" class="lead">Send login codes, launch newsletters and answer customer emails from your own domain. Manage it all in one place.</p><div class="actions"><a data-i="signup" class="button primary" href="https://dakiya.io/signup">Create a free account</a><a data-i="see" class="button" href="#plans">See pricing</a></div><small data-i="limits" >1,000 emails/month · Up to 100/day · No card required</small><a data-i="dash" class="narrowdash" href="/dashboard">Dashboard</a><a href="#plans" class="pricelead" id="pricelead">Starter · US$5 per month</a></div><div class="world" aria-hidden="true">
+<svg viewBox="0 0 540 500" width="100%">
+<defs>
+<radialGradient id="planet" cx=".32" cy=".26" r=".79"><stop stop-color="#f0faff"/><stop offset=".48" stop-color="#bdcfff"/><stop offset=".88" stop-color="#8880fa"/><stop offset="1" stop-color="#5546d9"/></radialGradient>
+<linearGradient id="back" x2=".85" y2="1"><stop stop-color="#6561fc"/><stop offset="1" stop-color="#261a98"/></linearGradient>
+<linearGradient id="front" x2="1" y2=".3"><stop stop-color="#908aff"/><stop offset="1" stop-color="#4634d6"/></linearGradient>
+<linearGradient id="paper" x2=".3" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#ccd4ff"/></linearGradient>
+</defs>
+<g transform="translate(270 250) rotate(-18)">
+<ellipse rx="269" ry="127" stroke="#9687ff" stroke-dasharray="5 6" fill="none"/>
+<circle r="200" fill="url(#planet)"/>
+<g fill="none" stroke="white" stroke-opacity=".53" stroke-width="1.3">
+<ellipse rx="50" ry="200"/><ellipse rx="100" ry="200"/><ellipse rx="146" ry="200"/><ellipse rx="180" ry="200"/><ellipse rx="196" ry="200"/><path d="M-87.17797887081348 -180 Q0 -170.12 87.17797887081348 -180"/><path d="M-138.79481258317978 -144 Q0 -118.9568 138.79481258317978 -144"/><path d="M-168.3330033000065 -108 Q0 -71.1632 168.3330033000065 -108"/><path d="M-186.59046063504962 -72 Q0 -26.739199999999997 186.59046063504962 -72"/><path d="M-196.733322037727 -36 Q0 14.315200000000004 196.733322037727 -36"/><path d="M-200.0 0 Q0 52.0 200.0 0"/><path d="M-196.733322037727 36 Q0 86.3152 196.733322037727 36"/><path d="M-186.59046063504962 72 Q0 117.2608 186.59046063504962 72"/><path d="M-168.3330033000065 108 Q0 144.83679999999998 168.3330033000065 108"/><path d="M-138.79481258317978 144 Q0 169.0432 138.79481258317978 144"/><path d="M-87.17797887081348 180 Q0 189.88 87.17797887081348 180"/>
+<path d="M-269 0 A269 127 0 0 0 269 0" stroke-width="3" stroke-opacity=".95"/>
+</g><circle cx="-205" cy="82" r="8" fill="#6955ed" stroke="#fff" stroke-width="3"/><circle cx="236" cy="-61" r="7" fill="#6955ed" stroke="#fff" stroke-width="3"/></g>
+<g transform="translate(267 257) rotate(-10)" style="filter:drop-shadow(0px 22px 18px #2422a952)">
+<path d="M-124 -46 Q-124 -56 -110 -66 L-12 -132 Q0 -140 12 -132 L112 -66 Q124 -56 124 -46 V82 Q124 100 106 100 H-106 Q-124 100 -124 82Z" fill="url(#back)"/>
+<rect x="-100" y="-102" width="200" height="153" rx="14" fill="url(#paper)" stroke="white" stroke-width="3"/>
+<path d="M-73 -72H-23M-73 -45H68M-73 -24H32" stroke="#9eacf7" stroke-width="9" stroke-linecap="round"/>
+<path d="M-124 -53L0 31 124 -53V83Q124 100 106 100H-106Q-124 100 -124 82Z" fill="url(#front)"/>
+<path d="M-119 94L-14 12Q0 1 14 12L119 94Q115 101 104 101H-104Q-115 101 -119 94" fill="url(#front)" stroke="#b3aeff" stroke-width="1.6"/>
+<circle cx="87" cy="-84" r="32" fill="#03ae81" stroke="white" stroke-width="5"/><path d="M73 -84l10 10 18-20" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
+<div class="receipt r1"><b>✓</b><span data-i="deliveredOrder" >Order update delivered</span></div><div class="receipt r2"><b>↩</b><span data-i="newReply" >New customer reply</span></div></div></section></div>
+<section class="split" id="features"><div><div data-i="explore" class="eyebrow">Explore Dakiya</div><h2 data-i="uses" >How will you use email?</h2><div class="tabs" role="group" data-label="products"><button data-i="api" aria-pressed="true">Email API</button><button data-i="campaigns" aria-pressed="false">Campaigns</button><button data-i="boxes" aria-pressed="false">Mailboxes</button></div>
+<div aria-live="polite"><h3 id="title">Send an order update</h3><p id="desc">Verify your domain and create an API key. Send up to 100 emails per request. Track delivery with webhooks.</p><a id="action" class="link" href="https://dakiya.io/docs">Read the API docs</a></div></div>
+<div class="panel example"><article><div class="row"><strong data-i="example" >cURL example</strong><button data-i="copy" id="copy" aria-live="polite">Copy code</button></div>
+<pre dir="ltr"><code id="code">curl -X POST https://dakiya.io/v1/emails \
+  -H "Authorization: Bearer dk_your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "from": "Asha &lt;asha@yourshop.in&gt;",
+    "to": "customer@example.com",
+    "subject": "Your order has shipped",
+    "html": "&lt;p&gt;Your parcel is on its way!&lt;/p&gt;"
+  }'</code></pre></article>
+<article hidden><div class="row"><strong data-i="campaignPreview" >Campaign preview</strong><small data-i="sample" >Sample</small></div><div class="mail"><b data-i="notes" >Studio Notes · December</b><p data-i="hi" >Hi Asha,</p><p data-i="collection" >Our winter collection arrives on Friday. Subscribers can browse it a day early.</p><p data-i="bye" >See you on Thursday, The Studio team</p></div></article>
+<article hidden><div class="row"><strong dir="ltr">hello@yourbrand.com</strong><small data-i="exampleBox" >Sample inbox</small></div><div class="mail"><b data-i="orderChange" >Can I change my order?</b><p id="sender"></p><p data-i="question" >Could you swap the blue notebook for the green one?</p><hr><b data-i="reply" >Your reply</b><p data-i="answer" >Hi Asha, we’ve updated your order. Your green notebook ships tomorrow.</p></div></article>
+</div></section>
+<section class="split" id="tracking"><div class="panel demo"><div class="row"><strong data-i="activity" >Sending activity</strong><div class="switch" data-label="sampleData" role="group"><button aria-pressed="true">7 days</button><button aria-pressed="false">30 days</button></div></div>
+<div class="stats" aria-live="polite"><div><small data-i="sent" >Sent</small><strong></strong></div><div><small data-i="delivered" >Delivered</small><strong></strong></div><div><small data-i="opened" >Opened</small><strong></strong></div></div><svg class="chart" viewBox="0 0 480 155" role="img" aria-label="Sample daily sends over seven days"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#60eab8" stop-opacity=".34"/><stop offset="1" stop-color="#60eab8" stop-opacity="0"/></linearGradient></defs><path stroke="#33404b" stroke-dasharray="4 5" d="M0 30H480M0 80H480M0 130H480"/><path id="area" fill="url(#fill)"/><path id="line" fill="none" stroke="#0f927b" stroke-width="3" stroke-linejoin="round"/><g id="points"></g></svg>
+<div class="row" style="margin:6px 0 14px"><strong data-i="recent" >Recent emails</strong><small data-i="sampleData" >Sample data</small></div><div class="row event"><span data-i="order" >Order confirmation</span><span data-i="delivered" style="color:#04795f">Delivered</span></div><div class="row event"><span data-i="newsletter" >December newsletter</span><span data-i="opened" style="color:#974d00">Opened</span></div><div class="row event"><span data-i="loginCode" >Sign-in code</span><span data-i="delivered" style="color:#04795f">Delivered</span></div></div><div><div data-i="tracking" class="eyebrow">Delivery tracking</div><h2 data-i="after" >See what happens after you send.</h2><p data-i="trackBody" class="lead">Check deliveries, opens, clicks and bounces in your dashboard. Use webhooks to send updates straight to your app.</p><a data-i="testDomain" class="link" href="https://dakiya.io/tools/domain-check">Check your domain for free</a></div></section>
+<section id="plans"><div data-i="plans" class="eyebrow">Plans</div><h2 data-i="pricingTitle" >Choose your email volume</h2><p data-i="included" >All plans include the API, campaigns, tracking and webhooks.</p><div class="price-controls"><div id="period" role="group" data-label="pricing"><button data-i="monthly" aria-pressed="true">Monthly</button><button data-i="yearly" aria-pressed="false">Yearly</button><small data-i="discount" >2 months free</small></div><div class="price-currency"><label data-i="currency" for="currency">Currency</label><label class="picker"><span aria-hidden="true" id="currencyText">USD</span><select id="currency" data-label="currency" dir="auto"></select></label></div></div>
+<div class="cards"><div class="tier"><h3 data-i="free" >Free</h3><bdi class="amount" aria-live="polite">US$0</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="quota">1,000 emails/month</div><small data-i="daily" class="limit">Up to 100/day</small></div><div class="tier"><h3>Starter</h3><bdi class="amount" aria-live="polite">US$5</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="quota">10,000 emails/month</div><span class="bonus">+ 2,000 bonus</span><small data-i="unlimited" class="limit">No daily limit</small><form hidden class="buy" action="/billing/checkout" method="post"><input type="hidden" name="sku"><input type="hidden" name="term"><button class="primary" data-i="pay">Continue to Stripe</button></form></div><div class="tier"><h3>Pro</h3><bdi class="amount" aria-live="polite">US$15</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="volume"><select id="pro" aria-label="Pro"><option>50,000 emails/month</option></select></div><small data-i="unlimited" class="limit">No daily limit</small><form hidden class="buy" action="/billing/checkout" method="post"><input type="hidden" name="sku"><input type="hidden" name="term"><button class="primary" data-i="pay">Continue to Stripe</button></form></div><div class="tier"><h3>Scale</h3><bdi class="amount" aria-live="polite">US$50</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="volume"><select id="scale" aria-label="Scale"><option>300,000 emails/month</option></select></div><small data-i="unlimited" class="limit">No daily limit</small><form hidden class="buy" action="/billing/checkout" method="post"><input type="hidden" name="sku"><input type="hidden" name="term"><button class="primary" data-i="pay">Continue to Stripe</button></form></div></div><p id="note" role="status">USD base prices. Stripe confirms the final currency at checkout.</p><a data-i="compare" class="link" href="https://dakiya.io/pricing">View full plan details</a></section>
+<section class="split faq"><h2 data-i="faq" >Common questions</h2><div><details open><summary data-i="q1" >What does the free plan include?</summary><p data-i="a1" >Send up to 100 emails a day and 1,000 a month. Store 250 contacts and connect one domain. One business mailbox is free for the first year.</p></details><details><summary data-i="q2" >What if I need more than 100 emails a day?</summary><p data-i="a2" >Starter includes 10,000 emails plus 2,000 bonus emails each month, two domains and 1,000 contacts. There is no daily limit.</p></details><details><summary data-i="q3" >Can I send without writing code?</summary><p data-i="a3" >Yes. Upload a CSV of subscribers, write your campaign and send yourself a test before sending to your list.</p></details></div></section></main><footer><div><strong>DAKIYA</strong><small><span data-i="india" >Made in India</span> · © 2026</small><a data-i="start" class="accent" href="https://dakiya.io/signup">Start free</a></div><div><b data-i="product" >Product</b><a data-i="docs" class="" href="https://dakiya.io/docs">Docs</a><a data-i="inbox" class="" href="https://dakiya.io/mail/login">Web inbox</a><a data-i="check" class="" href="https://dakiya.io/tools/domain-check">Domain check</a><a data-i="pricing" class="" href="#plans">Pricing</a></div><div><b data-i="company" >Company</b><a data-i="about" class="" href="https://dakiya.io/about">About</a><a data-i="contact" class="" href="https://dakiya.io/contact">Contact</a><a data-i="partners" class="" href="https://dakiya.io/affiliates">Affiliates</a><a data-i="abuse" class="" href="https://dakiya.io/report-abuse">Report abuse</a></div><div><b data-i="policies" >Policies</b><a data-i="privacy" class="" href="https://dakiya.io/privacy">Privacy</a><a data-i="terms" class="" href="https://dakiya.io/terms">Terms</a><a data-i="refund" class="" href="https://dakiya.io/refund">Refunds</a><a data-i="cookies" class="" href="https://dakiya.io/cookies">Cookies</a></div><div><b data-i="sending" >Sending</b><a data-i="spam" class="" href="https://dakiya.io/anti-spam">Anti-spam</a><a data-i="usage" class="" href="https://dakiya.io/acceptable-use">Acceptable use</a><a data-i="disclaimer" class="" href="https://dakiya.io/disclaimer">Disclaimer</a></div></footer>
+<script>
+/* Currency mapping derived from Unicode CLDR 49.
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 2001–2026 Unicode, Inc.
+
+Unicode Technical Standard #35, Unicode Locale Data Markup Language
+(LDML) made available in this repository is protected by copyright, and
+permission must be obtained from Unicode, Inc. prior to any
+reproduction, modification, or other use not permitted by the Unicode
+Terms of Use <https://www.unicode.org/copyright.html>. Specifically, you
+may make copies of this publication and may annotate and translate it
+solely for personal or internal business purposes and not for public
+distribution, provided that any such permitted copies and modifications
+fully reproduce all copyright and other legal notices contained in the
+original. You may not make copies of or modifications to this
+publication for public distribution, or incorporate it in whole or in
+part into any product or publication without the express written
+permission of Unicode. Notwithstanding the foregoing, you may within
+this repository provide comments and propose changes to this standard
+and may make copies/forks solely for such purposes provided that you
+reproduce this copyright notice and these terms of use in any such
+copy/fork.
+
+All other content in this repo is released under UNICODE LICENSE V3
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+SPDX-License-Identifier: Unicode-3.0
+*/
+const messages={
+ "en": {
+  "lang": "Language",
+  "auto": "Automatic",
+  "currency": "Currency",
+  "menu": "Menu",
+  "products": "Products",
+  "pricing": "Pricing",
+  "docs": "Docs",
+  "check": "Domain check",
+  "inbox": "Web inbox",
+  "signin": "Sign in",
+  "start": "Start free",
+  "api": "Email API",
+  "campaigns": "Campaigns",
+  "boxes": "Mailboxes",
+  "headline": "One domain.",
+  "accent": "Every email.",
+  "pitch": "Send login codes, launch newsletters and answer customer emails from your own domain. Manage it all in one place.",
+  "signup": "Create a free account",
+  "see": "See pricing",
+  "limits": "1,000 emails/month · Up to 100/day · No card required",
+  "deliveredOrder": "Order update delivered",
+  "newReply": "New customer reply",
+  "explore": "Explore Dakiya",
+  "uses": "How will you use email?",
+  "apiTitle": "Send an order update",
+  "apiBody": "Verify your domain and create an API key. Send up to 100 emails per request. Track delivery with webhooks.",
+  "read": "Read the API docs",
+  "campaignTitle": "Send a newsletter",
+  "campaignBody": "Import subscribers from a CSV, personalize each email and send a test. Track opens and clicks after sending.",
+  "mailTitle": "Reply from your domain",
+  "mailBody": "Read and answer email in your browser on a phone or computer. Your first business mailbox is free for one year.",
+  "example": "cURL example",
+  "copy": "Copy code",
+  "copied": "Copied",
+  "select": "Selected · Copy manually",
+  "subject": "Your order has shipped",
+  "message": "Your parcel is on its way!",
+  "campaignPreview": "Campaign preview",
+  "sample": "Sample",
+  "notes": "Studio Notes · December",
+  "hi": "Hi Asha,",
+  "collection": "Our winter collection arrives on Friday. Subscribers can browse it a day early.",
+  "bye": "See you on Thursday, The Studio team",
+  "exampleBox": "Sample inbox",
+  "orderChange": "Can I change my order?",
+  "sender": "From Asha",
+  "question": "Could you swap the blue notebook for the green one?",
+  "reply": "Your reply",
+  "answer": "Hi Asha, we’ve updated your order. Your green notebook ships tomorrow.",
+  "activity": "Sending activity",
+  "days": "{n} days",
+  "sent": "Sent",
+  "delivered": "Delivered",
+  "opened": "Opened",
+  "recent": "Recent emails",
+  "sampleData": "Sample data",
+  "order": "Order confirmation",
+  "newsletter": "December newsletter",
+  "loginCode": "Sign-in code",
+  "tracking": "Delivery tracking",
+  "after": "See what happens after you send.",
+  "trackBody": "Check deliveries, opens, clicks and bounces in your dashboard. Use webhooks to send updates straight to your app.",
+  "testDomain": "Check your domain for free",
+  "plans": "Plans",
+  "pricingTitle": "Choose your email volume",
+  "included": "All plans include the API, campaigns, tracking and webhooks.",
+  "monthly": "Monthly",
+  "yearly": "Yearly",
+  "discount": "2 months free",
+  "free": "Free",
+  "perMonth": "per month",
+  "perYear": "per year",
+  "emails": "{n} emails/month",
+  "extra": "+ {n} bonus",
+  "daily": "Up to 100/day",
+  "unlimited": "No daily limit",
+  "compare": "View full plan details",
+  "estimate": "Estimated {code} prices at the {date} rate. Stripe confirms the final currency and total at checkout.",
+  "base": "USD base prices. Stripe offers local payment where available.",
+  "outage": "Current exchange rate unavailable. Showing USD.",
+  "pay": "Continue to Stripe",
+  "faq": "Common questions",
+  "q1": "What does the free plan include?",
+  "a1": "Send up to 100 emails a day and 1,000 a month. Store 250 contacts and connect one domain. One business mailbox is free for the first year.",
+  "q2": "What if I need more than 100 emails a day?",
+  "a2": "Starter includes 10,000 emails plus 2,000 bonus emails each month, two domains and 1,000 contacts. There is no daily limit.",
+  "q3": "Can I send without writing code?",
+  "a3": "Yes. Upload a CSV of subscribers, write your campaign and send yourself a test before sending to your list.",
+  "india": "Made in India",
+  "product": "Product",
+  "company": "Company",
+  "about": "About",
+  "contact": "Contact",
+  "partners": "Affiliates",
+  "abuse": "Report abuse",
+  "policies": "Policies",
+  "privacy": "Privacy",
+  "terms": "Terms",
+  "refund": "Refunds",
+  "cookies": "Cookies",
+  "sending": "Sending",
+  "spam": "Anti-spam",
+  "usage": "Acceptable use",
+  "disclaimer": "Disclaimer",
+  "dash": "Dashboard"
+ },
+ "hi": {
+  "lang": "भाषा",
+  "auto": "अपने आप",
+  "currency": "मुद्रा",
+  "menu": "मेन्यू",
+  "products": "उत्पाद",
+  "pricing": "कीमतें",
+  "docs": "दस्तावेज़",
+  "check": "डोमेन जाँचें",
+  "inbox": "वेब इनबॉक्स",
+  "signin": "लॉग इन",
+  "start": "मुफ़्त शुरू करें",
+  "api": "ईमेल API",
+  "campaigns": "कैंपेन",
+  "boxes": "मेलबॉक्स",
+  "headline": "एक डोमेन।",
+  "accent": "हर ईमेल।",
+  "pitch": "अपने डोमेन से लॉगिन कोड और न्यूज़लेटर भेजें, ग्राहकों को जवाब दें और सब कुछ एक ही जगह संभालें।",
+  "signup": "मुफ़्त खाता बनाएँ",
+  "see": "कीमतें देखें",
+  "limits": "महीने में 1,000 ईमेल · रोज़ 100 तक · कार्ड ज़रूरी नहीं",
+  "deliveredOrder": "ऑर्डर की जानकारी पहुँच गई",
+  "newReply": "ग्राहक का नया जवाब",
+  "explore": "Dakiya को जानें",
+  "uses": "आप ईमेल का इस्तेमाल कैसे करेंगे?",
+  "apiTitle": "ऑर्डर की जानकारी भेजें",
+  "apiBody": "अपना डोमेन सत्यापित करें और API कुंजी बनाएँ। एक अनुरोध में 100 तक ईमेल भेजें और वेबहुक से डिलीवरी पर नज़र रखें।",
+  "read": "API के दस्तावेज़ पढ़ें",
+  "campaignTitle": "न्यूज़लेटर भेजें",
+  "campaignBody": "CSV से ग्राहक जोड़ें, हर ईमेल को व्यक्तिगत बनाएँ और टेस्ट भेजें। फिर देखें कि किसने ईमेल खोला या लिंक पर क्लिक किया।",
+  "mailTitle": "अपने डोमेन से जवाब दें",
+  "mailBody": "फ़ोन या कंप्यूटर के ब्राउज़र में ईमेल पढ़ें और जवाब दें। पहला बिज़नेस मेलबॉक्स एक साल के लिए मुफ़्त है।",
+  "example": "cURL उदाहरण",
+  "copy": "कोड कॉपी करें",
+  "copied": "कॉपी हो गया",
+  "select": "चयनित · खुद कॉपी करें",
+  "subject": "आपका ऑर्डर भेज दिया गया है",
+  "message": "आपका पार्सल रास्ते में है!",
+  "campaignPreview": "कैंपेन की झलक",
+  "sample": "उदाहरण",
+  "notes": "स्टूडियो समाचार · दिसंबर",
+  "hi": "नमस्ते आशा,",
+  "collection": "हमारा नया विंटर कलेक्शन शुक्रवार को आ रहा है। सब्सक्राइबर इसे एक दिन पहले देख सकते हैं।",
+  "bye": "गुरुवार को मिलते हैं, स्टूडियो टीम",
+  "exampleBox": "इनबॉक्स का उदाहरण",
+  "orderChange": "क्या मैं अपना ऑर्डर बदल सकती हूँ?",
+  "sender": "आशा की ओर से",
+  "question": "क्या नीली नोटबुक की जगह हरी वाली मिल सकती है?",
+  "reply": "आपका जवाब",
+  "answer": "नमस्ते आशा, हमने आपका ऑर्डर बदल दिया है। हरी नोटबुक कल भेजी जाएगी।",
+  "activity": "ईमेल गतिविधि",
+  "days": "{n} दिन",
+  "sent": "भेजे गए",
+  "delivered": "पहुँचे",
+  "opened": "खोले गए",
+  "recent": "हाल के ईमेल",
+  "sampleData": "उदाहरण डेटा",
+  "order": "ऑर्डर की पुष्टि",
+  "newsletter": "दिसंबर न्यूज़लेटर",
+  "loginCode": "लॉगिन कोड",
+  "tracking": "डिलीवरी ट्रैकिंग",
+  "after": "ईमेल भेजने के बाद की जानकारी पाएँ।",
+  "trackBody": "डैशबोर्ड में डिलीवरी, ओपन, क्लिक और बाउंस देखें। वेबहुक से अपने ऐप में सीधे अपडेट पाएँ।",
+  "testDomain": "मुफ़्त डोमेन जाँचें",
+  "plans": "प्लान",
+  "pricingTitle": "आप कितने ईमेल भेजेंगे?",
+  "included": "हर प्लान में API, कैंपेन, ट्रैकिंग और वेबहुक शामिल हैं।",
+  "monthly": "मासिक",
+  "yearly": "सालाना",
+  "discount": "2 महीने मुफ़्त",
+  "free": "मुफ़्त",
+  "perMonth": "प्रति माह",
+  "perYear": "प्रति वर्ष",
+  "emails": "{n} ईमेल/माह",
+  "extra": "+ {n} बोनस",
+  "daily": "रोज़ 100 तक",
+  "unlimited": "कोई दैनिक सीमा नहीं",
+  "compare": "सभी प्लान की जानकारी देखें",
+  "estimate": "{date} की दर पर {code} में अनुमानित कीमतें। अंतिम मुद्रा और रकम Stripe चेकआउट पर देखें।",
+  "base": "मूल कीमतें USD में हैं। उपलब्ध होने पर स्थानीय मुद्रा में भुगतान करें।",
+  "outage": "विनिमय दर उपलब्ध नहीं है। कीमतें USD में दिख रही हैं।",
+  "pay": "Stripe पर जाएँ",
+  "faq": "अक्सर पूछे जाने वाले सवाल",
+  "q1": "मुफ़्त प्लान में क्या मिलता है?",
+  "a1": "रोज़ 100 और महीने में 1,000 तक ईमेल भेजें। 250 संपर्क सेव करें और एक डोमेन जोड़ें। पहले साल एक बिज़नेस मेलबॉक्स मुफ़्त है।",
+  "q2": "अगर रोज़ 100 से ज़्यादा ईमेल भेजने हों तो?",
+  "a2": "Starter में हर महीने 10,000 ईमेल और 2,000 बोनस ईमेल, दो डोमेन और 1,000 संपर्क मिलते हैं। कोई दैनिक सीमा नहीं है।",
+  "q3": "क्या बिना कोड लिखे ईमेल भेज सकते हैं?",
+  "a3": "हाँ। CSV से सब्सक्राइबर जोड़ें, कैंपेन लिखें और सूची को भेजने से पहले खुद को एक टेस्ट ईमेल भेजें।",
+  "india": "भारत में निर्मित",
+  "product": "उत्पाद",
+  "company": "कंपनी",
+  "about": "हमारे बारे में",
+  "contact": "संपर्क",
+  "partners": "साझेदार",
+  "abuse": "दुरुपयोग की शिकायत",
+  "policies": "नीतियाँ",
+  "privacy": "गोपनीयता",
+  "terms": "शर्तें",
+  "refund": "रिफ़ंड",
+  "cookies": "कुकीज़",
+  "sending": "ईमेल भेजना",
+  "spam": "स्पैम रोकथाम",
+  "usage": "स्वीकार्य उपयोग",
+  "disclaimer": "अस्वीकरण",
+  "dash": "डैशबोर्ड"
+ },
+ "es": {
+  "lang": "Idioma",
+  "auto": "Automático",
+  "currency": "Moneda",
+  "menu": "Menú",
+  "products": "Productos",
+  "pricing": "Precios",
+  "docs": "Guías",
+  "check": "Verificar dominio",
+  "inbox": "Bandeja web",
+  "signin": "Entrar",
+  "start": "Empezar gratis",
+  "api": "API de correo",
+  "campaigns": "Campañas",
+  "boxes": "Buzones",
+  "headline": "Un dominio.",
+  "accent": "Todo tu correo.",
+  "pitch": "Envía códigos de acceso y boletines, y responde a tus clientes desde tu dominio. Gestiona todo en un solo lugar.",
+  "signup": "Crear cuenta gratis",
+  "see": "Ver precios",
+  "limits": "1.000 correos al mes · Hasta 100 al día · Sin tarjeta",
+  "deliveredOrder": "Aviso de pedido entregado",
+  "newReply": "Nueva respuesta",
+  "explore": "Descubre Dakiya",
+  "uses": "¿Cómo usarás el correo?",
+  "apiTitle": "Envía novedades de un pedido",
+  "apiBody": "Verifica tu dominio y crea una clave de API. Envía hasta 100 correos por solicitud y sigue las entregas con webhooks.",
+  "read": "Consultar la API",
+  "campaignTitle": "Envía un boletín",
+  "campaignBody": "Importa suscriptores desde un CSV, personaliza cada correo y haz una prueba. Consulta aperturas y clics tras el envío.",
+  "mailTitle": "Responde desde tu dominio",
+  "mailBody": "Lee y responde desde el navegador de tu móvil u ordenador. Tu primer buzón profesional es gratis durante un año.",
+  "example": "Ejemplo de cURL",
+  "copy": "Copiar código",
+  "copied": "Copiado",
+  "select": "Seleccionado · Copia manualmente",
+  "subject": "Tu pedido ha salido",
+  "message": "¡Tu paquete está en camino!",
+  "campaignPreview": "Vista de campaña",
+  "sample": "Ejemplo",
+  "notes": "Notas del estudio · Diciembre",
+  "hi": "Hola, Asha:",
+  "collection": "La colección de invierno llega el viernes. Como suscriptora, puedes verla un día antes.",
+  "bye": "Hasta el jueves, el equipo del estudio",
+  "exampleBox": "Bandeja de ejemplo",
+  "orderChange": "¿Puedo cambiar mi pedido?",
+  "sender": "De Asha",
+  "question": "¿Podrían cambiar el cuaderno azul por el verde?",
+  "reply": "Tu respuesta",
+  "answer": "Hola, Asha. Cambiamos tu pedido. Mañana enviaremos el cuaderno verde.",
+  "activity": "Actividad de envío",
+  "days": "{n} días",
+  "sent": "Enviados",
+  "delivered": "Entregados",
+  "opened": "Abiertos",
+  "recent": "Correos recientes",
+  "sampleData": "Ejemplo",
+  "order": "Confirmación de pedido",
+  "newsletter": "Boletín de diciembre",
+  "loginCode": "Código de acceso",
+  "tracking": "Seguimiento",
+  "after": "Descubre qué ocurre tras el envío.",
+  "trackBody": "Consulta entregas, aperturas, clics y rebotes en tu panel. Recibe actualizaciones en tu aplicación con webhooks.",
+  "testDomain": "Verifica tu dominio gratis",
+  "plans": "Planes",
+  "pricingTitle": "Elige el volumen de correo",
+  "included": "Todos los planes incluyen API, campañas, seguimiento y webhooks.",
+  "monthly": "Mensual",
+  "yearly": "Anual",
+  "discount": "2 meses gratis",
+  "free": "Gratis",
+  "perMonth": "al mes",
+  "perYear": "al año",
+  "emails": "{n} correos al mes",
+  "extra": "+ {n} extra",
+  "daily": "Hasta 100 al día",
+  "unlimited": "Sin límite diario",
+  "compare": "Ver todos los detalles",
+  "estimate": "Precios estimados en {code} al cambio del {date}. Stripe confirma el importe y la moneda al pagar.",
+  "base": "Precios base en USD. Pago en moneda local cuando esté disponible.",
+  "outage": "Cambio no disponible. Se muestran precios en USD.",
+  "pay": "Continuar con Stripe",
+  "faq": "Preguntas frecuentes",
+  "q1": "¿Qué incluye el plan gratuito?",
+  "a1": "Hasta 100 correos al día y 1.000 al mes, 250 contactos y un dominio. Un buzón profesional gratis el primer año.",
+  "q2": "¿Y si necesito más de 100 correos al día?",
+  "a2": "Starter incluye 10.000 correos y 2.000 extra al mes, dos dominios y 1.000 contactos, sin límite diario.",
+  "q3": "¿Puedo enviar sin programar?",
+  "a3": "Sí. Sube un CSV con tus suscriptores, redacta la campaña y envíate una prueba antes de enviarla a tu lista.",
+  "india": "Hecho en India",
+  "product": "Producto",
+  "company": "Empresa",
+  "about": "Quiénes somos",
+  "contact": "Contacto",
+  "partners": "Afiliados",
+  "abuse": "Denunciar abuso",
+  "policies": "Políticas",
+  "privacy": "Privacidad",
+  "terms": "Condiciones",
+  "refund": "Reembolsos",
+  "cookies": "Cookies",
+  "sending": "Envíos",
+  "spam": "Antispam",
+  "usage": "Uso aceptable",
+  "disclaimer": "Aviso legal",
+  "dash": "Panel"
+ },
+ "pt": {
+  "lang": "Idioma",
+  "auto": "Automático",
+  "currency": "Moeda",
+  "menu": "Menu",
+  "products": "Produtos",
+  "pricing": "Preços",
+  "docs": "Guias",
+  "check": "Verificar domínio",
+  "inbox": "Caixa de entrada",
+  "signin": "Entrar",
+  "start": "Começar grátis",
+  "api": "API de e-mail",
+  "campaigns": "Campanhas",
+  "boxes": "Caixas de e-mail",
+  "headline": "Um domínio.",
+  "accent": "Todo o seu e-mail.",
+  "pitch": "Envie códigos de acesso e newsletters e responda aos clientes com seu próprio domínio. Gerencie tudo em um só lugar.",
+  "signup": "Criar conta grátis",
+  "see": "Ver preços",
+  "limits": "1.000 e-mails por mês · Até 100 por dia · Sem cartão",
+  "deliveredOrder": "Aviso de pedido entregue",
+  "newReply": "Nova resposta",
+  "explore": "Conheça a Dakiya",
+  "uses": "Como você usará o e-mail?",
+  "apiTitle": "Envie atualizações de pedidos",
+  "apiBody": "Verifique seu domínio e crie uma chave de API. Envie até 100 e-mails por solicitação e acompanhe as entregas com webhooks.",
+  "read": "Consultar a API",
+  "campaignTitle": "Envie uma newsletter",
+  "campaignBody": "Importe inscritos de um CSV, personalize as mensagens e faça um teste. Acompanhe aberturas e cliques após o envio.",
+  "mailTitle": "Responda pelo seu domínio",
+  "mailBody": "Leia e responda no navegador do celular ou do computador. A primeira caixa profissional é grátis por um ano.",
+  "example": "Exemplo em cURL",
+  "copy": "Copiar código",
+  "copied": "Copiado",
+  "select": "Selecionado · Copie manualmente",
+  "subject": "Seu pedido foi enviado",
+  "message": "Seu pacote está a caminho!",
+  "campaignPreview": "Prévia da campanha",
+  "sample": "Exemplo",
+  "notes": "Notas do estúdio · Dezembro",
+  "hi": "Olá, Asha!",
+  "collection": "A coleção de inverno chega na sexta. Como assinante, você pode conferir tudo um dia antes.",
+  "bye": "Até quinta, equipe do estúdio",
+  "exampleBox": "Caixa de exemplo",
+  "orderChange": "Posso alterar meu pedido?",
+  "sender": "De Asha",
+  "question": "Poderiam trocar o caderno azul pelo verde?",
+  "reply": "Sua resposta",
+  "answer": "Olá, Asha! Alteramos o pedido. O caderno verde será enviado amanhã.",
+  "activity": "Atividade de envio",
+  "days": "{n} dias",
+  "sent": "Enviados",
+  "delivered": "Entregues",
+  "opened": "Abertos",
+  "recent": "E-mails recentes",
+  "sampleData": "Exemplo",
+  "order": "Confirmação do pedido",
+  "newsletter": "Newsletter de dezembro",
+  "loginCode": "Código de acesso",
+  "tracking": "Acompanhamento",
+  "after": "Veja o que acontece após o envio.",
+  "trackBody": "Confira entregas, aberturas, cliques e devoluções no painel. Receba atualizações no seu aplicativo com webhooks.",
+  "testDomain": "Verifique seu domínio grátis",
+  "plans": "Planos",
+  "pricingTitle": "Escolha o volume de e-mails",
+  "included": "Todos os planos incluem API, campanhas, acompanhamento e webhooks.",
+  "monthly": "Mensal",
+  "yearly": "Anual",
+  "discount": "2 meses grátis",
+  "free": "Grátis",
+  "perMonth": "por mês",
+  "perYear": "por ano",
+  "emails": "{n} e-mails por mês",
+  "extra": "+ {n} extras",
+  "daily": "Até 100 por dia",
+  "unlimited": "Sem limite diário",
+  "compare": "Ver detalhes dos planos",
+  "estimate": "Estimativas em {code} pelo câmbio de {date}. A Stripe confirma a moeda e o valor final no pagamento.",
+  "base": "Preços base em USD. Pagamento em moeda local quando disponível.",
+  "outage": "Câmbio indisponível. Preços em USD.",
+  "pay": "Continuar com Stripe",
+  "faq": "Perguntas frequentes",
+  "q1": "O que está incluído no plano grátis?",
+  "a1": "Até 100 e-mails por dia e 1.000 por mês, 250 contatos e um domínio. Uma caixa profissional grátis no primeiro ano.",
+  "q2": "E se eu precisar enviar mais de 100 por dia?",
+  "a2": "O Starter oferece 10.000 e-mails mais 2.000 extras por mês, dois domínios e 1.000 contatos, sem limite diário.",
+  "q3": "Posso enviar sem programar?",
+  "a3": "Sim. Importe um CSV com os inscritos, escreva a campanha e faça um envio de teste antes de enviar para a lista.",
+  "india": "Feito na Índia",
+  "product": "Produto",
+  "company": "Empresa",
+  "about": "Sobre",
+  "contact": "Contato",
+  "partners": "Afiliados",
+  "abuse": "Denunciar abuso",
+  "policies": "Políticas",
+  "privacy": "Privacidade",
+  "terms": "Termos",
+  "refund": "Reembolsos",
+  "cookies": "Cookies",
+  "sending": "Envios",
+  "spam": "Antispam",
+  "usage": "Uso aceitável",
+  "disclaimer": "Aviso legal",
+  "dash": "Painel"
+ },
+ "fr": {
+  "lang": "Langue",
+  "auto": "Automatique",
+  "currency": "Devise",
+  "menu": "Menu",
+  "products": "Produits",
+  "pricing": "Tarifs",
+  "docs": "Guides",
+  "check": "Vérifier le domaine",
+  "inbox": "Messagerie",
+  "signin": "Connexion",
+  "start": "Essai gratuit",
+  "api": "API e-mail",
+  "campaigns": "Campagnes",
+  "boxes": "Boîtes mail",
+  "headline": "Un domaine.",
+  "accent": "Tous vos e-mails.",
+  "pitch": "Envoyez des codes de connexion et des newsletters, et répondez à vos clients depuis votre domaine. Gérez tout au même endroit.",
+  "signup": "Créer un compte gratuit",
+  "see": "Voir les tarifs",
+  "limits": "1 000 e-mails par mois · Jusqu’à 100 par jour · Sans carte",
+  "deliveredOrder": "Avis de commande reçu",
+  "newReply": "Nouvelle réponse",
+  "explore": "Découvrir Dakiya",
+  "uses": "Comment utilisez-vous l’e-mail ?",
+  "apiTitle": "Confirmez une expédition",
+  "apiBody": "Vérifiez votre domaine et créez une clé API. Envoyez jusqu’à 100 e-mails par requête et suivez leur livraison par webhook.",
+  "read": "Consulter la documentation",
+  "campaignTitle": "Envoyez une newsletter",
+  "campaignBody": "Importez vos abonnés au format CSV, personnalisez chaque e-mail et faites un test. Suivez les ouvertures et les clics.",
+  "mailTitle": "Répondez depuis votre domaine",
+  "mailBody": "Lisez vos e-mails et répondez dans votre navigateur sur mobile ou ordinateur. La première boîte professionnelle est gratuite pendant un an.",
+  "example": "Exemple cURL",
+  "copy": "Copier le code",
+  "copied": "Copié",
+  "select": "Sélectionné · Copiez le texte",
+  "subject": "Votre commande a été expédiée",
+  "message": "Votre colis est en route !",
+  "campaignPreview": "Aperçu de la campagne",
+  "sample": "Exemple",
+  "notes": "Actualités du studio · Décembre",
+  "hi": "Bonjour Asha,",
+  "collection": "La collection d’hiver arrive vendredi. Nos abonnés peuvent la découvrir un jour plus tôt.",
+  "bye": "À jeudi, l’équipe du studio",
+  "exampleBox": "Exemple de boîte mail",
+  "orderChange": "Puis-je modifier ma commande ?",
+  "sender": "De Asha",
+  "question": "Pourriez-vous remplacer le carnet bleu par le vert ?",
+  "reply": "Votre réponse",
+  "answer": "Bonjour Asha, votre commande a été modifiée. Le carnet vert partira demain.",
+  "activity": "Activité d’envoi",
+  "days": "{n} jours",
+  "sent": "Envoyés",
+  "delivered": "Livrés",
+  "opened": "Ouverts",
+  "recent": "E-mails récents",
+  "sampleData": "Exemple",
+  "order": "Confirmation de commande",
+  "newsletter": "Newsletter de décembre",
+  "loginCode": "Code de connexion",
+  "tracking": "Suivi des envois",
+  "after": "Que se passe-t-il après l’envoi ?",
+  "trackBody": "Consultez les livraisons, les ouvertures, les clics et les rejets sur votre tableau de bord. Recevez des notifications par webhook dans votre application.",
+  "testDomain": "Vérifier gratuitement le domaine",
+  "plans": "Offres",
+  "pricingTitle": "Choisissez votre volume d’envoi",
+  "included": "Chaque offre inclut l’API, les campagnes, le suivi et les webhooks.",
+  "monthly": "Mensuel",
+  "yearly": "Annuel",
+  "discount": "2 mois offerts",
+  "free": "Gratuit",
+  "perMonth": "par mois",
+  "perYear": "par an",
+  "emails": "{n} e-mails par mois",
+  "extra": "+ {n} offerts",
+  "daily": "100 par jour maximum",
+  "unlimited": "Sans limite par jour",
+  "compare": "Détails des offres",
+  "estimate": "Estimation en {code} au taux du {date}. Stripe confirme le montant et la devise au paiement.",
+  "base": "Tarifs de base en USD. Paiement en devise locale selon disponibilité.",
+  "outage": "Taux indisponible. Prix affichés en USD.",
+  "pay": "Passer à Stripe",
+  "faq": "Questions fréquentes",
+  "q1": "Que comprend l’offre gratuite ?",
+  "a1": "Jusqu’à 100 e-mails par jour et 1 000 par mois, 250 contacts et un domaine. Une boîte professionnelle offerte la première année.",
+  "q2": "Et si j’envoie plus de 100 e-mails par jour ?",
+  "a2": "Starter inclut 10 000 e-mails plus 2 000 offerts par mois, deux domaines et 1 000 contacts, sans limite quotidienne.",
+  "q3": "Puis-je envoyer des e-mails sans coder ?",
+  "a3": "Oui. Importez vos abonnés au format CSV, rédigez votre campagne et envoyez-vous un test avant l’envoi à votre liste.",
+  "india": "Créé en Inde",
+  "product": "Produit",
+  "company": "Entreprise",
+  "about": "À propos",
+  "contact": "Contact",
+  "partners": "Affiliation",
+  "abuse": "Signaler un abus",
+  "policies": "Politiques",
+  "privacy": "Confidentialité",
+  "terms": "Conditions",
+  "refund": "Remboursements",
+  "cookies": "Cookies",
+  "sending": "Envoi",
+  "spam": "Antispam",
+  "usage": "Usage autorisé",
+  "disclaimer": "Mentions légales",
+  "dash": "Tableau de bord"
+ },
+ "de": {
+  "lang": "Sprache",
+  "auto": "Automatisch",
+  "currency": "Währung",
+  "menu": "Menü",
+  "products": "Produkte",
+  "pricing": "Preise",
+  "docs": "Doku",
+  "check": "Domain prüfen",
+  "inbox": "Posteingang",
+  "signin": "Anmelden",
+  "start": "Gratis starten",
+  "api": "E-Mail-API",
+  "campaigns": "Kampagnen",
+  "boxes": "Postfächer",
+  "headline": "Eine Domain.",
+  "accent": "Alle E-Mails.",
+  "pitch": "Versende Anmeldecodes und Newsletter und beantworte Kundenanfragen über deine eigene Domain. Alles an einem Ort.",
+  "signup": "Gratis registrieren",
+  "see": "Preise ansehen",
+  "limits": "1.000 E-Mails im Monat · Bis zu 100 am Tag · Keine Karte nötig",
+  "deliveredOrder": "Bestellinfo zugestellt",
+  "newReply": "Neue Kundenantwort",
+  "explore": "Dakiya entdecken",
+  "uses": "Wie nutzt du E-Mails?",
+  "apiTitle": "Bestellstatus senden",
+  "apiBody": "Bestätige deine Domain und erstelle einen API-Schlüssel. Sende bis zu 100 E-Mails pro Anfrage und verfolge die Zustellung per Webhook.",
+  "read": "API-Doku lesen",
+  "campaignTitle": "Newsletter versenden",
+  "campaignBody": "Importiere Abonnenten per CSV, personalisiere die Nachrichten und teste den Versand. Verfolge Öffnungen und Klicks.",
+  "mailTitle": "Mit eigener Domain antworten",
+  "mailBody": "Lies und beantworte E-Mails im Browser auf dem Handy oder Computer. Dein erstes geschäftliches Postfach ist ein Jahr kostenlos.",
+  "example": "cURL-Beispiel",
+  "copy": "Code kopieren",
+  "copied": "Kopiert",
+  "select": "Markiert · Bitte kopieren",
+  "subject": "Deine Bestellung wurde verschickt",
+  "message": "Dein Paket ist unterwegs!",
+  "campaignPreview": "Kampagnenvorschau",
+  "sample": "Beispiel",
+  "notes": "Studio-News · Dezember",
+  "hi": "Hallo Asha,",
+  "collection": "die Winterkollektion erscheint am Freitag. Als Abonnentin kannst du sie einen Tag früher ansehen.",
+  "bye": "Bis Donnerstag, dein Studio-Team",
+  "exampleBox": "Beispielpostfach",
+  "orderChange": "Kann ich die Bestellung ändern?",
+  "sender": "Von Asha",
+  "question": "Könnte ich das grüne statt des blauen Notizbuchs bekommen?",
+  "reply": "Deine Antwort",
+  "answer": "Hallo Asha, wir haben die Bestellung geändert. Das grüne Notizbuch geht morgen raus.",
+  "activity": "Versandaktivität",
+  "days": "{n} Tage",
+  "sent": "Gesendet",
+  "delivered": "Zugestellt",
+  "opened": "Geöffnet",
+  "recent": "Letzte E-Mails",
+  "sampleData": "Beispiel",
+  "order": "Bestellbestätigung",
+  "newsletter": "Dezember-Newsletter",
+  "loginCode": "Anmeldecode",
+  "tracking": "Sendungsverfolgung",
+  "after": "Was passiert nach dem Versand?",
+  "trackBody": "Prüfe Zustellungen, Öffnungen, Klicks und Rückläufer im Dashboard. Webhooks senden Updates direkt an deine App.",
+  "testDomain": "Domain kostenlos prüfen",
+  "plans": "Tarife",
+  "pricingTitle": "Wähle dein Versandvolumen",
+  "included": "Alle Tarife enthalten API, Kampagnen, Tracking und Webhooks.",
+  "monthly": "Monatlich",
+  "yearly": "Jährlich",
+  "discount": "2 Monate gratis",
+  "free": "Gratis",
+  "perMonth": "pro Monat",
+  "perYear": "pro Jahr",
+  "emails": "{n} E-Mails im Monat",
+  "extra": "+ {n} extra",
+  "daily": "Bis zu 100 pro Tag",
+  "unlimited": "Kein Tageslimit",
+  "compare": "Alle Tarifdetails",
+  "estimate": "Schätzwerte in {code} zum Kurs vom {date}. Stripe bestätigt Währung und Endbetrag an der Kasse.",
+  "base": "Basispreise in USD. Lokale Währung je nach Verfügbarkeit.",
+  "outage": "Kein aktueller Kurs verfügbar. Preise in USD.",
+  "pay": "Weiter zu Stripe",
+  "faq": "Häufige Fragen",
+  "q1": "Was ist kostenlos enthalten?",
+  "a1": "Bis zu 100 E-Mails täglich und 1.000 monatlich, 250 Kontakte und eine Domain. Ein geschäftliches Postfach ist im ersten Jahr gratis.",
+  "q2": "Was ist, wenn ich mehr als 100 E-Mails am Tag sende?",
+  "a2": "Starter bietet monatlich 10.000 E-Mails und 2.000 extra, zwei Domains und 1.000 Kontakte ohne Tageslimit.",
+  "q3": "Geht es auch ohne Programmierung?",
+  "a3": "Ja. Lade deine Abonnenten als CSV hoch, erstelle die Kampagne und sende dir vor dem Versand eine Testnachricht.",
+  "india": "Entwickelt in Indien",
+  "product": "Produkt",
+  "company": "Unternehmen",
+  "about": "Über uns",
+  "contact": "Kontakt",
+  "partners": "Partner",
+  "abuse": "Missbrauch melden",
+  "policies": "Richtlinien",
+  "privacy": "Datenschutz",
+  "terms": "AGB",
+  "refund": "Erstattungen",
+  "cookies": "Cookies",
+  "sending": "Versand",
+  "spam": "Spamschutz",
+  "usage": "Zulässige Nutzung",
+  "disclaimer": "Haftungsausschluss",
+  "dash": "Dashboard"
+ },
+ "ar": {
+  "lang": "اللغة",
+  "auto": "تلقائي",
+  "currency": "العملة",
+  "menu": "القائمة",
+  "products": "المنتجات",
+  "pricing": "الأسعار",
+  "docs": "الدليل",
+  "check": "فحص النطاق",
+  "inbox": "البريد الوارد",
+  "signin": "دخول",
+  "start": "ابدأ مجانًا",
+  "api": "واجهة البريد API",
+  "campaigns": "الحملات",
+  "boxes": "صناديق البريد",
+  "headline": "نطاق واحد.",
+  "accent": "لكل رسائلك.",
+  "pitch": "أرسل رموز الدخول والنشرات البريدية وردّ على عملائك من نطاقك الخاص. أدر كل شيء من مكان واحد.",
+  "signup": "أنشئ حسابًا مجانيًا",
+  "see": "عرض الأسعار",
+  "limits": "١٬٠٠٠ رسالة شهريًا · حتى ١٠٠ يوميًا · لا حاجة إلى بطاقة",
+  "deliveredOrder": "تم تسليم تحديث الطلب",
+  "newReply": "رد جديد من العميل",
+  "explore": "اكتشف Dakiya",
+  "uses": "كيف ستستخدم البريد الإلكتروني؟",
+  "apiTitle": "أرسل تحديثًا عن الطلب",
+  "apiBody": "تحقق من نطاقك وأنشئ مفتاح API. أرسل حتى ١٠٠ رسالة في كل طلب وتابع التسليم عبر Webhooks.",
+  "read": "اقرأ دليل API",
+  "campaignTitle": "أرسل نشرة بريدية",
+  "campaignBody": "استورد المشتركين من ملف CSV وخصّص الرسائل ثم أرسل نسخة تجريبية. تابع مرات الفتح والنقر.",
+  "mailTitle": "ردّ من نطاقك",
+  "mailBody": "اقرأ الرسائل وردّ عليها من متصفح الهاتف أو الكمبيوتر. صندوق البريد التجاري الأول مجاني لمدة سنة.",
+  "example": "مثال cURL",
+  "copy": "نسخ الكود",
+  "copied": "تم النسخ",
+  "select": "تم التحديد · انسخ يدويًا",
+  "subject": "تم شحن طلبك",
+  "message": "طردك في الطريق إليك!",
+  "campaignPreview": "معاينة الحملة",
+  "sample": "مثال",
+  "notes": "أخبار الاستوديو · ديسمبر",
+  "hi": "مرحبًا آشا،",
+  "collection": "تصل تشكيلتنا الشتوية يوم الجمعة. يمكنك بصفتك مشتركة تصفحها قبل يوم من إطلاقها.",
+  "bye": "نراك الخميس، فريق الاستوديو",
+  "exampleBox": "نموذج للبريد الوارد",
+  "orderChange": "هل يمكن تعديل طلبي؟",
+  "sender": "من آشا",
+  "question": "هل يمكن استبدال الدفتر الأزرق بالأخضر؟",
+  "reply": "ردك",
+  "answer": "مرحبًا آشا، عدّلنا طلبك وسنشحن الدفتر الأخضر غدًا.",
+  "activity": "نشاط الإرسال",
+  "days": "{n} يومًا",
+  "sent": "المرسلة",
+  "delivered": "المسلّمة",
+  "opened": "المفتوحة",
+  "recent": "أحدث الرسائل",
+  "sampleData": "بيانات تجريبية",
+  "order": "تأكيد الطلب",
+  "newsletter": "نشرة ديسمبر",
+  "loginCode": "رمز الدخول",
+  "tracking": "تتبّع التسليم",
+  "after": "اعرف ما يحدث بعد الإرسال.",
+  "trackBody": "راقب التسليم والفتح والنقر والارتداد من لوحة التحكم. تصلك التحديثات مباشرة في تطبيقك عبر Webhooks.",
+  "testDomain": "افحص نطاقك مجانًا",
+  "plans": "الباقات",
+  "pricingTitle": "اختر عدد الرسائل",
+  "included": "تشمل كل الباقات واجهة API والحملات والتتبّع وWebhooks.",
+  "monthly": "شهري",
+  "yearly": "سنوي",
+  "discount": "شهران مجانًا",
+  "free": "مجانًا",
+  "perMonth": "شهريًا",
+  "perYear": "سنويًا",
+  "emails": "{n} رسالة شهريًا",
+  "extra": "+ {n} إضافية",
+  "daily": "حتى ١٠٠ يوميًا",
+  "unlimited": "بلا حد يومي",
+  "compare": "تفاصيل الباقات",
+  "estimate": "تقديرات بعملة {code} بسعر صرف {date}. تؤكد Stripe المبلغ النهائي والعملة عند الدفع.",
+  "base": "الأسعار الأساسية بالدولار الأمريكي. تتاح العملة المحلية حسب الأهلية.",
+  "outage": "سعر الصرف غير متاح. نعرض الأسعار بالدولار الأمريكي.",
+  "pay": "المتابعة إلى Stripe",
+  "faq": "الأسئلة الشائعة",
+  "q1": "ماذا تشمل الباقة المجانية؟",
+  "a1": "حتى ١٠٠ رسالة يوميًا و١٬٠٠٠ شهريًا و٢٥٠ جهة اتصال ونطاق واحد. صندوق بريد تجاري مجاني للسنة الأولى.",
+  "q2": "ماذا لو أردت إرسال أكثر من ١٠٠ رسالة يوميًا؟",
+  "a2": "تشمل باقة Starter عشرة آلاف رسالة وألفي رسالة إضافية كل شهر ونطاقين وألف جهة اتصال بلا حد يومي.",
+  "q3": "هل يمكنني الإرسال دون برمجة؟",
+  "a3": "نعم. ارفع ملف CSV للمشتركين واكتب حملتك وأرسل لنفسك رسالة تجريبية قبل الإرسال للجميع.",
+  "india": "صُنع في الهند",
+  "product": "المنتج",
+  "company": "الشركة",
+  "about": "من نحن",
+  "contact": "التواصل",
+  "partners": "الشركاء",
+  "abuse": "الإبلاغ عن إساءة",
+  "policies": "السياسات",
+  "privacy": "الخصوصية",
+  "terms": "الشروط",
+  "refund": "استرداد الأموال",
+  "cookies": "ملفات تعريف الارتباط",
+  "sending": "الإرسال",
+  "spam": "مكافحة الرسائل المزعجة",
+  "usage": "الاستخدام المقبول",
+  "disclaimer": "إخلاء المسؤولية",
+  "dash": "لوحة التحكم"
+ },
+ "zh": {
+  "lang": "语言",
+  "auto": "自动",
+  "currency": "货币",
+  "menu": "菜单",
+  "products": "产品",
+  "pricing": "价格",
+  "docs": "文档",
+  "check": "域名检测",
+  "inbox": "网页版邮箱",
+  "signin": "登录",
+  "start": "免费开始",
+  "api": "邮件 API",
+  "campaigns": "营销活动",
+  "boxes": "企业邮箱",
+  "headline": "一个域名，",
+  "accent": "收发所有邮件。",
+  "pitch": "用自己的域名发送登录验证码和电子简报，回复客户邮件，在一处管理所有沟通。",
+  "signup": "免费创建账户",
+  "see": "查看价格",
+  "limits": "每月 1,000 封 · 每天最多 100 封 · 无需银行卡",
+  "deliveredOrder": "订单通知已送达",
+  "newReply": "收到客户回复",
+  "explore": "探索 Dakiya",
+  "uses": "您想如何使用邮件？",
+  "apiTitle": "发送订单通知",
+  "apiBody": "验证域名并创建 API 密钥。每次请求最多发送 100 封邮件，通过 Webhook 跟踪送达情况。",
+  "read": "阅读 API 文档",
+  "campaignTitle": "发送电子简报",
+  "campaignBody": "从 CSV 导入订阅者，定制每封邮件并测试发送。发送后跟踪打开和点击情况。",
+  "mailTitle": "用自己的域名回复",
+  "mailBody": "在手机或电脑浏览器中阅读和回复邮件。首个企业邮箱免费使用一年。",
+  "example": "cURL 示例",
+  "copy": "复制代码",
+  "copied": "已复制",
+  "select": "已选中，请手动复制",
+  "subject": "您的订单已发货",
+  "message": "您的包裹正在配送中！",
+  "campaignPreview": "活动预览",
+  "sample": "示例",
+  "notes": "工作室通讯 · 12 月",
+  "hi": "Asha，您好！",
+  "collection": "冬季系列将于周五上线。作为订阅者，您可以提前一天浏览新品。",
+  "bye": "周四见！工作室团队",
+  "exampleBox": "收件箱示例",
+  "orderChange": "可以修改订单吗？",
+  "sender": "来自 Asha",
+  "question": "能把蓝色笔记本换成绿色的吗？",
+  "reply": "您的回复",
+  "answer": "Asha，您好！订单已修改，绿色笔记本明天发货。",
+  "activity": "发送概览",
+  "days": "{n} 天",
+  "sent": "已发送",
+  "delivered": "已送达",
+  "opened": "已打开",
+  "recent": "最近邮件",
+  "sampleData": "示例数据",
+  "order": "订单确认",
+  "newsletter": "12 月简报",
+  "loginCode": "登录验证码",
+  "tracking": "送达跟踪",
+  "after": "了解邮件发送后的情况。",
+  "trackBody": "在控制面板中查看送达、打开、点击和退信情况。通过 Webhook 将更新直接发送到您的应用。",
+  "testDomain": "免费检测域名",
+  "plans": "套餐",
+  "pricingTitle": "选择邮件发送量",
+  "included": "所有套餐均包含 API、营销活动、跟踪和 Webhook。",
+  "monthly": "按月",
+  "yearly": "按年",
+  "discount": "免费 2 个月",
+  "free": "免费",
+  "perMonth": "每月",
+  "perYear": "每年",
+  "emails": "每月 {n} 封",
+  "extra": "额外赠送 {n} 封",
+  "daily": "每天最多 100 封",
+  "unlimited": "无每日限制",
+  "compare": "查看套餐详情",
+  "estimate": "按 {date} 的汇率估算，单位为 {code}。最终金额和币种以 Stripe 结账页面为准。",
+  "base": "基础价格为美元。符合条件时可使用当地货币付款。",
+  "outage": "暂无可用汇率，显示美元价格。",
+  "pay": "前往 Stripe",
+  "faq": "常见问题",
+  "q1": "免费套餐包括什么？",
+  "a1": "每天最多发送 100 封，每月最多 1,000 封。支持 250 位联系人和 1 个域名。首个企业邮箱第一年免费。",
+  "q2": "每天需要发送超过 100 封怎么办？",
+  "a2": "Starter 每月含 10,000 封邮件，另赠 2,000 封，支持两个域名和 1,000 位联系人，无每日限制。",
+  "q3": "可以不用写代码吗？",
+  "a3": "可以。上传订阅者 CSV 文件，撰写邮件，向自己发送测试邮件后再群发。",
+  "india": "印度制造",
+  "product": "产品",
+  "company": "公司",
+  "about": "关于我们",
+  "contact": "联系我们",
+  "partners": "合作伙伴",
+  "abuse": "举报滥用",
+  "policies": "政策",
+  "privacy": "隐私",
+  "terms": "条款",
+  "refund": "退款",
+  "cookies": "Cookie",
+  "sending": "发送",
+  "spam": "反垃圾邮件",
+  "usage": "使用规范",
+  "disclaimer": "免责声明",
+  "dash": "控制面板"
+ },
+ "ja": {
+  "lang": "言語",
+  "auto": "自動",
+  "currency": "通貨",
+  "menu": "メニュー",
+  "products": "製品",
+  "pricing": "料金",
+  "docs": "ガイド",
+  "check": "ドメイン確認",
+  "inbox": "受信トレイ",
+  "signin": "ログイン",
+  "start": "無料で始める",
+  "api": "メール API",
+  "campaigns": "キャンペーン",
+  "boxes": "メールボックス",
+  "headline": "ひとつのドメインで、",
+  "accent": "すべてのメールを。",
+  "pitch": "独自ドメインでログインコードやニュースレターを送り、お客様のメールに返信。すべてを一か所で管理できます。",
+  "signup": "無料アカウントを作成",
+  "see": "料金を見る",
+  "limits": "月1,000通・1日100通まで・カード不要",
+  "deliveredOrder": "注文通知を配信しました",
+  "newReply": "お客様からの返信",
+  "explore": "Dakiya の機能",
+  "uses": "メールをどう活用しますか？",
+  "apiTitle": "注文状況を通知",
+  "apiBody": "ドメインを認証し、API キーを作成します。1回のリクエストで最大100通を送信し、Webhook で配信を追跡できます。",
+  "read": "API ドキュメントを読む",
+  "campaignTitle": "ニュースレターを配信",
+  "campaignBody": "CSV から購読者を取り込み、内容を個別に調整してテスト送信。配信後は開封やクリックを確認できます。",
+  "mailTitle": "独自ドメインで返信",
+  "mailBody": "スマートフォンやパソコンのブラウザからメールを読み、返信できます。最初のビジネス用メールボックスは1年間無料です。",
+  "example": "cURL の例",
+  "copy": "コードをコピー",
+  "copied": "コピーしました",
+  "select": "選択済み・手動でコピー",
+  "subject": "ご注文の商品を発送しました",
+  "message": "お荷物を配送中です！",
+  "campaignPreview": "配信プレビュー",
+  "sample": "サンプル",
+  "notes": "スタジオ便り・12月号",
+  "hi": "アーシャ様",
+  "collection": "冬の新作は金曜に登場します。購読者の方は前日からご覧いただけます。",
+  "bye": "木曜日にお会いしましょう。スタジオ一同",
+  "exampleBox": "受信例",
+  "orderChange": "注文内容を変更できますか？",
+  "sender": "アーシャより",
+  "question": "青いノートを緑のノートに変更できますか？",
+  "reply": "返信内容",
+  "answer": "アーシャ様、ご注文を変更しました。緑のノートを明日発送します。",
+  "activity": "送信状況",
+  "days": "{n}日間",
+  "sent": "送信済み",
+  "delivered": "配信済み",
+  "opened": "開封済み",
+  "recent": "最近のメール",
+  "sampleData": "サンプル",
+  "order": "注文確認",
+  "newsletter": "12月のニュースレター",
+  "loginCode": "ログインコード",
+  "tracking": "配信の追跡",
+  "after": "送信後の状況を確認。",
+  "trackBody": "ダッシュボードで配信、開封、クリック、バウンスを確認。Webhook でアプリに更新を通知できます。",
+  "testDomain": "無料でドメインを確認",
+  "plans": "プラン",
+  "pricingTitle": "送信数を選択",
+  "included": "全プランに API、キャンペーン、追跡、Webhook が含まれます。",
+  "monthly": "月払い",
+  "yearly": "年払い",
+  "discount": "2か月分無料",
+  "free": "無料",
+  "perMonth": "月額",
+  "perYear": "年額",
+  "emails": "月 {n} 通",
+  "extra": "追加 {n} 通",
+  "daily": "1日100通まで",
+  "unlimited": "1日の上限なし",
+  "compare": "プランの詳細を見る",
+  "estimate": "{date} の為替レートを使用した {code} の概算です。最終的な通貨と金額は Stripe 決済画面で確認できます。",
+  "base": "基本価格は米ドルです。対応地域では現地通貨でお支払いいただけます。",
+  "outage": "為替レートを取得できないため、米ドルで表示しています。",
+  "pay": "Stripe へ進む",
+  "faq": "よくある質問",
+  "q1": "無料プランの内容は？",
+  "a1": "1日100通、月1,000通まで。連絡先250件、ドメイン1つを登録できます。最初のビジネス用メールボックスは初年度無料です。",
+  "q2": "1日100通を超える場合は？",
+  "a2": "Starter なら月10,000通に加えて2,000通分の特典があり、ドメイン2つと連絡先1,000件を登録できます。1日の上限はありません。",
+  "q3": "コードを書かずに送信できますか？",
+  "a3": "はい。購読者の CSV をアップロードし、メールを作成して自分宛てにテスト送信してから一斉送信できます。",
+  "india": "インド発",
+  "product": "製品",
+  "company": "会社",
+  "about": "会社概要",
+  "contact": "お問い合わせ",
+  "partners": "パートナー",
+  "abuse": "不正利用の報告",
+  "policies": "ポリシー",
+  "privacy": "プライバシー",
+  "terms": "利用規約",
+  "refund": "返金",
+  "cookies": "Cookie",
+  "sending": "送信",
+  "spam": "迷惑メール対策",
+  "usage": "適正利用",
+  "disclaimer": "免責事項",
+  "dash": "ダッシュボード"
+ }
+};
+const {currencies,zones,snapshot}={"currencies":{"AC":"SHP","AD":"EUR","AE":"AED","AF":"AFN","AG":"XCD","AI":"XCD","AL":"ALL","AM":"AMD","AO":"AOA","AR":"ARS","AS":"USD","AT":"EUR","AU":"AUD","AW":"AWG","AX":"EUR","AZ":"AZN","BA":"BAM","BB":"BBD","BD":"BDT","BE":"EUR","BF":"XOF","BG":"EUR","BH":"BHD","BI":"BIF","BJ":"XOF","BL":"EUR","BM":"BMD","BN":"BND","BO":"BOB","BQ":"USD","BR":"BRL","BS":"BSD","BT":"BTN","BV":"NOK","BW":"BWP","BY":"BYN","BZ":"BZD","CA":"CAD","CC":"AUD","CD":"CDF","CF":"XAF","CG":"XAF","CH":"CHF","CI":"XOF","CK":"NZD","CL":"CLP","CM":"XAF","CN":"CNY","CO":"COP","CR":"CRC","CU":"CUP","CV":"CVE","CW":"XCG","CX":"AUD","CY":"EUR","CZ":"CZK","DE":"EUR","DG":"USD","DJ":"DJF","DK":"DKK","DM":"XCD","DO":"DOP","DZ":"DZD","EA":"EUR","EC":"USD","EE":"EUR","EG":"EGP","EH":"MAD","ER":"ERN","ES":"EUR","ET":"ETB","EU":"EUR","FI":"EUR","FJ":"FJD","FK":"FKP","FM":"USD","FO":"DKK","FR":"EUR","GA":"XAF","GB":"GBP","GD":"XCD","GE":"GEL","GF":"EUR","GG":"GBP","GH":"GHS","GI":"GIP","GL":"DKK","GM":"GMD","GN":"GNF","GP":"EUR","GQ":"XAF","GR":"EUR","GS":"GBP","GT":"GTQ","GU":"USD","GW":"XOF","GY":"GYD","HK":"HKD","HM":"AUD","HN":"HNL","HR":"EUR","HT":"HTG","HU":"HUF","IC":"EUR","ID":"IDR","IE":"EUR","IL":"ILS","IM":"GBP","IN":"INR","IO":"USD","IQ":"IQD","IR":"IRR","IS":"ISK","IT":"EUR","JE":"GBP","JM":"JMD","JO":"JOD","JP":"JPY","KE":"KES","KG":"KGS","KH":"KHR","KI":"AUD","KM":"KMF","KN":"XCD","KP":"KPW","KR":"KRW","KW":"KWD","KY":"KYD","KZ":"KZT","LA":"LAK","LB":"LBP","LC":"XCD","LI":"CHF","LK":"LKR","LR":"LRD","LS":"ZAR","LT":"EUR","LU":"EUR","LV":"EUR","LY":"LYD","MA":"MAD","MC":"EUR","MD":"MDL","ME":"EUR","MF":"EUR","MG":"MGA","MH":"USD","MK":"MKD","ML":"XOF","MM":"MMK","MN":"MNT","MO":"MOP","MP":"USD","MQ":"EUR","MR":"MRU","MS":"XCD","MT":"EUR","MU":"MUR","MV":"MVR","MW":"MWK","MX":"MXN","MY":"MYR","MZ":"MZN","NA":"NAD","NC":"XPF","NE":"XOF","NF":"AUD","NG":"NGN","NI":"NIO","NL":"EUR","NO":"NOK","NP":"NPR","NR":"AUD","NU":"NZD","NZ":"NZD","OM":"OMR","PA":"PAB","PE":"PEN","PF":"XPF","PG":"PGK","PH":"PHP","PK":"PKR","PL":"PLN","PM":"EUR","PN":"NZD","PR":"USD","PS":"ILS","PT":"EUR","PW":"USD","PY":"PYG","QA":"QAR","RE":"EUR","RO":"RON","RS":"RSD","RU":"RUB","RW":"RWF","SA":"SAR","SB":"SBD","SC":"SCR","SD":"SDG","SE":"SEK","SG":"SGD","SH":"SHP","SI":"EUR","SJ":"NOK","SK":"EUR","SL":"SLE","SM":"EUR","SN":"XOF","SO":"SOS","SR":"SRD","SS":"SSP","ST":"STN","SV":"USD","SX":"XCG","SY":"SYP","SZ":"SZL","TA":"GBP","TC":"USD","TD":"XAF","TF":"EUR","TG":"XOF","TH":"THB","TJ":"TJS","TK":"NZD","TL":"USD","TM":"TMT","TN":"TND","TO":"TOP","TR":"TRY","TT":"TTD","TV":"AUD","TW":"TWD","TZ":"TZS","UA":"UAH","UG":"UGX","UM":"USD","US":"USD","UY":"UYU","UZ":"UZS","VA":"EUR","VC":"XCD","VE":"VES","VG":"USD","VI":"USD","VN":"VND","VU":"VUV","WF":"XPF","WS":"WST","XK":"EUR","YE":"YER","YT":"EUR","ZA":"ZAR","ZM":"ZMW","ZW":"ZWG"},"zones":{"Europe/Andorra":"AD","Asia/Dubai":"AE","Asia/Kabul":"AF","America/Antigua":"AG","America/Anguilla":"AI","Europe/Tirane":"AL","Asia/Yerevan":"AM","Africa/Luanda":"AO","America/Argentina/Buenos_Aires":"AR","America/Buenos_Aires":"AR","America/Argentina/Cordoba":"AR","America/Cordoba":"AR","America/Argentina/Salta":"AR","America/Argentina/Jujuy":"AR","America/Jujuy":"AR","America/Argentina/Tucuman":"AR","America/Argentina/Catamarca":"AR","America/Catamarca":"AR","America/Argentina/La_Rioja":"AR","America/Argentina/San_Juan":"AR","America/Argentina/Mendoza":"AR","America/Mendoza":"AR","America/Argentina/San_Luis":"AR","America/Argentina/Rio_Gallegos":"AR","America/Argentina/Ushuaia":"AR","Pacific/Pago_Pago":"AS","Europe/Vienna":"AT","Australia/Lord_Howe":"AU","Antarctica/Macquarie":"AU","Australia/Hobart":"AU","Australia/Melbourne":"AU","Australia/Sydney":"AU","Australia/Broken_Hill":"AU","Australia/Brisbane":"AU","Australia/Lindeman":"AU","Australia/Adelaide":"AU","Australia/Darwin":"AU","Australia/Perth":"AU","Australia/Eucla":"AU","America/Aruba":"AW","Europe/Mariehamn":"AX","Asia/Baku":"AZ","Europe/Sarajevo":"BA","America/Barbados":"BB","Asia/Dhaka":"BD","Europe/Brussels":"BE","Africa/Ouagadougou":"BF","Europe/Sofia":"BG","Asia/Bahrain":"BH","Africa/Bujumbura":"BI","Africa/Porto-Novo":"BJ","America/St_Barthelemy":"BL","Atlantic/Bermuda":"BM","Asia/Brunei":"BN","America/La_Paz":"BO","America/Kralendijk":"BQ","America/Noronha":"BR","America/Belem":"BR","America/Fortaleza":"BR","America/Recife":"BR","America/Araguaina":"BR","America/Maceio":"BR","America/Bahia":"BR","America/Sao_Paulo":"BR","America/Campo_Grande":"BR","America/Cuiaba":"BR","America/Santarem":"BR","America/Porto_Velho":"BR","America/Boa_Vista":"BR","America/Manaus":"BR","America/Eirunepe":"BR","America/Rio_Branco":"BR","America/Nassau":"BS","Asia/Thimphu":"BT","Africa/Gaborone":"BW","Europe/Minsk":"BY","America/Belize":"BZ","America/St_Johns":"CA","America/Halifax":"CA","America/Glace_Bay":"CA","America/Moncton":"CA","America/Goose_Bay":"CA","America/Blanc-Sablon":"CA","America/Toronto":"CA","America/Iqaluit":"CA","America/Atikokan":"CA","America/Coral_Harbour":"CA","America/Winnipeg":"CA","America/Resolute":"CA","America/Rankin_Inlet":"CA","America/Regina":"CA","America/Swift_Current":"CA","America/Edmonton":"CA","America/Cambridge_Bay":"CA","America/Inuvik":"CA","America/Vancouver":"CA","America/Creston":"CA","America/Dawson_Creek":"CA","America/Fort_Nelson":"CA","America/Whitehorse":"CA","America/Dawson":"CA","Indian/Cocos":"CC","Africa/Kinshasa":"CD","Africa/Lubumbashi":"CD","Africa/Bangui":"CF","Africa/Brazzaville":"CG","Europe/Zurich":"CH","Africa/Abidjan":"CI","Pacific/Rarotonga":"CK","America/Santiago":"CL","America/Coyhaique":"CL","America/Punta_Arenas":"CL","Pacific/Easter":"CL","Africa/Douala":"CM","Asia/Shanghai":"CN","Asia/Urumqi":"CN","America/Bogota":"CO","America/Costa_Rica":"CR","America/Havana":"CU","Atlantic/Cape_Verde":"CV","America/Curacao":"CW","Indian/Christmas":"CX","Asia/Nicosia":"CY","Asia/Famagusta":"CY","Europe/Prague":"CZ","Europe/Berlin":"DE","Europe/Busingen":"DE","Africa/Djibouti":"DJ","Europe/Copenhagen":"DK","America/Dominica":"DM","America/Santo_Domingo":"DO","Africa/Algiers":"DZ","America/Guayaquil":"EC","Pacific/Galapagos":"EC","Europe/Tallinn":"EE","Africa/Cairo":"EG","Africa/El_Aaiun":"EH","Africa/Asmara":"ER","Africa/Asmera":"ER","Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Africa/Addis_Ababa":"ET","Europe/Helsinki":"FI","Pacific/Fiji":"FJ","Atlantic/Stanley":"FK","Pacific/Chuuk":"FM","Pacific/Truk":"FM","Pacific/Pohnpei":"FM","Pacific/Ponape":"FM","Pacific/Kosrae":"FM","Atlantic/Faroe":"FO","Atlantic/Faeroe":"FO","Europe/Paris":"FR","Africa/Libreville":"GA","Europe/London":"GB","America/Grenada":"GD","Asia/Tbilisi":"GE","America/Cayenne":"GF","Europe/Guernsey":"GG","Africa/Accra":"GH","Europe/Gibraltar":"GI","America/Nuuk":"GL","America/Godthab":"GL","America/Danmarkshavn":"GL","America/Scoresbysund":"GL","America/Thule":"GL","Africa/Banjul":"GM","Africa/Conakry":"GN","America/Guadeloupe":"GP","Africa/Malabo":"GQ","Europe/Athens":"GR","Atlantic/South_Georgia":"GS","America/Guatemala":"GT","Pacific/Guam":"GU","Africa/Bissau":"GW","America/Guyana":"GY","Asia/Hong_Kong":"HK","America/Tegucigalpa":"HN","Europe/Zagreb":"HR","America/Port-au-Prince":"HT","Europe/Budapest":"HU","Asia/Jakarta":"ID","Asia/Pontianak":"ID","Asia/Makassar":"ID","Asia/Jayapura":"ID","Europe/Dublin":"IE","Asia/Jerusalem":"IL","Europe/Isle_of_Man":"IM","Asia/Kolkata":"IN","Asia/Calcutta":"IN","Indian/Chagos":"IO","Asia/Baghdad":"IQ","Asia/Tehran":"IR","Atlantic/Reykjavik":"IS","Europe/Rome":"IT","Europe/Jersey":"JE","America/Jamaica":"JM","Asia/Amman":"JO","Asia/Tokyo":"JP","Africa/Nairobi":"KE","Asia/Bishkek":"KG","Asia/Phnom_Penh":"KH","Pacific/Tarawa":"KI","Pacific/Kanton":"KI","Pacific/Enderbury":"KI","Pacific/Kiritimati":"KI","Indian/Comoro":"KM","America/St_Kitts":"KN","Asia/Pyongyang":"KP","Asia/Seoul":"KR","Asia/Kuwait":"KW","America/Cayman":"KY","Asia/Almaty":"KZ","Asia/Qyzylorda":"KZ","Asia/Qostanay":"KZ","Asia/Aqtobe":"KZ","Asia/Aqtau":"KZ","Asia/Atyrau":"KZ","Asia/Oral":"KZ","Asia/Vientiane":"LA","Asia/Beirut":"LB","America/St_Lucia":"LC","Europe/Vaduz":"LI","Asia/Colombo":"LK","Africa/Monrovia":"LR","Africa/Maseru":"LS","Europe/Vilnius":"LT","Europe/Luxembourg":"LU","Europe/Riga":"LV","Africa/Tripoli":"LY","Africa/Casablanca":"MA","Europe/Monaco":"MC","Europe/Chisinau":"MD","Europe/Podgorica":"ME","America/Marigot":"MF","Indian/Antananarivo":"MG","Pacific/Majuro":"MH","Pacific/Kwajalein":"MH","Europe/Skopje":"MK","Africa/Bamako":"ML","Asia/Yangon":"MM","Asia/Rangoon":"MM","Asia/Ulaanbaatar":"MN","Asia/Hovd":"MN","Asia/Macau":"MO","Pacific/Saipan":"MP","America/Martinique":"MQ","Africa/Nouakchott":"MR","America/Montserrat":"MS","Europe/Malta":"MT","Indian/Mauritius":"MU","Indian/Maldives":"MV","Africa/Blantyre":"MW","America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX","America/Ciudad_Juarez":"MX","America/Ojinaga":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY","Africa/Maputo":"MZ","Africa/Windhoek":"NA","Pacific/Noumea":"NC","Africa/Niamey":"NE","Pacific/Norfolk":"NF","Africa/Lagos":"NG","America/Managua":"NI","Europe/Amsterdam":"NL","Europe/Oslo":"NO","Asia/Kathmandu":"NP","Asia/Katmandu":"NP","Pacific/Nauru":"NR","Pacific/Niue":"NU","Pacific/Auckland":"NZ","Pacific/Chatham":"NZ","Asia/Muscat":"OM","America/Panama":"PA","America/Lima":"PE","Pacific/Tahiti":"PF","Pacific/Marquesas":"PF","Pacific/Gambier":"PF","Pacific/Port_Moresby":"PG","Pacific/Bougainville":"PG","Asia/Manila":"PH","Asia/Karachi":"PK","Europe/Warsaw":"PL","America/Miquelon":"PM","Pacific/Pitcairn":"PN","America/Puerto_Rico":"PR","Asia/Gaza":"PS","Asia/Hebron":"PS","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","Atlantic/Azores":"PT","Pacific/Palau":"PW","America/Asuncion":"PY","Asia/Qatar":"QA","Indian/Reunion":"RE","Europe/Bucharest":"RO","Europe/Belgrade":"RS","Europe/Kaliningrad":"RU","Europe/Moscow":"RU","Europe/Simferopol":"UA","Europe/Kirov":"RU","Europe/Volgograd":"RU","Europe/Astrakhan":"RU","Europe/Saratov":"RU","Europe/Ulyanovsk":"RU","Europe/Samara":"RU","Asia/Yekaterinburg":"RU","Asia/Omsk":"RU","Asia/Novosibirsk":"RU","Asia/Barnaul":"RU","Asia/Tomsk":"RU","Asia/Novokuznetsk":"RU","Asia/Krasnoyarsk":"RU","Asia/Irkutsk":"RU","Asia/Chita":"RU","Asia/Yakutsk":"RU","Asia/Khandyga":"RU","Asia/Vladivostok":"RU","Asia/Ust-Nera":"RU","Asia/Magadan":"RU","Asia/Sakhalin":"RU","Asia/Srednekolymsk":"RU","Asia/Kamchatka":"RU","Asia/Anadyr":"RU","Africa/Kigali":"RW","Asia/Riyadh":"SA","Pacific/Guadalcanal":"SB","Indian/Mahe":"SC","Africa/Khartoum":"SD","Europe/Stockholm":"SE","Asia/Singapore":"SG","Atlantic/St_Helena":"SH","Europe/Ljubljana":"SI","Arctic/Longyearbyen":"SJ","Europe/Bratislava":"SK","Africa/Freetown":"SL","Europe/San_Marino":"SM","Africa/Dakar":"SN","Africa/Mogadishu":"SO","America/Paramaribo":"SR","Africa/Juba":"SS","Africa/Sao_Tome":"ST","America/El_Salvador":"SV","America/Lower_Princes":"SX","Asia/Damascus":"SY","Africa/Mbabane":"SZ","America/Grand_Turk":"TC","Africa/Ndjamena":"TD","Indian/Kerguelen":"TF","Africa/Lome":"TG","Asia/Bangkok":"TH","Asia/Dushanbe":"TJ","Pacific/Fakaofo":"TK","Asia/Dili":"TL","Asia/Ashgabat":"TM","Africa/Tunis":"TN","Pacific/Tongatapu":"TO","Europe/Istanbul":"TR","America/Port_of_Spain":"TT","Pacific/Funafuti":"TV","Asia/Taipei":"TW","Africa/Dar_es_Salaam":"TZ","Europe/Kyiv":"UA","Europe/Kiev":"UA","Africa/Kampala":"UG","Pacific/Midway":"UM","Pacific/Wake":"UM","America/New_York":"US","America/Detroit":"US","America/Kentucky/Louisville":"US","America/Louisville":"US","America/Kentucky/Monticello":"US","America/Indiana/Indianapolis":"US","America/Indianapolis":"US","America/Indiana/Vincennes":"US","America/Indiana/Winamac":"US","America/Indiana/Marengo":"US","America/Indiana/Petersburg":"US","America/Indiana/Vevay":"US","America/Chicago":"US","America/Indiana/Tell_City":"US","America/Indiana/Knox":"US","America/Menominee":"US","America/North_Dakota/Center":"US","America/North_Dakota/New_Salem":"US","America/North_Dakota/Beulah":"US","America/Denver":"US","America/Boise":"US","America/Phoenix":"US","America/Los_Angeles":"US","America/Anchorage":"US","America/Juneau":"US","America/Sitka":"US","America/Metlakatla":"US","America/Yakutat":"US","America/Nome":"US","America/Adak":"US","Pacific/Honolulu":"US","America/Montevideo":"UY","Asia/Samarkand":"UZ","Asia/Tashkent":"UZ","Europe/Vatican":"VA","America/St_Vincent":"VC","America/Caracas":"VE","America/Tortola":"VG","America/St_Thomas":"VI","Asia/Ho_Chi_Minh":"VN","Asia/Saigon":"VN","Pacific/Efate":"VU","Pacific/Wallis":"WF","Pacific/Apia":"WS","Asia/Aden":"YE","Indian/Mayotte":"YT","Africa/Johannesburg":"ZA","Africa/Lusaka":"ZM","Africa/Harare":"ZW","Asia/Dacca":"BD"},"snapshot":{"date":"2026-12-19","rates":{"USD":1,"SHP":0.78304347,"EUR":0.93743737,"AED":3.6725,"AFN":66.96507763,"XCD":2.69996569,"ALL":83.3596112,"AMD":358.24098913,"AOA":926.38382797,"ARS":1628.8643111,"AUD":1.54792592,"AWG":1.79,"AZN":1.70103582,"BAM":1.83346813,"BBD":2,"BDT":124.86659294,"XOF":614.91860438,"BHD":0.376,"BIF":3019.20813903,"BMD":1,"BND":1.30215433,"BOB":11.72950416,"BRL":5.66974078,"BSD":1,"BTN":92.43495976,"NOK":10.00728094,"BWP":14.44154427,"BYN":3.04899254,"BZD":2.01456748,"CAD":1.44280632,"CDF":2300.55976436,"XAF":614.91860438,"CHF":0.86898725,"NZD":1.86775233,"CLP":1010.96251335,"CNY":6.70570487,"COP":3437.27504018,"CRC":441.89372272,"CUP":24.09688851,"CVE":103.3712187,"XCG":1.80021923,"CZK":22.95759474,"DJF":178.28915908,"DKK":7.0083907,"DOP":61.56900524,"DZD":140.21817309,"EGP":54.28642848,"MAD":10.34447707,"ERN":15,"ETB":162.23113034,"FJD":2.33971547,"FKP":0.78304347,"GBP":0.78304347,"GEL":2.58460257,"GHS":11.99837692,"GIP":0.78304347,"GMD":73.97776968,"GNF":8993.86124149,"GTQ":7.65667712,"GYD":209.75661525,"HKD":7.83531253,"HNL":26.93453328,"HTG":131.42302028,"HUF":343.17857609,"IDR":18420.77728989,"ILS":3.32079265,"INR":92.43495976,"IQD":1515.52075257,"IRR":2033490.26623379,"ISK":127.8131976,"JMD":158.46824292,"JOD":0.709,"JPY":161.79542146,"KES":130.84275056,"KGS":87.45528693,"KHR":4087.05251754,"KMF":461.18895329,"KPW":900.5126121,"KRW":1344.07572328,"KWD":0.31270455,"KYD":0.83240004,"KZT":464.06722031,"LAK":22654.45692547,"LBP":90005.06392034,"LKR":333.35205204,"LRD":162.06311748,"ZAR":17.75780496,"LYD":6.55883153,"MDL":18.63675535,"MGA":4640.43886679,"MKD":57.68924041,"MMK":2100.16784319,"MNT":3624.35063771,"MOP":8.0703719,"MRU":41.19063613,"MUR":47.19349663,"MVR":15.40862143,"MWK":1740.0154851,"MXN":20.12109098,"MYR":4.18469238,"MZN":63.86638798,"NAD":17.75780496,"XPF":111.86603451,"NGN":1392.86101756,"NIO":36.90876935,"NPR":147.96526183,"OMR":0.38528818,"PAB":1,"PEN":3.47401664,"PGK":4.56857319,"PHP":64.17577278,"PKR":276.17057509,"PLN":4.15301313,"PYG":6278.04413318,"QAR":3.64,"RON":5.01158957,"RSD":110.42452642,"RUB":83.27644812,"RWF":1481.75394626,"SAR":3.75,"SBD":8.21494918,"SCR":14.62400009,"SDG":600.16438502,"SEK":10.54123159,"SGD":1.30215433,"SLE":23.74508079,"SOS":552.51370521,"SRD":37.57968711,"SSP":6047.13372854,"STN":22.95466183,"SYP":13009.40080785,"SZL":17.75780496,"THB":34.26293816,"TJS":9.2520099,"TMT":3.51011288,"TND":3.09161223,"TOP":2.4518638,"TRY":51.38380633,"TTD":6.78348081,"TWD":33.11840508,"TZS":2784.30465931,"UAH":45.23616022,"UGX":4325.14095138,"UYU":41.53844594,"UZS":12168.46605232,"VES":941.72432137,"VND":26133.97736363,"VUV":122.78100034,"WST":2.85506086,"YER":236.56013708,"ZMW":22.15344979,"ZWG":26.59356282}}};
+const codeTemplate="curl -X POST https://dakiya.io/v1/emails \\\n  -H \"Authorization: Bearer dk_your_api_key\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"from\": \"Asha <asha@yourshop.in>\",\n    \"to\": \"customer@example.com\",\n    \"subject\": \"@@SUBJECT@@\",\n    \"html\": \"<p>@@MESSAGE@@</p>\"\n  }'";
+const q=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const languageNames={en:'English',hi:'हिन्दी',es:'Español',pt:'Português',fr:'Français',de:'Deutsch',ar:'العربية',zh:'简体中文',ja:'日本語'};
+const codes=[...new Set(Object.values(currencies))].sort();
+function setting(key,value){
+  try{
+    if(value===undefined)return localStorage.getItem('dakiya.'+key);
+    localStorage.setItem('dakiya.'+key,value);
+  }catch{}
+}
+function browserLanguage(prefs){
+  return prefs.map(tag=>tag.split('-')[0].toLowerCase()).find(x=>Object.hasOwn(languageNames,x))||'en';
+}
+function detectCountry(edge,zone,prefs){
+  if(Object.hasOwn(currencies,edge))return edge;
+  if(Object.hasOwn(zones,zone))return zones[zone];
+  for(const tag of prefs){
+    try{const country=new Intl.Locale(tag).region;if(currencies[country])return country}catch{}
+  }
+  return '';
+}
+function fresh(date,now=Date.now()){
+  const age=now-Date.parse(date+'T00:00:00Z');
+  return age>=-86400000&&age<7*86400000;
+}
+const prefs=navigator.languages?.length?navigator.languages:[navigator.language||'en'];
+const country=detectCountry(document.documentElement.dataset.country,Intl.DateTimeFormat().resolvedOptions().timeZone,prefs);
+const automatic=currencies[country]||'USD';
+const browser=browserLanguage(prefs);
+const saved=setting('language');
+let language=Object.hasOwn(languageNames,saved)?saved:'auto';
+let currency=codes.includes(setting('currency'))?setting('currency'):'auto';
+let lang,locale,words,display,rate,date,product=0,period=0,range=0;
+let table=snapshot;
+const options=[[1000,0],[10000,5],[50000,15,100000,25,200000,40],[300000,50,500000,80,1000000,150]];
+const volumes=[0,0,0,0];
+const t=(key,values={})=>words[key].replace(/\{(\w+)\}/g,(_,name)=>values[name]);
+const num=value=>value.toLocaleString(locale);
+const write=(sel,value)=>{q(sel).textContent=value};
+function menu(open){
+  q('#nav').classList.toggle('open',open);
+  q('#menu').setAttribute('aria-expanded',open);
+}
+q('#menu').onclick=()=>menu(!q('#nav').classList.contains('open'));
+q('#nav').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&q('#nav').classList.contains('open')){menu(false);q('#menu').focus()}});
+function group(selector,change){
+  const buttons=all(selector+' button');
+  buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));change(i)});
+}
+function chart(i){
+  range=i;
+  const data=i?[210,310,245,520,420,350,390,680,520,545,410,625,745,620,520,690,590,885,740,620,540,750,680,420,680,510,830,690,770,920]:[420,680,510,830,690,770,920];
+  const pts=data.map((n,j)=>[5+j*470/(data.length-1),135-n*.127]);
+  const d='M'+pts.join(' L');q('#area').setAttribute('d',d+' V135 H5Z');q('#line').setAttribute('d',d);
+  q('#points').innerHTML=pts.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i?2:4)+'"><title>'+num(j+1)+' · '+t('sent')+' '+num(data[j])+'</title></circle>').join('');
+  const total=data.reduce((a,b)=>a+b);
+  all('.stats strong').forEach((e,j)=>e.textContent=num([total,total-(i?186:54),i?7618:2146][j]));
+  q('.chart').setAttribute('aria-label',t('sampleData')+' · '+t('days',{n:num(data.length)})+' · '+t('sent')+' '+num(total));
+}
+function showProduct(i){
+  product=i;
+  const [title,desc,label,path]=[['apiTitle','apiBody','read','docs'],['campaignTitle','campaignBody','signup','signup'],['mailTitle','mailBody','inbox','mail/login']][i];
+  write('#title',t(title));write('#desc',t(desc));write('#action',t(label));
+  q('#action').href='https://dakiya.io/'+path;all('article').forEach((a,j)=>a.hidden=i!==j);
+}
+function amount(usd){
+  const value=usd*rate;
+  const format=new Intl.NumberFormat(locale,{style:'currency',currency:display,currencyDisplay:'symbol'});
+  const decimals=format.resolvedOptions().maximumFractionDigits;
+  const fixed=Number(value.toFixed(decimals));
+  return Number.isInteger(fixed)?new Intl.NumberFormat(locale,{style:'currency',currency:display,minimumFractionDigits:0,maximumFractionDigits:0}).format(fixed):format.format(fixed);
+}
+function prices(){
+  const preferred=currency==='auto'?automatic:currency;
+  const current=[table,snapshot].find(x=>fresh(x.date)&&Number.isFinite(x.rates[preferred])&&x.rates[preferred]>0);
+  display=current?preferred:'USD';
+  rate=display==='USD'?1:current.rates[display];
+  const converted=display!=='USD';
+  const approx=converted?'≈ ':'';
+  write('#currencyText',(currency==='auto'?t('auto')+' · ':'')+preferred);
+  write('#pricelead','Starter · '+approx+amount(5)+' '+t('perMonth')+(converted?' (US$5)':''));
+  all('.tier').forEach((card,i)=>{
+    const price=options[i][volumes[i]+1]*(period?10:1);
+    const priceNode=card.querySelector('.amount');
+    priceNode.textContent=(price?approx:'')+amount(price);
+    priceNode.classList.toggle('compact',priceNode.textContent.trim().length>10);
+    card.querySelector('.unit').textContent=t(period?'perYear':'perMonth');
+    const base=card.querySelector('.dollars');
+    base.hidden=!converted||price===0;
+    base.textContent='US$'+price;
+  });
+  const values={code:display,date:converted?new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(current.date+'T00:00:00Z')):''};
+  write('#note',t(converted?'estimate':preferred==='USD'?'base':'outage',values));
+  all('.buy').forEach((form,i)=>{
+    form.elements.sku.value=[['starter'],['pro50','pro100','pro200'],['scale300','scale500','scale1000']][i][volumes[i+1]/2];
+    form.elements.term.value=period?'12':'1';
+  });
+}
+
+function populate(select,labels,value){
+  select.replaceChildren(...labels.map(([key,label])=>new Option(label,key)));
+  select.value=value;
+}
+function render(){
+  lang=language==='auto'?browser:language;
+  locale=lang+(country?'-'+country:'');
+  words=messages[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.title='Dakiya | '+[t('api'),t('campaigns'),t('boxes')].join(' · ');
+  q('meta[name="description"]').content=t('pitch');
+  all('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  all('[data-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.label)));
+  populate(q('#language'),[['auto',t('auto')+' · '+languageNames[browser]],...Object.entries(languageNames)],language);
+  write('#languageText',lang.toUpperCase());
+  let names;
+  try{names=new Intl.DisplayNames([locale],{type:'currency'})}catch{}
+  populate(q('#currency'),[['auto',t('auto')+' · '+automatic],...codes.map(k=>[k,names?k+' · '+names.of(k):k])],currency);
+  all('.switch button').forEach((b,i)=>b.textContent=t('days',{n:num(i?30:7)}));
+  all('.tier').forEach((card,i)=>{
+    const list=options[i];
+    const label=qty=>t('emails',{n:num(qty)});
+    if(i<2)card.querySelector('.quota').textContent=label(list[0]);
+    else{
+      const sel=card.querySelector('select');
+      sel.setAttribute('aria-label',card.querySelector('h3').textContent+' · '+t('pricingTitle'));
+      populate(sel,[0,2,4].map(k=>[String(k),label(list[k])]),String(volumes[i]));
+      sel.onchange=()=>{volumes[i]=Number(sel.value);prices()};
+    }
+  });
+  write('.tier .bonus',t('extra',{n:num(2000)}));
+  write('#sender',t('sender')+' · 10:12');
+  write('#code',codeTemplate.replace('@@SUBJECT@@',t('subject')).replace('@@MESSAGE@@',t('message')));
+  showProduct(product);chart(range);prices();
+}
+group('.switch',chart);group('.tabs',showProduct);
+group('#period',i=>{period=i;prices()});
+q('#language').onchange=e=>{language=e.target.value;setting('language',language);render()};
+q('#currency').onchange=e=>{currency=e.target.value;setting('currency',currency);prices()};
+window.addEventListener('languagechange',()=>{if(language==='auto')location.reload()});
+q('#copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(q('#code').textContent);write('#copy',t('copied'))}
+  catch{const r=document.createRange();r.selectNodeContents(q('#code'));getSelection().removeAllRanges();getSelection().addRange(r);write('#copy',t('select'))}
+  setTimeout(()=>write('#copy',t('copy')),2500)
+};
+render();
+async function refresh(){
+  if(!['https:','http:'].includes(location.protocol))return;
+  try{
+    const response=await fetch('/local-prices.json');
+    if(!response.ok)return;
+    const fx=await response.json();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(fx.date)||!fresh(fx.date)||fx.date<snapshot.date||fx.rates.USD!==1)return;
+    table=fx;prices();
+  }catch{ /* Use the dated snapshot or USD. */ }
+}
+refresh();
+</script></body></html>

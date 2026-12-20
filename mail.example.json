@@ -1,0 +1,12 @@
+{
+  "replace-with-authenticated-account-id": {
+    "key": "",
+    "domain": "mail.example.org",
+    "domainId": "",
+    "postal": "Replace with your sender identity and postal address",
+    "receive": false,
+    "extraDomains": [],
+    "hook": "",
+    "hookSecret": ""
+  }
+}

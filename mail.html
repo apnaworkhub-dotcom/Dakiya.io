@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mail · Dakiya</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fc;color:#1c2342;font:15px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,a,input[type=checkbox]{cursor:pointer}button,a{display:inline-flex;justify-content:center;align-items:center;gap:10px;text-decoration:none;background:none;border:0;border-radius:10px;color:#495373;padding:9px 11px;font-weight:540}button:hover,a:hover{background:#e9ebf8}button:disabled{opacity:.45;cursor:default}svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}input[type=checkbox]{width:16px;height:16px;accent-color:#5444da;flex:none}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #8c87ff;outline-offset:2px}
+header{height:84px;display:flex;gap:18px;align-items:center;padding:0 28px}.brand{font-size:21px;letter-spacing:.04em;color:#1d2551;width:206px;justify-content:start;font-weight:850;padding:0}.brand svg{width:36px;height:36px;stroke:#5544db;stroke-width:2.6}#search{flex:1;display:flex;align-items:center;max-width:720px;background:#e9ecf7;border-radius:16px;padding:3px 6px 3px 18px;gap:12px}#search input{flex:1;background:none;border:0;padding:10px 0;min-width:0}#search:focus-within{background:white;box-shadow:0 0 0 2px #918aff}#search input:focus{outline:0}#profile{margin-left:auto;display:flex;gap:10px;align-items:center}#mode{font-size:13px;color:#176655;background:#e0f5ec;border-radius:9px;padding:6px 10px;font-weight:600}
+main{display:grid;grid-template-columns:252px minmax(0,1fr);padding:0 24px 24px 0}aside{padding:5px 20px}nav{display:grid;gap:3px}nav button{justify-content:start;padding-inline:16px;gap:14px;overflow:hidden}nav button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}nav button.active{background:#e4e3ff;color:#392bb1;font-weight:700}nav small{margin-left:auto}aside h3{font-size:12px;margin:24px 16px 9px;letter-spacing:.1em;color:#646c8b}.primary{background:#5442d6;color:white;padding:12px 21px;font-weight:650}.primary:hover{background:#4132bb}#compose{box-shadow:0 6px 15px #4e40cc23;margin:0 0 24px 5px;border-radius:16px;padding:16px 25px;gap:14px}
+section{background:white;border:1px solid #e4e6f1;border-radius:22px;min-height:calc(100dvh - 108px);overflow:hidden;min-width:0}.bar,.subject,.line{display:flex;gap:8px;align-items:center}.bar{padding:14px 18px;min-height:70px;flex-wrap:wrap;border-bottom:1px solid #e7e9f3}.bar button{padding:8px}.spacer{flex:1}h1{font-size:21px;line-height:1.25;font-weight:670;letter-spacing:-.025em;margin:0 12px 0 4px;overflow-wrap:anywhere}.row{display:flex;align-items:center;padding:0 18px;gap:6px;background:#fafbff;border-bottom:1px solid #e9ebf5}.row.new{background:white}.row:hover{box-shadow:0 1px 8px #41467520;position:relative}.row.selected{background:#ecebff}.open{flex:1;min-width:0;display:grid;grid-template-columns:34px minmax(100px,22%) 1fr auto;gap:14px;text-align:start;padding:16px 4px;align-items:center;font-weight:430;border-radius:0}.open:hover{background:transparent}.new .name,.new strong{font-weight:710;color:#121b38}strong{font-weight:520}.clip{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.dot{border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:14px;font-weight:650;background:#e7e5ff;color:#4c38c5;flex:none}.c1{background:#daf4ec;color:#116955}.c2{background:#ffecd9;color:#9b4d14}.c3{background:#e0efff;color:#215c9b}.c4{background:#ffe4ed;color:#9c3858}.star svg{fill:#f8bc42;stroke:#cd8908}.tag{font-size:12px;padding:2px 7px;border-radius:6px;color:#5140ba;background:#ebe9ff;display:inline-block;max-width:120px;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}small,.muted,time{color:#66708a}time,small{font-size:13px}.empty{display:grid;place-items:center;text-align:center;gap:12px;padding:14vh 15px}.empty svg{width:60px;height:60px;color:#6352d7;stroke-width:1.2}.subject{padding:24px;flex-wrap:wrap}.subject h1{font-size:24px}article{margin:0 26px 24px;padding:22px 0 6px;border-top:1px solid #e5e8f4}article p{white-space:pre-wrap;overflow-wrap:anywhere;margin:24px 0 30px 44px}.line{flex-wrap:wrap;overflow-wrap:anywhere}.outline{border:1px solid #dee1f1}.line span{min-width:0}#note{background:#192043;color:white;border-radius:12px;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:14px 18px;z-index:5;box-shadow:0 6px 20px #14163822;max-width:92vw}#note:empty,[hidden],#menu{display:none!important}
+dialog{width:min(590px,95vw);max-height:94dvh;border:1px solid #dddff0;border-radius:20px;padding:0;box-shadow:0 14px 70px #12183529;color:inherit}dialog::backdrop{background:#19214e32}#editor>.line{padding:10px 16px;background:#f2f3fc}#editor label{display:flex;gap:10px;padding:12px 2px;margin:0 18px;border-bottom:1px solid #e3e6f1;color:#67728f}#editor input,#editor textarea{flex:1;min-width:0;border:0;color:#172140;outline:none}#editor label:focus-within{border-color:#5542d7}textarea{width:100%;padding:18px;min-height:140px;height:34dvh;resize:vertical}#editor .actions{padding:14px 18px;background:white}#error{color:#9f253d;padding:0 18px;overflow-wrap:anywhere}#error:empty{padding:0}
+@media(max-width:960px){main{grid-template-columns:205px minmax(0,1fr);padding-right:12px}aside{padding:4px 10px}.brand{width:164px}#mode{display:none}.open{grid-template-columns:minmax(100px,25%) 1fr auto}.open .dot{display:none}.row{padding:0 10px;gap:1px}}
+@media(max-width:720px){header{height:auto;gap:7px;padding:10px 12px;flex-wrap:wrap}.brand{width:auto;font-size:17px}.brand svg{width:29px;height:29px}#profile a{font-size:13px;padding-right:4px}#mode{display:block;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}#search{flex-basis:100%;order:4;max-width:none;padding-block:0}#search input{font-size:16px}#menu{display:flex!important}main{display:block;padding:0 6px 10px}aside{display:none;padding:8px}.show aside{display:block}.show nav{grid-template-columns:repeat(2,minmax(0,1fr))}.show #compose{margin:0 0 12px;padding:10px 16px}section{border-radius:15px;min-height:calc(100dvh - 130px)}.open{grid-template-columns:1fr auto;gap:4px 8px;padding:12px 2px}.open time{grid-area:1/2}.open .copy{grid-row:2;grid-column:1/3}.copy strong,.copy .muted{display:block;text-overflow:ellipsis;overflow:hidden}.copy .muted{font-size:13px}.dash{display:none}.row{padding:0 7px}.row button:not(.open){padding:10px 8px}.bar{gap:2px;padding:10px 8px;min-height:56px}.bar button{padding:9px}h1{font-size:18px;margin-right:3px}.subject{padding:18px}.subject h1{font-size:20px}article{margin:0 16px 14px}article p{margin:18px 0}#editor input,textarea{font-size:16px}.floating{position:fixed;bottom:18px;right:18px;display:flex!important;box-shadow:0 4px 12px #12153d44}#note{width:max-content;bottom:85px}.bar small{font-size:12px}#editor .actions{gap:4px}.actions small{max-width:90px}}
+</style></head>
+<body>
+<header><button id="menu" aria-label="Toggle folders" aria-expanded="false"></button><a class="brand" href="/"><svg viewBox="0 0 34 34"><path d="M3 10h18a10 10 0 010 20H3zM3 11l13 11L32 5"/><path stroke="#0f927b" d="M15 6l4-4m3 4 4-4"/></svg>DAKIYA</a>
+<form id="search"><span id="glass"></span><input type="search" name="q" aria-label="Search mail" maxlength="150" placeholder="Search mail" title="Try from:, to:, subject:, is:unread or is:starred"><button type="button" id="clear" aria-label="Clear search"></button></form>
+<div id="profile"><span id="mode"></span><a href="/dashboard">Dashboard &#8599;&#65038;</a></div></header>
+<main><aside><button id="compose" class="primary">Compose</button><nav id="folders" aria-label="Mail folders"></nav><h3>LABELS</h3><nav id="labels" aria-label="Labels"></nav></aside>
+<section id="view" aria-label="Mail"><div class="empty">Loading your mail…</div></section></main>
+<button hidden id="mobile" class="primary floating">Compose</button>
+<div id="note" role="status"></div>
+<dialog aria-labelledby="title"><form id="editor"><div class="line"><b id="title">New message</b><span class="spacer"></span><button type="button" id="close" aria-label="Save and close"></button></div>
+<label>From<input name="from" type="email" maxlength="254" required></label><label>To<input name="to" type="email" maxlength="254" required></label><label>Subject<input name="subject" maxlength="240" required></label>
+<textarea name="text" aria-label="Message" placeholder="Write your message…" maxlength="60000" required></textarea><div id="error" role="alert"></div>
+<div class="line actions"><button class="primary" id="send">Send</button><small id="saved" role="status"></small><span class="spacer"></span><button type="button" id="discard" aria-label="Discard draft"></button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),view=$('#view'),editor=$('#editor'),dialog=$('dialog'),search=$('#search').elements.q;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={
+ menu:'M3 6h18M3 12h18M3 18h18',compose:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6',
+ inbox:'M2 14l4-10h12l4 10v6H2zM2 14h6q4 6 8 0h6',starred:'M12 2l3 6 7 1-5 5 1.3 7L12 18l-6.3 3L7 14 2 9l7-1z',
+ snoozed:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0zM12 7v5l4 2',sent:'M3 3l19 9-19 9 3-9zM6 12h16',drafts:'M4 21V3h11l5 5v13zM14 3v6h6M8 13h8M8 17h6',
+ archive:'M3 4h18v5H3zM5 9v11h14V9M10 13h4',spam:'M8 2h8l6 6v8l-6 6H8l-6-6V8zM12 7v6m0 4v.1',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',all:'M3 5h18v14H3zM3 6l9 7 9-7',read:'M3 10l9-7 9 7v10H3zM3 10l9 6 9-6',
+ label:'M3 5h12l6 7-6 7H3z',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',back:'M20 12H4m7-7-7 7 7 7',refresh:'M20 10a8 8 0 1 0 0 5M20 4v6h-6',
+ close:'M6 6l12 12M18 6 6 18',reply:'M10 5l-7 6 7 6v-4c6 0 9 1 11 6-1-8-4-10-11-10z',forward:'M14 5l7 6-7 6v-4c-6 0-9 1-11 6 1-8 4-10 11-10z'};
+const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+const button=(act,icon,title,key='',cls='',full=false)=>'<button data-act="'+act+'" data-key="'+esc(key)+'" title="'+esc(title)+'" aria-label="'+esc(title)+'" class="'+cls+'">'+svg(icon)+(full?esc(title):'')+'</button>';
+const folderNames={inbox:'Inbox',starred:'Starred',snoozed:'Snoozed',sent:'Sent',drafts:'Drafts',archive:'Archive',all:'All mail',spam:'Spam',trash:'Trash'};
+const avatar=s=>'<span class="dot c'+(s.charCodeAt(0)%5)+'">'+esc(s[0]?.toUpperCase()||'D')+'</span>';
+const chip=s=>s?'<span class="tag">'+esc(s)+'</span> ':'';
+const stamp=t=>new Date(t).toLocaleDateString()===new Date().toLocaleDateString()?new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):new Date(t).toLocaleDateString([],{month:'short',day:'numeric'});
+const star=(r)=>button(r.starred?'unstar':'star','starred',r.starred?'Remove star':'Star',r.thread,r.starred?'star':'');
+for(const [id,k] of Object.entries({menu:'menu',glass:'search',clear:'close',close:'close',discard:'trash',mobile:'compose',compose:'compose'}))$('#'+id).insertAdjacentHTML('afterbegin',svg(k));
+let folder='inbox',label='',q='',page=0,offset=0,state,active,seq=0,noticeTimer,selected=new Set();
+async function api(path,body){
+ const r=await fetch('/mail/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+ const value=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(value.error||(r.status===401?'Sign in again to open mail.':r.status===429?'Too many requests. Try again shortly.':'Could not complete this request.'));
+ return value;
+}
+function notify(msg){clearTimeout(noticeTimer);$('#note').textContent=msg;noticeTimer=setTimeout(()=>$('#note').textContent='',4400)}
+function menu(open){$('main').classList.toggle('show',open);$('#menu').setAttribute('aria-expanded',String(open))}
+function row(r){
+ const draft=folder==='drafts',who=draft||!r.incoming?'To '+(r.recipient||'…'):r.sender;
+ const marked=selected.has(r.thread);
+ return '<div class="row '+(r.unread?'new ':'')+(marked?'selected':'')+'">'+(draft?'':'<input type="checkbox" aria-label="Select '+esc(r.subject)+'" data-pick="'+esc(r.thread)+'" '+(marked?'checked':'')+'>'+star(r))+
+ '<button data-act="'+(draft?'draft':'open')+'" data-key="'+esc(r.thread)+'" class="open">'+avatar((r.incoming?r.sender:r.recipient)||'D')+
+ '<span class="name clip">'+esc(who)+(r.total>1?' <small>('+r.total+')</small>':'')+'</span><span class="clip copy">'+chip(r.label)+
+ '<strong>'+esc(r.subject||'(No subject)')+'</strong><span class="muted"><span class="dash"> — </span>'+esc(r.snippet)+'</span></span><time>'+esc(stamp(r.created))+'</time></button></div>';
+}
+function tools(unread){
+ return button('archive','archive','Archive')+button('restore','inbox','Move to inbox')+button(unread?'read':'unread',unread?'read':'all',unread?'Mark read':'Mark unread')+
+ button('snooze','snoozed','Snooze')+button('label','label','Set label')+button('spam','spam','Move to spam')+button('trash','trash','Move to trash');
+}
+function render(){
+ const {counts,rows,more}=state,drafts=folder==='drafts';
+ $('#mode').textContent=state.test?'Test mode':state.domains[0];
+ $('#folders').innerHTML=Object.entries(folderNames).map(([k,name])=>'<button data-act="folder" data-key="'+k+'" class="'+(k===folder?'active':'')+'">'+svg(k)+'<span>'+name+'</span><small>'+(counts[k]||'')+'</small></button>').join('');
+ $('#labels').innerHTML=state.labels.map(v=>'<button data-act="filter" data-key="'+esc(v)+'" class="'+(folder==='label'&&label===v?'active':'')+'">'+svg('label')+'<span>'+esc(v)+'</span></button>').join('')||'<small style="margin:0 16px">Select mail to add a label.</small>';
+ const title=q?'Search results':folder==='label'?label:folderNames[folder];
+ const pick=drafts||!rows.length?'':'<input id="pickAll" aria-label="Select all on page" type="checkbox" '+(selected.size===rows.length?'checked':'')+'>';
+ const range=rows.length?(page*30+1)+'–'+(page*30+rows.length):'';
+ view.innerHTML='<div class="bar">'+pick+(selected.size?'<small>'+selected.size+' selected</small>'+tools(rows.some(r=>r.unread&&selected.has(r.thread))):'<h1>'+esc(title)+'</h1>'+button('refresh','refresh','Refresh'))+
+ '<span class="spacer"></span><small>'+range+'</small>'+(page?button('prev','prev','Previous page'):'')+(more?button('next','next','Next page'):'')+'</div>'+
+ (rows.map(row).join('')||'<div class="empty">'+svg(folder==='label'?'label':folder)+'<h1>'+(q?'No matching messages':'No messages here')+'</h1><span class="muted">'+(q?'Try a shorter search or a different sender.':state.test?'Test mode keeps messages inside Dakiya.':'New mail will appear here.')+'</span>'+button('compose','compose','Compose','','outline',true)+'</div>');
+ if($('#pickAll'))$('#pickAll').indeterminate=selected.size>0&&selected.size!==rows.length;
+}
+async function load(){
+ const n=++seq;active=null;selected.clear();menu(false);
+ try{
+  const data=await api('list?'+new URLSearchParams({folder,label,q,page}));if(n!==seq)return;
+  state=data;if(!state.rows.length&&page){page--;return load()}render();
+ }catch(err){if(n===seq)view.innerHTML='<div class="empty">'+esc(err.message)+button('refresh','refresh','Try again','','outline',true)+'</div>'}
+}
+function drawThread(){
+ const r=active;
+ view.innerHTML='<div class="bar">'+button('back','back','Back to list')+tools(false)+'<span class="spacer"></span>'+star(r)+'</div>'+
+ '<div class="subject"><h1>'+esc(r.items[0].subject)+'</h1>'+chip(r.label)+(r.wake?'<small>Snoozed until '+esc(new Date(r.wake).toLocaleString())+'</small>':'')+(r.older?button('older','prev','Older messages','','outline',true):'')+(offset?button('newer','next','Newer messages','','outline',true):'')+'</div>'+
+ r.items.map(m=>'<article><div class="line">'+avatar(m.sender)+'<span><b>'+esc(m.sender)+'</b><br><small>to '+esc(m.recipient)+'</small></span><span class="spacer"></span><time>'+esc(new Date(m.created).toLocaleString())+' · '+esc(m.state)+'</time></div><p dir="auto">'+esc(m.body)+'</p><div class="line">'+
+ (m.incoming?button('reply','reply','Reply',m.id,'outline',true):'')+button('forward','forward','Forward',m.id,'outline',true)+'</div></article>').join('');
+}
+async function openThread(key,off=0){
+ const n=++seq,r=await api('thread/'+encodeURIComponent(key)+'?offset='+off);if(n!==seq)return;
+ if(r.unread){await api('move',{threads:[key],action:'read'});if(n!==seq)return}
+ active=r;offset=off;drawThread();window.scrollTo(0,0);
+}
+async function move(action,key){
+ const threads=key?[key]:active?[active.thread]:[...selected];
+ let value;
+ if(action==='label'){
+  value=prompt('Label name · Leave empty to remove',active?.label||'');if(value===null)return;
+ }
+ if(action==='snooze'){
+  const wake=prompt('Snooze for how many hours?','24');if(!wake)return;
+  value=Date.now()+Math.round(Number(wake)*3600000);
+ }
+ await api('move',{threads,action,value});
+ if(['star','unstar','label'].includes(action)&&active){await openThread(active.thread,offset);return}
+ await load();if(['archive','trash','spam','restore','snooze'].includes(action))notify('Conversation updated');
+}
+let draft={},timer,writes=Promise.resolve(),last='',busy=false;
+const contents=()=>({...Object.fromEntries(new FormData(editor)),reply_id:draft.reply_id||''});
+function compose(d={},title='New message'){
+ editor.reset();draft={id:d.id,rev:d.rev,reply_id:d.reply_id};
+ for(const k of ['from','to','subject','text'])editor.elements[k].value=d[k]||(k==='from'?'hello@'+state.domains[0]:'');
+ editor.elements.from.readOnly=!!d.reply_id;editor.elements.to.readOnly=!!d.reply_id;
+ $('#title').textContent=title;$('#saved').textContent=d.id?'Saved':'';$('#error').textContent='';
+ $('#send').textContent=state.test?'Send test':'Send';last=d.id||!d.subject?JSON.stringify(contents()):'';
+ dialog.showModal();editor.elements[d.to?'text':'to'].focus();if(!last)queueSave();
+}
+function save(){
+ clearTimeout(timer);
+ writes=writes.catch(()=>{}).then(async()=>{
+  const data=contents(),snapshot=JSON.stringify(data);
+  if(snapshot===last)return;
+  $('#saved').textContent='Saving…';
+  const saved=await api('draft',{...data,...draft});
+  Object.assign(draft,saved);last=snapshot;$('#saved').textContent='Saved';$('#error').textContent='';
+ });
+ return writes;
+}
+function showError(err){$('#saved').textContent='';$('#error').textContent=err.message}
+function queueSave(){clearTimeout(timer);$('#saved').textContent='Editing…';timer=setTimeout(()=>save().catch(showError),650)}
+editor.oninput=queueSave;
+async function finish(action){
+ if(busy)return;
+ if(action==='discard'&&!confirm('Discard this draft?'))return;
+ busy=true;clearTimeout(timer);editor.inert=true;
+ try{
+  if(action==='discard'){
+   await writes.catch(()=>{});if(draft.id)await api('discard',{id:draft.id,rev:draft.rev});
+  }else{
+   await save();
+   if(action==='send'){
+    const r=await api('send',{id:draft.id,rev:draft.rev});
+    notify(r.mode==='test'?'Test message saved in Sent':'Message queued for delivery');
+   }
+  }
+  dialog.close();await load();
+ }catch(err){showError(err)}finally{editor.inert=false;busy=false}
+}
+$('#menu').onclick=()=>menu(!$('main').classList.contains('show'));
+$('#compose').onclick=$('#mobile').onclick=()=>compose();
+$('#close').onclick=()=>finish('close');$('#discard').onclick=()=>finish('discard');
+dialog.oncancel=e=>{e.preventDefault();finish('close')};editor.onsubmit=e=>{e.preventDefault();finish('send')};
+window.addEventListener('beforeunload',e=>{if(dialog.open&&(busy||JSON.stringify(contents())!==last)){e.preventDefault();e.returnValue=true}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog.open&&!busy)save().catch(showError)});
+$('#search').onsubmit=e=>{e.preventDefault();q=search.value.trim();page=0;if(folder!=='drafts')folder='all';load()};
+$('#clear').onclick=()=>{search.value=q='';folder='inbox';page=0;load()};
+document.onchange=e=>{
+ if(e.target.id==='pickAll'){selected=e.target.checked?new Set(state.rows.map(r=>r.thread)):new Set();render()}
+ else if(e.target.dataset.pick){selected[e.target.checked?'add':'delete'](e.target.dataset.pick);render()}
+};
+document.onclick=async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const {act,key}=b.dataset;
+ try{
+  if(act==='compose')return compose();
+  if(act==='draft')return compose(await api('draft/'+encodeURIComponent(key)),'Edit draft');
+  if(act==='reply'||act==='forward'){
+   const m=active.items.find(m=>m.id===key),reply=act==='reply';
+   return compose({from:m.incoming?m.recipient:m.sender,to:reply?m.sender:'',reply_id:reply?m.id.slice(2):'',
+    subject:((reply?'Re: ':'Fwd: ')+m.subject.replace(/^re:\s*/i,'')).slice(0,240),
+    text:reply?'':'\n\nForwarded message\nFrom '+m.sender+'\n'+m.subject+'\n\n'+m.body},reply?'Reply':'Forward');
+  }
+  if(act==='folder'||act==='filter'){label=act==='filter'?key:'';folder=label?'label':key;search.value=q='';page=0;return load()}
+  if(act==='prev'||act==='next'){page+=act==='prev'?-1:1;return load()}
+  if(act==='open')return await openThread(key);
+  if(act==='older'||act==='newer')return await openThread(active.thread,offset+(act==='older'?20:-20));
+  if(act==='refresh'||act==='back')return load();
+  await move(act,key);
+ }catch(err){notify(err.message)}
+};
+document.onkeydown=e=>{if(dialog.open||e.target.matches('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='/'){e.preventDefault();search.focus()}if(e.key==='c'&&state)compose();if(e.key==='Escape'&&active)load()};
+setInterval(()=>{if(!document.hidden&&!dialog.open&&!active&&!selected.size&&!q&&folder==='inbox'&&!page&&state)load()},60000);
+load();
+</script></body></html>

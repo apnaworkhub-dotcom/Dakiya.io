@@ -1,0 +1,14 @@
+# Replace the hostname and the existing site upstream. Direct Internet ingress only.
+mail-staging.example.org {
+    @workspace path / /index.html /dashboard /mail /mail/api/* /v1/* /unsubscribe/* /local-prices.json /billing/* /hooks/email
+    handle @workspace {
+        reverse_proxy 127.0.0.1:3000 {
+            header_up X-Forwarded-For {http.request.remote.host}
+            header_up -Forwarded
+            header_up -CF-IPCountry
+        }
+    }
+    handle {
+        reverse_proxy 127.0.0.1:8080
+    }
+}

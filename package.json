@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "ipaddr.js": "^2.5.0",
+    "jose": "^6.3.1",
+    "mailparser": "^3.15.6",
+    "nodemailer": "^10.6.8",
+    "smtp-server": "^3.22.1",
+    "stripe": "^23.4.0",
+    "svix": "^2.11.2"
+  },
+  "name": "dakiya-platform",
+  "version": "0.4.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node server.mjs --demo",
+    "test": "node test.mjs && node mailbox.test.mjs && node network.test.mjs && node smtp.test.mjs && node localization.test.mjs",
+    "build": "node sync-worker.mjs"
+  },
+  "private": true
+}

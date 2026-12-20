@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dakiya · Workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fc;color:#151e39;font:16px/1.5 system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;background:white;border-bottom:1px solid #dfe3f4;padding:16px 5%;gap:15px;flex-wrap:wrap}
+a{color:#493bc7;text-decoration:none;font-weight:600}header>a{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850;letter-spacing:.045em;color:#1d2551}header b{font-weight:600;font-size:14px;padding:6px 12px;background:#eaf8f3;color:#03624c;border-radius:8px}
+main{max-width:1180px;width:92%;margin:32px auto;display:grid;grid-template-columns:182px minmax(0,1fr);gap:36px}nav{display:flex;flex-direction:column;gap:4px}nav a{display:flex;gap:12px;align-items:center;color:#4e5673;font-size:15px;padding:11px 13px;border-radius:9px}nav a[aria-current]{background:#e6e6ff;color:#4531c9}nav svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,p,h3{margin:0}h1{letter-spacing:-.05em;line-height:1.2;font-size:clamp(1.85rem,3.3vw,2.5rem)}h2{font-size:1.18rem;letter-spacing:-.018em}p,small{color:#56617b}small{font-size:14px}section{display:grid;gap:18px;min-width:0}article,form.box{border:1px solid #dfe3f4;background:white;border-radius:16px;padding:22px;display:grid;gap:15px;min-width:0;align-content:start}article>*{min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.numbers article{gap:6px}.numbers strong{font-size:1.9rem;letter-spacing:-.035em}.numbers article:first-child{background:#5040d9;color:white}.numbers article:first-child small{color:white}label,form{display:grid;gap:7px;min-width:0}label{font-size:14px;color:#374263;font-weight:600}form{gap:16px}input,textarea,select,button{font:inherit;border:1px solid #cfd4e5;background:white;border-radius:9px;padding:11px 12px;color:#1e284b;max-width:100%}input,textarea,select{font-size:16px;font-weight:400;width:100%;min-width:0}textarea{min-height:132px;resize:vertical}select{appearance:none;padding-inline-end:32px;background:white url("data:image/svg+xml,%3Csvg width='14' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2l5 5 5-5' stroke='%234538ac' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center}input[type=checkbox]{width:18px;height:18px;flex:none}.consent{display:flex;align-items:center}button,.go{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;font-size:15px;cursor:pointer;color:white;background:#5040db;border:0;border-radius:9px;font-weight:600;justify-self:start}button:hover,.go:hover{background:#3a2daf}button:disabled{opacity:.6;cursor:wait}.alt{color:#4437bc;background:#f1f1ff}.alt:hover{background:#dfdffd}.scroll{overflow:auto;max-height:490px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:13px 10px;border-bottom:1px solid #eaedf7;max-width:310px;overflow-wrap:anywhere}th{color:#55607b;font-weight:600;position:sticky;top:0;background:#f7f8fc}td button{padding:8px 11px;font-size:14px}code,pre{font:14px/1.65 monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{margin:0;background:#141e3c;border-radius:10px;padding:16px;color:#e5eeff}.empty{padding:18px 0;color:#5c6480}.hint{padding:13px 16px;background:#ebedff;color:#37269b;border-radius:10px;font-size:15px}#notice:not(:empty){position:sticky;top:8px;z-index:2;padding:12px;background:#17204b;color:white;border-radius:10px;overflow-wrap:anywhere}#notice:empty{display:none}.word{overflow-wrap:anywhere}.cards{display:grid;gap:12px}.meter{height:8px;background:#e4e7f6;border-radius:5px;overflow:hidden}.meter span{height:100%;background:#5946de;display:block}details{padding:9px;background:#f6f7fb;border-radius:8px}summary{cursor:pointer}details p{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 0}button:focus-visible,a:focus-visible,:focus-visible{outline:3px solid #009875;outline-offset:3px}
+@media(max-width:930px){main{grid-template-columns:minmax(0,1fr);gap:20px;margin:18px auto}nav{flex-direction:row;overflow:auto;padding:2px 0 6px}nav a{white-space:nowrap}.numbers article{padding:15px}}
+@media(max-width:650px){.numbers{grid-template-columns:1fr 1fr;gap:10px}.numbers strong{font-size:1.5rem}.grid{grid-template-columns:minmax(0,1fr)}article,form.box{padding:16px}header b{font-size:13px}header{gap:6px}td,th{min-width:92px}.line h1{font-size:1.75rem}}
+</style></head>
+<body><header><a href="/"><svg width="32" height="32" viewBox="0 0 34 34" fill="none" stroke="#5241da" stroke-width="2.6" stroke-linejoin="round"><path d="M3 10h18a10 10 0 010 20H3zM3 11l13 11L32 5"/><path stroke="#0f927b" d="M15 6l4-4m3 4 4-4"/></svg>DAKIYA</a><b id="mode">Workspace</b></header><main><nav aria-label="Workspace"></nav><section><div id="notice" role="status"></div><section id="view"><p>Loading your workspace…</p></section></section></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pages={overview:['Overview','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],compose:['Compose','M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4'],emails:['Emails','M2 5h20v14H2zM2 5l10 8 10-8'],inbox:['Inbox','M2 15L6 4h12l4 11v5H2zM2 15h6l2 3h4l2-3h6'],contacts:['Contacts','M2 21v-3a6 6 0 0112 0v3M8 3a4 4 0 100 8 4 4 0 000-8M19 9v6m-3-3h6'],campaigns:['Campaigns','M3 9v6h5l12 5V4L8 9zM8 9v6l1 6H6l-1-6'],flows:['Automations','M3 12h5l5-8v16l4-8h4'],templates:['Templates','M4 3h16v18H4zM4 9h16M10 9v12'],events:['Events','M2 12h5l3-8 4 16 3-8h5'],keys:['API keys','M10 14a5 5 0 10-7 7 5 5 0 007-7L21 3m-4 4 3 3m-7 1 2 2'],billing:['Billing','M2 5h20v14H2zM2 10h20M6 15h4']};
+let data,page,flashTimer,replyId,run=0;
+const go=(id,label)=>'<a class="go" href="#'+id+'">'+label+'</a>';
+const btn=(label,action,value='')=>'<button class="alt" type="button" data-act="'+action+'" data-v="'+esc(value)+'">'+esc(label)+'</button>';
+const field=(label,name,value='',type='text',required=true)=>'<label>'+label+'<input type="'+type+'" name="'+name+'" value="'+esc(value)+'" '+(required?'required':'')+'></label>';
+const area=(label,name,text='')=>'<label>'+label+'<textarea name="'+name+'" required>'+esc(text)+'</textarea></label>';
+const select=(label,name,options)=>'<label>'+label+'<select name="'+name+'">'+options.map(([k,t])=>'<option value="'+esc(k)+'">'+esc(t)+'</option>').join('')+'</select></label>';
+const form=(url,contents,button)=>'<form data-url="'+url+'">'+contents+'<button>'+button+'</button></form>';
+const box=(name,content,extra='')=>'<article><div class="line"><h2>'+name+'</h2>'+extra+'</div>'+content+'</article>';
+function table(head,rows,empty='Nothing here yet.'){
+ if(!rows.length)return '<p class="empty">'+empty+'</p>';
+ return '<div class="scroll"><table><thead><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function notice(t){clearTimeout(flashTimer);$('#notice').textContent=t;if(t)flashTimer=setTimeout(()=>notice(''),6000)}
+function when(d){return new Date(d).toLocaleString()}
+async function request(path,body,key){
+ const res=await fetch('/v1/'+path,body?{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key||crypto.randomUUID()},body:JSON.stringify(body)}:{});
+ const value=await res.json().catch(()=>({error:'Please sign in again.'}));if(!res.ok)throw Error(value.error||'Request failed');return value;
+}
+const list=rows=>table(['Recipient','Subject','Status','Time',''],rows.map(m=>[esc(m.recipient),esc(m.subject),esc(m.state),when(m.state==='queued'?m.due:m.created),m.state==='queued'?btn('Cancel','cancel',m.id)+btn('Reschedule','move',m.id):m.mode==='test'&&m.state==='delivered'?btn('Simulate','simulate',m.id):'']),'Your first message will appear here.');
+const schedule=()=>field('Schedule in your time zone (optional)','scheduled_at','','datetime-local',false);
+const from=()=>field('From','from','hello@'+data.domain,'email');
+const templates=()=>select('Use a saved template','template',[['','Write a new message'],...data.templates.map(t=>[t.name,t.name])]);
+const content=()=>templates()+field('Subject','subject')+area('Plain text · Use {{name}} or {{email}}','text');
+function draw(){
+ const d=data,test=d.mode==='test';
+ $('#mode').textContent=test?'Test mode · No emails leave Dakiya':'Live · '+d.domain;
+ $('nav').innerHTML=Object.entries(pages).map(([k,[label,icon]])=>'<a href="#'+k+'" '+(page===k?'aria-current="page"':'')+'><svg width="19" height="19" viewBox="0 0 24 24"><path d="'+icon+'"/></svg>'+label+'</a>').join('');
+ let h='<div class="line"><h1>'+pages[page][0]+'</h1>'+btn('Refresh','refresh')+'</div>';
+ const stat=k=>d.stats.find(s=>s.kind===k)?.n||0;
+ if(page==='overview'){
+  h+='<p>Last 30 days · '+(test?'Simulated email events':'Delivery activity')+'</p><div class="numbers">'+['delivered','opened','clicked','bounced'].map(k=>'<article><small>'+k[0].toUpperCase()+k.slice(1)+'</small><strong>'+stat(k)+'</strong></article>').join('')+'</div>';
+  h+=box('Monthly usage','<div class="meter"><span style="width:'+Math.min(100,d.used/d.max*100)+'%"></span></div><p>'+d.used.toLocaleString()+' of '+d.max.toLocaleString()+' messages queued this month · '+esc(d.plan.sku)+'</p>',go('billing','View plan'));
+  h+=box('Recent emails',list(d.messages.slice(0,6)),go('compose',test?'Send a test':'Compose'));
+  h+='<div class="grid">'+box('Sending domain','<p class="word">'+esc(d.allowedDomains.join(', '))+'</p><small>'+(test?'Reserved example domain for testing.':'Delivery requires verified DNS records.')+'</small>','<a href="https://dakiya.io/tools/domain-check">Check DNS</a>')+box('Developer access','<p>Issue a scoped key to send messages or read delivery activity.</p>',go('keys','Manage keys'))+'</div>';
+ }
+ if(page==='compose'){
+  const m=d.inbox.find(x=>x.id===replyId);
+  h+=box(m?'Reply':'New message',form('emails',(m?field('From','from',m.recipient,'email'):from())+field('To','to',m?.sender||(test?'asha@example.com':''),'email')+(m?'<input name="reply_id" type="hidden" value="'+esc(m.id)+'">'+field('Subject','subject','Re: '+m.subject)+area('Reply','text'):content())+schedule(),test?'Send test email':'Queue email'));
+ }
+ if(page==='emails')h+=box('Latest 100 emails','<div id="tools"></div>'+list(d.messages),go('compose','Compose'));
+ if(page==='inbox')h+=box('Received messages',d.inbox.map((m,i)=>'<details><summary>'+esc(m.sender)+' · '+esc(m.subject)+'</summary><small>'+when(m.created)+'</small><p>'+esc(m.body)+'</p>'+btn('Reply','reply',m.id)+'</details>').join('')||'<p>'+(test?'Send a test, then use Emails → Simulate → Reply to populate the inbox.':'No incoming mail yet.')+'</p>');
+ if(page==='contacts'){
+  h+='<div class="grid">'+box('Add contacts',form('contacts',area('CSV · email,name,segment (up to 100 rows)','rows')+'<label class="consent"><input type="checkbox" name="consent" required>I have permission to email these contacts.</label>','Import contacts'))+box('Suppress an address',form('suppressions',field('Block all future sends','email','','email'),'Suppress address')+'<small>Suppression applies to campaigns and transactional emails.</small>')+'</div>';
+  h+=box('Recent contacts',table(['Name','Email','Segment','Subscription'],d.contacts.map(c=>[esc(c.name),esc(c.email),esc(c.segment),c.blocked?'Unsubscribed':btn('Unsubscribe','unsub',c.email)])));
+  h+=box('Suppression list',table(['Email','Reason'],d.suppressed.map(s=>[esc(s.email),esc(s.reason)])));
+ }
+ if(page==='templates')h+=box('Save a reusable template',form('templates',field('Template name','name')+field('Subject','subject')+area('Message · Use {{name}} or {{email}}','body'),'Save template'))+box('Library',table(['Template','Subject',''],d.templates.map((t,i)=>[esc(t.name),esc(t.subject),btn('Edit','edit',i)])));
+ if(page==='flows'){
+  h+=box('Welcome new subscribers','<p>Queue one personalized email when a new, consenting contact joins a segment. Existing contacts are skipped. Each welcome email counts toward your quota.</p>'+(d.templates.length?form('workflows',field('Segment name','segment','General')+from()+select('Welcome template','templateName',d.templates.map(t=>[t.name,t.name]))+field('Delay in minutes','minutes','0','number'),'Save automation'):go('templates','Create a template first')));
+  h+=box('Active automations',table(['Segment','Template','Delay',''],d.workflows.map(w=>[esc(w.segment),esc(w.template),w.delay+' min',btn('Remove','remove',w.segment)])));
+ }
+ if(page==='campaigns'){
+  const segments=[...new Set(d.contacts.filter(c=>!c.blocked).map(c=>c.segment))];
+  h+=segments.length?box('Send to a segment',form('broadcasts',field('Campaign name','campaign')+from()+select('Segment','segment',segments.map(x=>[x,x]))+content()+field('Alternative subject for a 50/50 split (optional)','subjectB','','text',false)+schedule()+'<label class="consent"><input type="checkbox" required>Queue this campaign for all subscribed contacts in this segment.</label>',test?'Run test campaign':'Queue campaign')):box('Build your audience','<p>Import subscribed contacts to create your first segment.</p>',go('contacts','Add contacts'));
+  h+=box('Subject comparison',table(['Campaign','Subject','Event','Messages'],d.variants.map(v=>[esc(v.campaign),esc(v.variant),esc(v.kind),v.n])));
+ }
+ if(page==='keys'){
+  if(data.mode==='test')h+='<p class="hint">Keys are limited to test mode. External API clients require the standalone server. Private previews use your signed-in session.</p>';
+  h+=box('New API key',form('keys',field('Key name','label')+select('Permission','scope',[['send','Send emails only'],['read','Read email logs and events']]),'Create key')+'<div id="secret"></div><small>Use a secure server-side secret store. Never embed a key in browser code.</small>');
+  h+=box('Active keys',table(['Name','Permission','Created',''],d.keys.map(k=>[esc(k.label),esc(k.mode)+' · '+esc(k.scope),when(k.created),btn('Revoke','revoke',k.id)])));
+  h+=box('Send through the API','<pre>'+esc('POST '+location.origin+'/v1/emails\nAuthorization: Bearer dk_your_key\nContent-Type: application/json\nIdempotency-Key: order-123\n\n'+JSON.stringify({from:'hello@'+d.domain,to:'asha@example.com',subject:'Your receipt',text:'Thank you!'},null,2))+'</pre>');
+ }
+ if(page==='events')h+=box('Delivery events',table(['Time','Event','Message ID','Detail'],d.timeline.map(e=>[when(e.created),esc(e.kind),esc(e.mail),esc(e.detail)+(d.canReplay?btn('Replay','replay',e.id):'')])))+box('Audit history',table(['Time','Action','Actor'],d.log.map(e=>[when(e.created),esc(e.action),esc(e.actor)])));
+ if(page==='billing'){
+  h+=box('Current plan','<p>'+esc(d.plan.sku)+' · '+d.max.toLocaleString()+' emails/month'+(d.plan.expires?' · Through '+when(d.plan.expires):'')+'</p><p>'+(d.billing?'Stripe confirms the final amount and available currencies at checkout.':'Checkout is disabled in this environment. No payment will be taken.')+'</p>','<a href="/#plans">Compare prices</a>');
+  h+=box('Payment history',table(['Plan','Term','Paid','Status'],d.purchases.map(p=>[esc(p.sku),p.months+' months',new Intl.NumberFormat(undefined,{style:'currency',currency:p.currency}).format(p.amount/10**new Intl.NumberFormat('en',{style:'currency',currency:p.currency}).resolvedOptions().maximumFractionDigits),esc(p.status)])),'');
+ }
+ $('#view').innerHTML=h;
+}
+async function load(){
+ const seq=++run;
+ page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'overview';
+ if(page!=='compose')replyId=null;
+ try{const value=await request('dashboard');if(seq!==run)return;data=value;draw()}
+ catch(e){$('#view').innerHTML='<p>'+esc(e.message)+'</p><a href="/">Return home</a>'}
+}
+document.onchange=e=>{
+ if(e.target.name==='template'){
+  const t=data.templates.find(v=>v.name===e.target.value);
+  const elements=e.target.form.elements;elements.subject.value=t?.subject||'';elements.text.value=t?.body||'';
+ }
+};
+document.onclick=async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const {act,v}=b.dataset;
+ try{
+  if(act==='remove'||act==='replay'){
+   if(!confirm(b.textContent+'?'))return;
+   if(act==='remove')await request('workflows',{segment:v,remove:true});
+   else await request('events/replay',{id:v});
+   await load();return;
+  }
+  if(act==='edit'){const t=data.templates[v],f=$('form').elements;for(const k of ['body','name','subject'])f[k].value=t[k];f.name.focus();return}
+  if(act==='reply'){replyId=v;location.hash='compose';return}
+  if(act==='simulate'||act==='move'){
+   $('#tools').innerHTML=form(act==='move'?'emails/reschedule':'simulate','<input type="hidden" name="id" value="'+esc(v)+'">'+(act==='move'?field('New time','scheduled_at','','datetime-local'):select('Test event','kind',[['opened','Open'],['clicked','Click'],['received','Reply'],['bounced','Bounce and suppress'],['complained','Complaint and suppress']])),'Apply');return;
+  }
+  if(act!=='refresh'){
+   if(!confirm(b.textContent+'?'))return;
+   await request({revoke:'keys/revoke',cancel:'emails/cancel',unsub:'contacts/unsubscribe'}[act],act==='unsub'?{email:v}:{id:v});
+  }
+  await load();
+ }catch(err){notice(err.message)}
+};
+document.onsubmit=async e=>{
+ e.preventDefault();const f=e.target,b=Object.fromEntries(new FormData(f));
+ const submit=f.querySelector('button');if(submit.disabled)return;submit.disabled=true;
+ try{
+  if(b.scheduled_at)b.scheduled_at=new Date(b.scheduled_at).toISOString();
+  if(b.rows){b.contacts=parseContacts(b.rows);delete b.rows;b.consent=b.consent==='on'}
+  if(b.template)delete b.template;
+  const serialized=JSON.stringify(b);
+  if(f.lastBody!==serialized){f.lastBody=serialized;f.lastKey=crypto.randomUUID()}
+  const res=await request(f.dataset.url,b,f.lastKey);
+  if(res.key){
+   const s=$('#secret');s.innerHTML='<p>Copy this key now. It is shown only once.</p><pre>'+esc(res.key)+'</pre>';f.reset();notice('Key created. Refresh after saving it.');return;
+  }
+  if(res.ids){replyId=null;if(page==='emails')await load();else location.hash='emails';notice(res.count+' message(s) processed in '+res.mode+' mode.')}
+  else {await load();notice('Saved.')}
+ }catch(err){notice(err.message)}finally{submit.disabled=false}
+};
+function parseContacts(raw){
+ const rows=[];let line=[],s='',quoted=false;
+ for(let i=0;i<=raw.length;i++){
+  const c=raw[i]??'\n';
+  if(c==='"'){if(quoted&&raw[i+1]==='"'){s+='"';i++}else quoted=!quoted}
+  else if(!quoted&&(c===','||c==='\n')){
+   line.push(s.trim());s='';
+   if(c==='\n'){if(line.some(Boolean))rows.push(line);line=[]}
+  }else s+=c
+ }
+ if(quoted||rows.some(row=>row.length>3))throw Error('Use email,name,segment columns');
+ if(rows[0]?.[0].toLowerCase()==='email')rows.shift();
+ return rows.map(([email,name,segment])=>({email,name,segment}));
+}
+window.onhashchange=load;load();
+</script></body></html>
