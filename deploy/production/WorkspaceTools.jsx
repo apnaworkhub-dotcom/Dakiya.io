@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-export default function WorkspaceTools(){
+export default function WorkspaceTools({label="Workspace"}){
   const box=useRef(null),field=useRef(null);
   const [items,setItems]=useState([]),[search,filter]=useState('');
   function open(){
@@ -22,7 +22,7 @@ export default function WorkspaceTools(){
   },[]);
   const found=items.filter(row=>row.name.toLowerCase().includes(search.trim().toLowerCase()));
   return <div className="dk-toolrow">
-    <span className="dk-overline">Workspace</span>
+    <span className="dk-overline">{label}</span>
     <button type="button" onClick={open}>Find a page <kbd>Ctrl K</kbd></button>
     <dialog ref={box} aria-label="Find a page" onClick={e=>{if(e.target===box.current)box.current.close()}}>
       <div><div className="dk-searchtop"><input ref={field} className="input" type="search" placeholder="Find a page" aria-label="Find a page" value={search} onChange={e=>filter(e.target.value)}

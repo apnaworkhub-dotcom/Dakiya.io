@@ -18,7 +18,7 @@ if 'function Password(' not in old or 'function Compose(' not in old:
 # Keep original password change and connected mail apps. Never export private server sources.
 before = old.split('function Compose(')[0]
 pw = old[old.index('function Password('):]
-pw = re.split(r'\n(?:export default |function (?!Password))',pw,1)[0]
+pw = re.split(r'\n(?:export default |function (?!Password))',pw,maxsplit=1)[0]
 if not pw.rstrip().endswith('}'):
     raise SystemExit('Unexpected password component')
 (app/'mail/ExistingPassword.jsx').write_text(before+pw+'\nexport default Password;\n')
@@ -64,7 +64,7 @@ assert '/billing/checkout' not in home
 (app/'route.js').write_text("""import doc from './_homepage.json';
 export const dynamic='force-dynamic';
 export function GET(){
- return new Response(doc.body,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-dakiya-ui':'workspace-v2'}});
+ return new Response(doc.body,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-dakiya-ui':'workspace-v2.1'}});
 }
 """)
 rates=app/'local-prices.json'
@@ -116,6 +116,22 @@ s=s[:pos]+"import WorkspaceTools from './WorkspaceTools';\n"+s[pos:]
 layout.write_text(patch(s,'<div className="inner">','<div className="inner"><WorkspaceTools />'))
 for module in ['WorkspaceTools.jsx','Activity.jsx']:
     shutil.copyfile(addon/module,app/'dashboard'/module)
+
+# Use only existing role-filtered navigation and the same snapshot as the control panel.
+admin=components/'admin'
+shutil.copyfile(addon/'QueueSummary.jsx',admin/'QueueSummary.jsx')
+shell=admin/'Shell.js'
+s=shell.read_text()
+pos=s.index('import ')
+s=s[:pos]+"import WorkspaceTools from '@/app/dashboard/WorkspaceTools';\n"+s[pos:]
+shell.write_text(patch(s,'<header className="admin-head">','<WorkspaceTools label="Control panel" /><header className="admin-head">'))
+panels=admin/'Panels.js'
+s=panels.read_text()
+pos=s.index('import ')
+s=s[:pos]+"import QueueSummary from './QueueSummary';\n"+s[pos:]
+pos=s.index('</section>',s.index('num(o.payments_to_review)'))+len('</section>')
+panels.write_text(s[:pos]+'\n      {user.role==="admin"?<QueueSummary queue={o.queue}/>:null}'+s[pos:])
+
 
 # Price conversions are informational. Checkout still uses server-side plan and coupon validation.
 pricing=app/'pricing/page.js'
