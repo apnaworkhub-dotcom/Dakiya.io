@@ -17,7 +17,7 @@ html body .dk-enterprise .dk-copy{display:block;max-width:52ch;color:#e3e1ff;mar
 html body .dk-enterprise a.dk-sales{display:inline-flex;box-sizing:border-box;gap:12px;align-items:center;justify-content:center;
   background:white;color:#30206c;padding:13px 21px;border:0;border-radius:12px;font-weight:700;font-size:15px;line-height:1.4;text-decoration:none}
 html body .dk-enterprise a.dk-sales:hover{background:#ebe8ff}
-.dk-sales::after{content:"↗";font-size:18px;line-height:1}
+.dk-sales::after{content:"↗︎";font-size:18px;line-height:1}
 .dk-sales:focus-visible,.plans .dk-volume:focus-visible{outline:3px solid #9adff8;outline-offset:4px}
 body #plans .cards .tier,body .plans.four .plan{min-width:0;border-radius:20px;box-shadow:0 6px 24px #21205508}
 html body #plans .tier:nth-child(3),html body .site .plans .plan.hot {

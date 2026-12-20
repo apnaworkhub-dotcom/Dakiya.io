@@ -14,7 +14,7 @@ function lifecycleMessage({kind,heading,copy,cta,code,unsub,note}){
 function welcomeContent(first){
   return {kind:'welcome',heading:first?'Welcome, '+first+'!':'Welcome to Dakiya!',
     copy:['Your workspace is ready. Connect your domain to send email from an address you own.'],
-    cta:'Open dashboard',note:'Once your domain is verified, create a mailbox or send your first email with the API.'};
+    cta:'Open dashboard',note:'Once your domain is verified, send a test email with the API or create your first campaign.'};
 }
 async function enqueueLifecycle(address,subject,message){
   const {html,text}=lifecycleMessage(message);

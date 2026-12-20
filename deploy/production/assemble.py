@@ -30,39 +30,8 @@ shutil.copyfile(addon/'Inbox.jsx',mobile)
 shutil.copyfile(addon/'maildesk.css',app/'mail/maildesk.css')
 with (app/'globals.css').open('a') as f:
     f.write('\n'+(addon/'theme.css').read_text())
-home = (repo/'index.html').read_text().replace('href="https://dakiya.io/','href="/')
-home=home.replace("q('#action').href='https://dakiya.io/'+path","q('#action').href='/'+path")
-home=home.replace('data-i="pricing" class="" href="#plans"','data-i="pricing" class="" href="/pricing"')
-home=home.replace('data-i="see" class="button" href="#plans"', 'data-i="see" class="button" href="/pricing"')
-home=home.replace('<section class="split" id="features">','<div id="mailboxes"></div><section class="split" id="features">')
-home=home.replace('render();\nasync function refresh()',"""render();
-function syncProduct(){
- if(location.hash==='#mailboxes'||location.hash==='#features'){
-  const i=location.hash==='#mailboxes'?2:0;
-  all('.tabs button')[i]?.click();
-  q('#features').scrollIntoView();
- }
-}
-window.addEventListener('hashchange',syncProduct);
-syncProduct();
-async function refresh()""")
-home=home.replace('</head>','<link rel="icon" href="/favicon.png"></head>')
-home=re.sub(r'<form hidden class="buy".*?</form>','',home,flags=re.S)
-# Use provider-neutral checkout descriptions for all languages on this installation.
-start=home.index("const messages=")+len("const messages=")
-stop=home.index(";\nconst {currencies,",start)
-words=json.loads(home[start:stop])
-for lang,line in words.items():
-    line.pop('pay',None)
-    line['estimate']=re.split(r'(?<=\.) |(?<=।) |(?<=。)',line['estimate'])[0]
-    line['base']=re.split(r'(?<=\.) |(?<=।) |(?<=。)',line['base'])[0]
-home=home[:start]+json.dumps(words,ensure_ascii=False)+home[stop:]
-home=home.replace('Stripe confirms the final currency at checkout.','Checkout confirms the final currency.')
-assert 'Stripe' not in home
-assert 'id="mailboxes"' in home and 'syncProduct()' in home and 'href="/pricing"' in home
-assert 'href="/mail/login"' in home and 'href="/dashboard"' in home and 'href="/login"' in home
-assert '/billing/checkout' not in home
-home=enhance_home(home)
+from public_home import build
+home=build()
 # Framework route handler returns a full document so the existing URLs and hash anchors stay valid.
 (app/'page.js').rename(app/'_previous-home.jsx')
 (app/'_homepage.json').write_text(json.dumps({'body':home},ensure_ascii=False))
@@ -175,5 +144,7 @@ apply(web,api)
 integrate(web,api)
 install_mail(dest)
 install_pricing(dest)
+from admin_mail import install as install_admin_mail
+install_admin_mail(dest)
 # Leave the production configuration, auth middleware, payment providers, queue and worker untouched.
 print('Preserved application pages',len(list(app.rglob('page.js'))),'plus the root HTML handler')

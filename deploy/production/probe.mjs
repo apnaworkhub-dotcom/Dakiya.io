@@ -15,15 +15,16 @@ for(const path of [...paths].sort()){
  const r=await fetch('http://127.0.0.1:3000'+path,{redirect:'manual',signal:AbortSignal.timeout(12000)});
  const body=await r.text();
  if(newer&&r.status===200&&!body.includes("prefers-color-scheme"))throw Error("Missing system appearance "+path);
- if(newer&&["/","/pricing","/login","/mail/login"].includes(path)&&!body.includes("data-appearance="))throw Error("Missing appearance control "+path);
+ if(newer&&["/","/pricing","/login"].includes(path)&&!body.includes("data-appearance="))throw Error("Missing appearance control "+path);
  if(r.status>=400||body.length<120&&r.status===200)errors++;
  if(path==='/'&&newer){
-  for(const wanted of ['id="mailboxes"','id="features"','href="/pricing"','href="/signup"','href="/login"','href="/mail/login"','href="/dashboard"','id="currency"','id="language"']){
+  for(const wanted of ['id="mailboxes"','id="features"','href="/pricing"','href="/signup"','href="/login"','id="plan-finder"','class="dk-sales"','href="/dashboard"','id="currency"','id="language"']){
    if(!body.includes(wanted))throw Error('Missing homepage control '+wanted);
   }
   if(r.headers.get('x-dakiya-ui')!=='mobile-v3.1')throw Error('New homepage was not served');
  }
- if(newer&&['/login','/signup','/mail/login'].includes(path)&&r.status===200&&!body.includes('data-dakiya="workspace-v2"'))throw Error('Login shell missing '+path);
+ if(newer&&path==='/'&&/\/mail\/login|business mailboxes|Web inbox/i.test(body))throw Error('Public mailbox promotion');
+ if(newer&&['/login','/signup'].includes(path)&&r.status===200&&!body.includes('data-dakiya="workspace-v2"'))throw Error('Login shell missing '+path);
  if(newer&&['/mail','/dashboard','/login','/pricing'].includes(path)){
   const assets=[...body.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+[.](?:js|css))"/g)].map(m=>m[1]);
   if(!assets.length&&r.status===200)throw Error('Missing static assets '+path);
