@@ -1,0 +1,17 @@
+/* Retain the existing controls, URL structure and responsive layout. */
+:root{--accent:#5140d5;--primary:#5140d5;--ink:#18213d}
+body:has(.shell),body:has(.auth){background:#f5f7fd}
+.shell,.auth,.site{--brand:#5140d5;--primary:#5140d5;--ink:#192344}
+.shell .main{background:linear-gradient(155deg,#f5f6fe,#fcfdff 68%)}
+.shell .card,.shell .panel,.auth .card,.site .card{border-radius:18px;box-shadow:0 4px 16px #29345307;border-color:#e2e6f4}
+.shell h1,.auth h1,.site h1{letter-spacing:-.042em}
+.shell .btn,.auth .btn,.site .btn{border-radius:11px;transition:background-color .15s,box-shadow .15s}
+.shell .btn.primary,.auth .btn.primary,.site .btn.primary,.btn.primary{background:#5341d7;border-color:#5341d7;color:white;box-shadow:0 4px 10px #4138ad18}
+.btn.primary:hover,.site .btn.primary:hover,.shell .btn.primary:hover{background:#4030b3}
+.shell nav a.on,.shell nav a[aria-current=page]{background:#e7e5ff;color:#3e2dae;border-radius:10px}
+.site-nav .brand,.shell .brand,.auth .brand{font-weight:810;letter-spacing:-.03em}
+.shell .input:focus,.site .input:focus,.auth .input:focus{border-color:#786aea;box-shadow:0 0 0 3px #786aea24}
+.dk-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.dk-shortcuts a{font-size:14px;font-weight:600;color:#4936be;border:1px solid #e1dffd;background:white;padding:10px 15px;border-radius:11px;text-decoration:none}
+.dk-shortcuts a:hover{background:#eeecff}
+@media(max-width:640px){.dk-shortcuts{display:grid;grid-template-columns:1fr 1fr}.dk-shortcuts a{font-size:13px;padding:9px 10px}}
