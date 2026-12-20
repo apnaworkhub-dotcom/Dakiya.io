@@ -17,10 +17,10 @@ dialog{width:min(590px,95vw);max-height:94dvh;border:1px solid #dddff0;border-ra
 <section id="view" aria-label="Mail"><div class="empty">Loading your mail…</div></section></main>
 <button hidden id="mobile" class="primary floating">Compose</button>
 <div id="note" role="status"></div>
-<dialog aria-labelledby="title"><form id="editor"><div class="line"><b id="title">New message</b><span class="spacer"></span><button type="button" id="close" aria-label="Save and close"></button></div>
+<dialog aria-labelledby="title"><form id="editor"><div class="line"><b id="title">New message</b><span class="spacer"></span><button type="button" id="close" title="Save and close" aria-label="Save and close"></button></div>
 <label>From<input name="from" type="email" maxlength="254" required></label><label>To<input name="to" type="email" maxlength="254" required></label><label>Subject<input name="subject" maxlength="240" required></label>
 <textarea name="text" aria-label="Message" placeholder="Write your message…" maxlength="60000" required></textarea><div id="error" role="alert"></div>
-<div class="line actions"><button class="primary" id="send">Send</button><small id="saved" role="status"></small><span class="spacer"></span><button type="button" id="discard" aria-label="Discard draft"></button></div></form></dialog>
+<div class="line actions"><button class="primary" id="send">Send</button><small id="saved" role="status"></small><span class="spacer"></span><button type="button" id="discard" title="Discard draft" aria-label="Discard draft"></button></div></form></dialog>
 <script>
 const $=s=>document.querySelector(s),view=$('#view'),editor=$('#editor'),dialog=$('dialog'),search=$('#search').elements.q;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -110,6 +110,7 @@ async function move(action,key){
 let draft={},timer,writes=Promise.resolve(),last='',busy=false;
 const contents=()=>({...Object.fromEntries(new FormData(editor)),reply_id:draft.reply_id||''});
 function compose(d={},title='New message'){
+ if(!state)return notify('Wait for mail to finish loading.');
  editor.reset();draft={id:d.id,rev:d.rev,reply_id:d.reply_id};
  for(const k of ['from','to','subject','text'])editor.elements[k].value=d[k]||(k==='from'?'hello@'+state.domains[0]:'');
  editor.elements.from.readOnly=!!d.reply_id;editor.elements.to.readOnly=!!d.reply_id;

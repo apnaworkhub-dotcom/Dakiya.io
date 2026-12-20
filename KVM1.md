@@ -19,10 +19,13 @@ git rev-parse HEAD
 bash deploy/install-kvm1.sh --check
 npm ci --ignore-scripts
 npm test
+npm run check:release
 npm audit --audit-level=low
 sudo bash deploy/install-kvm1.sh --install
 sudo systemctl status dakiya --no-pager
 ```
+
+The initial check:release test uses port 3000 on loopback and a temporary directory. Run it before starting the service, or on a clean test host.
 
 From your computer, use the SSH user and IP shown in Hostinger hPanel. Keep this command running and visit [the mailbox](http://127.0.0.1:3000/mail) or [the dashboard](http://127.0.0.1:3000/dashboard).
 

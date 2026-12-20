@@ -20,7 +20,8 @@
     "start": "node server.mjs",
     "demo": "node server.mjs --demo",
     "test": "node test.mjs && node mailbox.test.mjs && node network.test.mjs && node smtp.test.mjs && node localization.test.mjs",
-    "build": "node sync-worker.mjs"
+    "build": "node sync-worker.mjs",
+    "check:release": "node release.test.mjs"
   },
   "private": true
 }

@@ -1,5 +1,5 @@
 import {installMailbox} from './mailbox.mjs';
-import {readFileSync} from 'node:fs';
+import {readFileSync,realpathSync} from 'node:fs';
 import {getRates,regionalPage} from './localize.mjs';
 import express from 'express';
 import {pathToFileURL} from 'node:url';
@@ -96,7 +96,7 @@ export async function verifiedAccount({issuer,audience,publicKey}){
   }catch{return null}
  };
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(realpathSync(process.argv[1])).href){
  process.umask(0o077);
  const e=process.env,dev=process.argv.includes('--demo');
  if(dev&&e.NODE_ENV==='production')throw Error('Demo disabled in production');

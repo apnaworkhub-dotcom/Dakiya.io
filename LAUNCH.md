@@ -35,7 +35,7 @@
 
 ## Validation status
 
-The local tests cover core API, storage, signed event fixtures, session validation, checkout amounts, duplicate prevention, suppression, client libraries, localization and a loopback SMTP TLS round trip. No real payment or mail was sent. The private test preview uses its own D1 database. The signed-in hosted customer workflow has not been verified end to end. No external penetration test, compliance audit, production DNS check, hosted Stripe transaction, live mail deliverability test, or production load and recovery drill has been completed.
+The local tests cover core API, storage, signed event fixtures, session validation, checkout amounts, duplicate prevention, suppression, client libraries, localization and a loopback SMTP TLS round trip. A local release test starts the application through the same symlink used by systemd, restarts the private demo and checks that staging rejects anonymous mailbox access. No real payment or mail was sent. The private test preview uses its own D1 database. The signed-in hosted customer workflow has not been verified end to end. No external penetration test, compliance audit, production DNS check, hosted Stripe transaction, live mail deliverability test, or production load and recovery drill has been completed.
 
 ## Reference documents
 
