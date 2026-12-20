@@ -21,7 +21,7 @@ for(const path of [...paths].sort()){
   for(const wanted of ['id="mailboxes"','id="features"','href="/pricing"','href="/signup"','href="/login"','href="/mail/login"','href="/dashboard"','id="currency"','id="language"']){
    if(!body.includes(wanted))throw Error('Missing homepage control '+wanted);
   }
-  if(r.headers.get('x-dakiya-ui')!=='mobile-v3')throw Error('New homepage was not served');
+  if(r.headers.get('x-dakiya-ui')!=='mobile-v3.1')throw Error('New homepage was not served');
  }
  if(newer&&['/login','/signup','/mail/login'].includes(path)&&r.status===200&&!body.includes('data-dakiya="workspace-v2"'))throw Error('Login shell missing '+path);
  if(newer&&['/mail','/dashboard','/login','/pricing'].includes(path)){

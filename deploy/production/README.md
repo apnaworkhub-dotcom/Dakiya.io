@@ -23,3 +23,11 @@ The mobile-v3 web and API images use the same component and template hooks as th
 Billing uses the width available to the plan grid, with one, two or four columns. Narrow payment tables show labelled fields. The workspace footer follows page content and moves to the bottom of the viewport on short pages.
 
 The verification message branch is limited to sign-up, sign-in and password reset codes. The reusable API wrapper, custom mail, plain text, validation, rate limits and credentials stay separate. The raster mark is the existing Dakiya header vector exported at 100 pixels for mail clients. Keep web/public/dakiya-mail-v3.png with each release. Run node deploy/production/verification.test.mjs for offline checks. Test color schemes in the target mail clients as some providers apply their own colors.
+
+## Account email automation
+
+Build web, API and the existing background worker together. Before enabling the release, back up files, database and all three images. Run automation.sql with ON_ERROR_STOP and validate compatibility with the production schema. After replacing the previous scheduler, run activate.sql once. The stored timestamp is never reset on redeploy. Leave the original SMTP system, authentication settings and payment logic in place.
+
+Welcome is limited to newly created, verified, active user accounts. The optional checkout reminder and free-account offer use independent, unchecked preferences under Plan and billing. The global opt-out and a change of verified address override those settings. A paid or under-review payment suppresses both. Checkout reminders cover the latest recorded payment attempt, not visits to pricing. They start two hours after the attempt, stop after 26 hours and are limited to one per account in seven days. The billing link opens a review step, never an automatic charge. The offer uses the current administrator settings and does not reactivate disabled coupons.
+
+The worker checks eligibility every five minutes. Database claims favor avoiding duplicates on an uncertain enqueue outcome. Check queue and SMTP delivery status separately. Run automation.test.mjs beside the SQL and include files in an isolated Node test directory with Zod 3 and PGlite installed.
