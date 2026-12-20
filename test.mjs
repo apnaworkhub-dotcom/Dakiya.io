@@ -181,9 +181,21 @@ await test('Signed-in pricing forms, user rate limiting and checkout isolation',
  const page=await (await req('/','checkout-test')).text();
  assert.equal(page.match(/<form class="buy"/g).length,3);
  assert.equal((await (await req('/',null)).text()).includes('<form class="buy"'),false);
- for(let i=0;i<8;i++)assert.equal((await buy('bad',1,'limiter')).status,400);
- assert.equal((await buy('bad',1,'limiter')).status,429);
- assert.equal((await buy('starter',1,'different-user')).status,303);
+ // A separate IP-limit window keeps this independent of the number of catalog tiers.
+ const isolated=createServer();
+ isolated.listen(0,'127.0.0.1');await new Promise(r=>isolated.once('listening',r));
+ const base='http://127.0.0.1:'+isolated.address().port;
+ isolated.on('request',createApp({origin:base,store,account:async req=>req.get('x-fixture')||null,checkout:{key,secret,client},transport}).app);
+ const attempt=(sku,owner)=>fetch(base+'/billing/checkout',{method:'POST',redirect:'manual',
+  headers:{origin:base,'x-fixture':owner},body:new URLSearchParams({sku,term:'1'})});
+ try{
+  for(let i=0;i<8;i++)assert.equal((await attempt('bad','limiter')).status,400);
+  assert.equal((await attempt('bad','limiter')).status,429);
+  assert.equal((await attempt('starter','different-user')).status,303);
+  assert.equal((await attempt('pro50','different-user')).status,400);
+  for(let i=0;i<19;i++)assert.equal((await attempt('bad','ip-test-'+i)).status,400);
+  assert.equal((await attempt('bad','ip-test-over')).status,429);
+ }finally{isolated.close()}
 });
 await test('Marketing consent is checked again before provider handoff',async()=>{
  await post('contacts',{name:'A',email:'a@example.org',segment:'News',consent:true},'approved');

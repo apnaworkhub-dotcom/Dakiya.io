@@ -1,6 +1,6 @@
 import Stripe from 'stripe';
 import express from 'express';
-import {catalog,id} from './platform.mjs';
+import {catalog,purchasedPlans,id} from './platform.mjs';
 import {createHash} from 'node:crypto';
 
 function expiry(start,months){
@@ -63,7 +63,8 @@ export function installBilling(app,{origin,key,secret,account,store,live=false,c
   if(!['checkout.session.completed','checkout.session.async_payment_succeeded','checkout.session.expired','checkout.session.async_payment_failed'].includes(event.type)||!s.metadata?.order)return res.sendStatus(200);
   const o=one('SELECT * FROM orders WHERE id=?',s.metadata.order);
   if(!o||s.id!==o.session||s.client_reference_id!==o.id||s.metadata.sku!==o.sku||s.metadata.term!==String(o.months))return res.sendStatus(400);
-  const cents=catalog[o.sku][0]*(o.months===12?10:1);
+  if(!Object.hasOwn(purchasedPlans,o.sku))return res.sendStatus(400);
+  const cents=purchasedPlans[o.sku][0]*(o.months===12?10:1);
   if(s.mode!=='payment'||s.currency!=='usd'||s.amount_total!==cents)return res.sendStatus(400);
   if(['checkout.session.expired','checkout.session.async_payment_failed'].includes(event.type)){
    run("UPDATE orders SET status='closed' WHERE id=? AND status!='paid'",o.id);return res.sendStatus(200);

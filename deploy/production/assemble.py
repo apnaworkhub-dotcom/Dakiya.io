@@ -2,6 +2,7 @@
 from mobile import enhance_home, apply
 from automation import integrate
 from mail_design import install as install_mail
+from pricing import install as install_pricing
 from pathlib import Path
 import sys, json, re, shutil
 
@@ -173,5 +174,6 @@ mail.write_text(src.replace(marker,(addon/'organizer.inc').read_text()+'\n'+mark
 apply(web,api)
 integrate(web,api)
 install_mail(dest)
+install_pricing(dest)
 # Leave the production configuration, auth middleware, payment providers, queue and worker untouched.
 print('Preserved application pages',len(list(app.rglob('page.js'))),'plus the root HTML handler')

@@ -37,3 +37,9 @@ The worker checks eligibility every five minutes. Database claims favor avoiding
 For a copy of the live mobile-v3.1 release, run `python3 deploy/production/mail_design.py CANDIDATE` on the isolated directory containing web and api. The clean assembler runs this automatically. Verify the common emailShell, lifecycle.js and all five web/public/mail-v4/*.png files before switching. The templates use the existing public brand mark. Only the system wrapper and the account messages use this design. Customer HTML, sender authentication, consent, checkout and queue settings stay under the existing application.
 
 Run verification.test.mjs and automation.test.mjs with maildesign.inc present. Test narrow devices, disabled images and the light and dark color schemes. For new artwork, render.mjs regenerates the included PNGs with local Inkscape and ImageMagick. Rebuild the web, API and worker containers and check each artwork URL. No database migration is needed for this template update.
+
+## Price and volume changes
+
+Back up the database and application images. Run `python3 deploy/production/pricing.py CANDIDATE` on the isolated production copy after the mail design installation. The clean assembler includes both steps. Apply `plans.sql` at cutover with PostgreSQL ON_ERROR_STOP enabled. It keeps Free and Starter, retires the previous six public tiers and validates the new plan list in a transaction. The historical IDs remain available to previous orders. If rolling back, use `revert-plans.sql` and restore the previous images together. Test both migrations with `plans.test.mjs` in an isolated PGlite directory first.
+
+The Enterprise button opens an email draft to the existing support mailbox. It does not create an order. The self-hosted Stripe example has separate versioned SKUs and keeps previous order prices for webhook verification. Production checkout uses the existing provider and PostgreSQL prices.

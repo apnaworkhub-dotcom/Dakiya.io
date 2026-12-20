@@ -1,0 +1,46 @@
+/* Dakiya plans v4 */
+body .dk-enterprise {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;isolation:isolate;
+  position:relative;overflow:hidden;box-sizing:border-box;gap:20px 32px;width:100%;margin:18px 0;
+  padding:clamp(22px,3.1vw,40px);border:1px solid #514786;border-radius:22px;text-align:start;
+  background:radial-gradient(ellipse at 95% 0,#6450cc 0,transparent 55%),linear-gradient(114deg,#191737,#332877);
+  box-shadow:0 8px 26px #21205512;color:#fff
+}
+body .dk-enterprise::after {
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:-140px -80px -180px 48%;
+  background:repeating-radial-gradient(ellipse at 80% 72%,transparent 0 12px,#dedaff26 13px,transparent 14px 22px);
+  transform:rotate(-31deg);mask-image:linear-gradient(90deg,transparent,#000)
+}
+body .dk-enterprise>div{flex:1 1 310px;min-width:0}
+html body .dk-enterprise .dk-title{display:block;font-size:clamp(23px,2.4vw,30px);font-weight:700;letter-spacing:-.035em;color:white;margin:0;line-height:1.18}
+html body .dk-enterprise .dk-copy{display:block;max-width:52ch;color:#e3e1ff;margin:9px 0 0;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+html body .dk-enterprise a.dk-sales{display:inline-flex;box-sizing:border-box;gap:12px;align-items:center;justify-content:center;
+  background:white;color:#30206c;padding:13px 21px;border:0;border-radius:12px;font-weight:700;font-size:15px;line-height:1.4;text-decoration:none}
+html body .dk-enterprise a.dk-sales:hover{background:#ebe8ff}
+.dk-sales::after{content:"↗";font-size:18px;line-height:1}
+.dk-sales:focus-visible,.plans .dk-volume:focus-visible{outline:3px solid #9adff8;outline-offset:4px}
+body #plans .cards .tier,body .plans.four .plan{min-width:0;border-radius:20px;box-shadow:0 6px 24px #21205508}
+html body #plans .tier:nth-child(3),html body .site .plans .plan.hot {
+  border-color:#9684ff;box-shadow:inset 0 3px #785af5,0 12px 32px #6144cb16;
+  background:linear-gradient(165deg,#f1efff,white 68%)
+}
+html[data-theme=dark] body #plans .tier:nth-child(3),html[data-theme=dark] body .site .plans .plan.hot{background:linear-gradient(165deg,#302853,#181e33 68%)}
+html body .plans.four .plan .amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;min-width:0}
+html body .site .plans.four .plan .amount b{font-size:clamp(28px,2.4vw,36px);line-height:1.14;letter-spacing:-.045em;overflow-wrap:anywhere;max-width:100%}
+html body .plans .plan .dk-volume{display:flex;align-items:center;box-sizing:border-box;width:100%;min-width:0;min-height:46px;
+  border:1px solid var(--line,#dadcf0);padding:9px 10px;border-radius:11px;
+  background:var(--raised,#f6f7ff);color:var(--ink,#171934);font:inherit;font-size:14px;font-weight:600;line-height:1.4}
+html body .plans .plan select.dk-volume{cursor:pointer;appearance:auto}
+html body .plans .plan div.dk-volume{border-color:transparent}
+html body .plans.four .plan .btn{white-space:normal}
+body .site .plans.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body .site .plans.four .plan{padding:clamp(16px,1.65vw,26px)}
+body .site .plans.four .plan h2+.muted{min-height:3.2em}
+@media(max-width:1100px){body .site .plans.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  body .site .plans.four{grid-template-columns:minmax(0,1fr)}
+  body .site .plans.four .plan h2+.muted{min-height:0}
+  body .dk-enterprise{border-radius:18px;gap:18px;padding:22px}
+  body .dk-enterprise .dk-sales{width:100%}
+  html body .plans .plan select.dk-volume{font-size:16px}
+}

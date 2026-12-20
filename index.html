@@ -161,7 +161,55 @@ header{position:relative;height:72px}#menu{display:flex;padding:9px 12px}nav{dis
 @media(max-width:580px){.cards{grid-template-columns:1fr;gap:10px}.tier{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px}.tier h3{grid-row:1;grid-column:1}.tier .amount{grid-area:1/2;text-align:end;font-size:1.35rem}.tier .compact{font-size:1.05rem}.tier .unit{grid-area:2/2;text-align:end}.tier .dollars{grid-area:3/2;text-align:end;margin:0}.tier .quota,.volume{grid-column:1/-1;margin:0;min-height:34px}.volume{grid-row:4}.volume select{width:100%}.tier .bonus{grid-column:1/-1}.tier .limit{grid-area:2/1;font-size:.8rem}#plans{padding:16px}.hero .eyebrow{letter-spacing:.03em}#period{justify-content:center}#period small{padding:2px 3px}.example .row{gap:10px}header .row{font-size:.84rem}header #menu{padding:8px}.logo{gap:5px}.logo svg{width:27px}.picker{gap:4px}#plans h2{font-size:1.85rem}.receipt{font-size:.78rem}}
 @media(max-width:480px){header .signin{display:none}.mobile-login{display:block!important}.stats small{font-size:.76rem}.demo,.example{padding:14px}.switch button,.tabs button{min-height:40px}.event span:first-child{max-width:60%}#plans .price-controls{display:grid;grid-template-columns:minmax(0,1fr)}.price-currency{justify-content:space-between}#plans .price-currency .picker{padding:0 9px}.hero .actions{margin-top:20px}}
 @media(max-width:370px){#menu{font-size:.8rem}.logo{font-size:.92rem}.tier .amount.compact{font-size:.98rem}.tier{padding:12px}.stats strong{font-size:1rem}.tabs{gap:4px}.tabs button{font-size:.84rem;padding:7px}#plans{padding:12px}}
-.buy{grid-column:1/-1;margin-top:auto;padding-top:10px}.buy button{font-size:.92rem;padding:10px}.narrowdash{display:none}@media(max-width:720px){.narrowdash{display:block;color:#4933ca;font-weight:600;margin-top:14px}}</style></head>
+.buy{grid-column:1/-1;margin-top:auto;padding-top:10px}.buy button{font-size:.92rem;padding:10px}.narrowdash{display:none}@media(max-width:720px){.narrowdash{display:block;color:#4933ca;font-weight:600;margin-top:14px}}</style><style>
+/* Dakiya plans v4 */
+body .dk-enterprise {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;isolation:isolate;
+  position:relative;overflow:hidden;box-sizing:border-box;gap:20px 32px;width:100%;margin:18px 0;
+  padding:clamp(22px,3.1vw,40px);border:1px solid #514786;border-radius:22px;text-align:start;
+  background:radial-gradient(ellipse at 95% 0,#6450cc 0,transparent 55%),linear-gradient(114deg,#191737,#332877);
+  box-shadow:0 8px 26px #21205512;color:#fff
+}
+body .dk-enterprise::after {
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:-140px -80px -180px 48%;
+  background:repeating-radial-gradient(ellipse at 80% 72%,transparent 0 12px,#dedaff26 13px,transparent 14px 22px);
+  transform:rotate(-31deg);mask-image:linear-gradient(90deg,transparent,#000)
+}
+body .dk-enterprise>div{flex:1 1 310px;min-width:0}
+html body .dk-enterprise .dk-title{display:block;font-size:clamp(23px,2.4vw,30px);font-weight:700;letter-spacing:-.035em;color:white;margin:0;line-height:1.18}
+html body .dk-enterprise .dk-copy{display:block;max-width:52ch;color:#e3e1ff;margin:9px 0 0;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+html body .dk-enterprise a.dk-sales{display:inline-flex;box-sizing:border-box;gap:12px;align-items:center;justify-content:center;
+  background:white;color:#30206c;padding:13px 21px;border:0;border-radius:12px;font-weight:700;font-size:15px;line-height:1.4;text-decoration:none}
+html body .dk-enterprise a.dk-sales:hover{background:#ebe8ff}
+.dk-sales::after{content:"↗";font-size:18px;line-height:1}
+.dk-sales:focus-visible,.plans .dk-volume:focus-visible{outline:3px solid #9adff8;outline-offset:4px}
+body #plans .cards .tier,body .plans.four .plan{min-width:0;border-radius:20px;box-shadow:0 6px 24px #21205508}
+html body #plans .tier:nth-child(3),html body .site .plans .plan.hot {
+  border-color:#9684ff;box-shadow:inset 0 3px #785af5,0 12px 32px #6144cb16;
+  background:linear-gradient(165deg,#f1efff,white 68%)
+}
+html[data-theme=dark] body #plans .tier:nth-child(3),html[data-theme=dark] body .site .plans .plan.hot{background:linear-gradient(165deg,#302853,#181e33 68%)}
+html body .plans.four .plan .amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;min-width:0}
+html body .site .plans.four .plan .amount b{font-size:clamp(28px,2.4vw,36px);line-height:1.14;letter-spacing:-.045em;overflow-wrap:anywhere;max-width:100%}
+html body .plans .plan .dk-volume{display:flex;align-items:center;box-sizing:border-box;width:100%;min-width:0;min-height:46px;
+  border:1px solid var(--line,#dadcf0);padding:9px 10px;border-radius:11px;
+  background:var(--raised,#f6f7ff);color:var(--ink,#171934);font:inherit;font-size:14px;font-weight:600;line-height:1.4}
+html body .plans .plan select.dk-volume{cursor:pointer;appearance:auto}
+html body .plans .plan div.dk-volume{border-color:transparent}
+html body .plans.four .plan .btn{white-space:normal}
+body .site .plans.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body .site .plans.four .plan{padding:clamp(16px,1.65vw,26px)}
+body .site .plans.four .plan h2+.muted{min-height:3.2em}
+@media(max-width:1100px){body .site .plans.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  body .site .plans.four{grid-template-columns:minmax(0,1fr)}
+  body .site .plans.four .plan h2+.muted{min-height:0}
+  body .dk-enterprise{border-radius:18px;gap:18px;padding:22px}
+  body .dk-enterprise .dk-sales{width:100%}
+  html body .plans .plan select.dk-volume{font-size:16px}
+}
+</style>
+</head>
 <body>
 <header><a class="logo" href="https://dakiya.io/"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" stroke="#5241da" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18a10 10 0 010 20H3zM3 11l13 11L32 5"/><path stroke="#0f927b" d="M15 6l4-4m3 4 4-4"/></svg>DAKIYA</a>
 <nav id="nav"><a data-i="products" class="" href="#features">Products</a><a data-i="pricing" class="" href="#plans">Pricing</a><a data-i="docs" class="" href="https://dakiya.io/docs">Docs</a><a data-i="check" class="" href="https://dakiya.io/tools/domain-check">Domain check</a><a data-i="inbox" class="" href="https://dakiya.io/mail/login">Web inbox</a><a style="display:none" class="mobile-login" href="/dashboard" data-i="dash">Dashboard</a></nav>
@@ -209,7 +257,7 @@ header{position:relative;height:72px}#menu{display:flex;padding:9px 12px}nav{dis
 <div class="stats" aria-live="polite"><div><small data-i="sent" >Sent</small><strong></strong></div><div><small data-i="delivered" >Delivered</small><strong></strong></div><div><small data-i="opened" >Opened</small><strong></strong></div></div><svg class="chart" viewBox="0 0 480 155" role="img" aria-label="Sample daily sends over seven days"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#60eab8" stop-opacity=".34"/><stop offset="1" stop-color="#60eab8" stop-opacity="0"/></linearGradient></defs><path stroke="#33404b" stroke-dasharray="4 5" d="M0 30H480M0 80H480M0 130H480"/><path id="area" fill="url(#fill)"/><path id="line" fill="none" stroke="#0f927b" stroke-width="3" stroke-linejoin="round"/><g id="points"></g></svg>
 <div class="row" style="margin:6px 0 14px"><strong data-i="recent" >Recent emails</strong><small data-i="sampleData" >Sample data</small></div><div class="row event"><span data-i="order" >Order confirmation</span><span data-i="delivered" style="color:#04795f">Delivered</span></div><div class="row event"><span data-i="newsletter" >December newsletter</span><span data-i="opened" style="color:#974d00">Opened</span></div><div class="row event"><span data-i="loginCode" >Sign-in code</span><span data-i="delivered" style="color:#04795f">Delivered</span></div></div><div><div data-i="tracking" class="eyebrow">Delivery tracking</div><h2 data-i="after" >See what happens after you send.</h2><p data-i="trackBody" class="lead">Check deliveries, opens, clicks and bounces in your dashboard. Use webhooks to send updates straight to your app.</p><a data-i="testDomain" class="link" href="https://dakiya.io/tools/domain-check">Check your domain for free</a></div></section>
 <section id="plans"><div data-i="plans" class="eyebrow">Plans</div><h2 data-i="pricingTitle" >Choose your email volume</h2><p data-i="included" >All plans include the API, campaigns, tracking and webhooks.</p><div class="price-controls"><div id="period" role="group" data-label="pricing"><button data-i="monthly" aria-pressed="true">Monthly</button><button data-i="yearly" aria-pressed="false">Yearly</button><small data-i="discount" >2 months free</small></div><div class="price-currency"><label data-i="currency" for="currency">Currency</label><label class="picker"><span aria-hidden="true" id="currencyText">USD</span><select id="currency" data-label="currency" dir="auto"></select></label></div></div>
-<div class="cards"><div class="tier"><h3 data-i="free" >Free</h3><bdi class="amount" aria-live="polite">US$0</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="quota">1,000 emails/month</div><small data-i="daily" class="limit">Up to 100/day</small></div><div class="tier"><h3>Starter</h3><bdi class="amount" aria-live="polite">US$5</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="quota">10,000 emails/month</div><span class="bonus">+ 2,000 bonus</span><small data-i="unlimited" class="limit">No daily limit</small><form hidden class="buy" action="/billing/checkout" method="post"><input type="hidden" name="sku"><input type="hidden" name="term"><button class="primary" data-i="pay">Continue to Stripe</button></form></div><div class="tier"><h3>Pro</h3><bdi class="amount" aria-live="polite">US$15</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="volume"><select id="pro" aria-label="Pro"><option>50,000 emails/month</option></select></div><small data-i="unlimited" class="limit">No daily limit</small><form hidden class="buy" action="/billing/checkout" method="post"><input type="hidden" name="sku"><input type="hidden" name="term"><button class="primary" data-i="pay">Continue to Stripe</button></form></div><div class="tier"><h3>Scale</h3><bdi class="amount" aria-live="polite">US$50</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="volume"><select id="scale" aria-label="Scale"><option>300,000 emails/month</option></select></div><small data-i="unlimited" class="limit">No daily limit</small><form hidden class="buy" action="/billing/checkout" method="post"><input type="hidden" name="sku"><input type="hidden" name="term"><button class="primary" data-i="pay">Continue to Stripe</button></form></div></div><p id="note" role="status">USD base prices. Stripe confirms the final currency at checkout.</p><a data-i="compare" class="link" href="https://dakiya.io/pricing">View full plan details</a></section>
+<div class="cards"><div class="tier"><h3 data-i="free" >Free</h3><bdi class="amount" aria-live="polite">US$0</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="quota">1,000 emails/month</div><small data-i="daily" class="limit">Up to 100/day</small></div><div class="tier"><h3>Starter</h3><bdi class="amount" aria-live="polite">US$5</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="quota">10,000 emails/month</div><span class="bonus">+ 2,000 bonus</span><small data-i="unlimited" class="limit">No daily limit</small><form hidden class="buy" action="/billing/checkout" method="post"><input type="hidden" name="sku"><input type="hidden" name="term"><button class="primary" data-i="pay">Continue to Stripe</button></form></div><div class="tier"><h3>Pro</h3><bdi class="amount" aria-live="polite">US$17</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="volume"><select id="pro" aria-label="Pro"><option>50,000 emails/month</option></select></div><small data-i="unlimited" class="limit">No daily limit</small><form hidden class="buy" action="/billing/checkout" method="post"><input type="hidden" name="sku"><input type="hidden" name="term"><button class="primary" data-i="pay">Continue to Stripe</button></form></div><div class="tier"><h3>Scale</h3><bdi class="amount" aria-live="polite">US$76.50</bdi><span class="unit">per month</span><bdi class="dollars" hidden></bdi><div class="volume"><select id="scale" aria-label="Scale"><option>100,000 emails/month</option></select></div><small data-i="unlimited" class="limit">No daily limit</small><form hidden class="buy" action="/billing/checkout" method="post"><input type="hidden" name="sku"><input type="hidden" name="term"><button class="primary" data-i="pay">Continue to Stripe</button></form></div></div><aside class="dk-enterprise" aria-label="Enterprise"><div><strong class="dk-title">Enterprise</strong><span class="dk-copy" data-i="enterpriseCopy">Tell us your monthly email volume and how many domains you need. We’ll prepare a custom quote.</span></div><a class="dk-sales" href="mailto:support@dakiya.io?subject=Dakiya%20Enterprise%20pricing" data-i="sales">Contact Sales</a></aside><p id="note" role="status">USD base prices. Stripe confirms the final currency at checkout.</p><a data-i="compare" class="link" href="https://dakiya.io/pricing">View full plan details</a></section>
 <section class="split faq"><h2 data-i="faq" >Common questions</h2><div><details open><summary data-i="q1" >What does the free plan include?</summary><p data-i="a1" >Send up to 100 emails a day and 1,000 a month. Store 250 contacts and connect one domain. One business mailbox is free for the first year.</p></details><details><summary data-i="q2" >What if I need more than 100 emails a day?</summary><p data-i="a2" >Starter includes 10,000 emails plus 2,000 bonus emails each month, two domains and 1,000 contacts. There is no daily limit.</p></details><details><summary data-i="q3" >Can I send without writing code?</summary><p data-i="a3" >Yes. Upload a CSV of subscribers, write your campaign and send yourself a test before sending to your list.</p></details></div></section></main><footer><div><strong>DAKIYA</strong><small><span data-i="india" >Made in India</span> · © 2026</small><a data-i="start" class="accent" href="https://dakiya.io/signup">Start free</a></div><div><b data-i="product" >Product</b><a data-i="docs" class="" href="https://dakiya.io/docs">Docs</a><a data-i="inbox" class="" href="https://dakiya.io/mail/login">Web inbox</a><a data-i="check" class="" href="https://dakiya.io/tools/domain-check">Domain check</a><a data-i="pricing" class="" href="#plans">Pricing</a></div><div><b data-i="company" >Company</b><a data-i="about" class="" href="https://dakiya.io/about">About</a><a data-i="contact" class="" href="https://dakiya.io/contact">Contact</a><a data-i="partners" class="" href="https://dakiya.io/affiliates">Affiliates</a><a data-i="abuse" class="" href="https://dakiya.io/report-abuse">Report abuse</a></div><div><b data-i="policies" >Policies</b><a data-i="privacy" class="" href="https://dakiya.io/privacy">Privacy</a><a data-i="terms" class="" href="https://dakiya.io/terms">Terms</a><a data-i="refund" class="" href="https://dakiya.io/refund">Refunds</a><a data-i="cookies" class="" href="https://dakiya.io/cookies">Cookies</a></div><div><b data-i="sending" >Sending</b><a data-i="spam" class="" href="https://dakiya.io/anti-spam">Anti-spam</a><a data-i="usage" class="" href="https://dakiya.io/acceptable-use">Acceptable use</a><a data-i="disclaimer" class="" href="https://dakiya.io/disclaimer">Disclaimer</a></div></footer>
 <script>
 /* Currency mapping derived from Unicode CLDR 49.
@@ -379,7 +427,9 @@ const messages={
   "spam": "Anti-spam",
   "usage": "Acceptable use",
   "disclaimer": "Disclaimer",
-  "dash": "Dashboard"
+  "dash": "Dashboard",
+  "enterpriseCopy": "Tell us your monthly email volume and how many domains you need. We’ll prepare a custom quote.",
+  "sales": "Contact Sales"
  },
  "hi": {
   "lang": "भाषा",
@@ -486,7 +536,9 @@ const messages={
   "spam": "स्पैम रोकथाम",
   "usage": "स्वीकार्य उपयोग",
   "disclaimer": "अस्वीकरण",
-  "dash": "डैशबोर्ड"
+  "dash": "डैशबोर्ड",
+  "enterpriseCopy": "हर महीने कितने ईमेल भेजने हैं और कितने डोमेन चाहिए, हमें बताएं। हम आपके लिए कीमत तय करेंगे।",
+  "sales": "सेल्स टीम से बात करें"
  },
  "es": {
   "lang": "Idioma",
@@ -593,7 +645,9 @@ const messages={
   "spam": "Antispam",
   "usage": "Uso aceptable",
   "disclaimer": "Aviso legal",
-  "dash": "Panel"
+  "dash": "Panel",
+  "enterpriseCopy": "Indica cuántos correos envías al mes y cuántos dominios necesitas para recibir un presupuesto a medida.",
+  "sales": "Contactar con ventas"
  },
  "pt": {
   "lang": "Idioma",
@@ -700,7 +754,9 @@ const messages={
   "spam": "Antispam",
   "usage": "Uso aceitável",
   "disclaimer": "Aviso legal",
-  "dash": "Painel"
+  "dash": "Painel",
+  "enterpriseCopy": "Informe o volume mensal de emails e o número de domínios para receber uma proposta personalizada.",
+  "sales": "Falar com vendas"
  },
  "fr": {
   "lang": "Langue",
@@ -807,7 +863,9 @@ const messages={
   "spam": "Antispam",
   "usage": "Usage autorisé",
   "disclaimer": "Mentions légales",
-  "dash": "Tableau de bord"
+  "dash": "Tableau de bord",
+  "enterpriseCopy": "Précisez votre volume mensuel d’e-mails et le nombre de domaines souhaité pour obtenir un devis personnalisé.",
+  "sales": "Contacter les ventes"
  },
  "de": {
   "lang": "Sprache",
@@ -914,7 +972,9 @@ const messages={
   "spam": "Spamschutz",
   "usage": "Zulässige Nutzung",
   "disclaimer": "Haftungsausschluss",
-  "dash": "Dashboard"
+  "dash": "Dashboard",
+  "enterpriseCopy": "Nennen Sie uns Ihr monatliches E-Mail-Volumen und die Anzahl der Domains für ein individuelles Angebot.",
+  "sales": "Vertrieb kontaktieren"
  },
  "ar": {
   "lang": "اللغة",
@@ -1021,7 +1081,9 @@ const messages={
   "spam": "مكافحة الرسائل المزعجة",
   "usage": "الاستخدام المقبول",
   "disclaimer": "إخلاء المسؤولية",
-  "dash": "لوحة التحكم"
+  "dash": "لوحة التحكم",
+  "enterpriseCopy": "أخبرنا بعدد الرسائل الشهرية والنطاقات التي تحتاج إليها لنعدّ لك عرض سعر مخصصًا.",
+  "sales": "تواصل مع المبيعات"
  },
  "zh": {
   "lang": "语言",
@@ -1128,7 +1190,9 @@ const messages={
   "spam": "反垃圾邮件",
   "usage": "使用规范",
   "disclaimer": "免责声明",
-  "dash": "控制面板"
+  "dash": "控制面板",
+  "enterpriseCopy": "告诉我们您每月的邮件发送量和所需域名数量，获取专属报价。",
+  "sales": "联系销售团队"
  },
  "ja": {
   "lang": "言語",
@@ -1235,7 +1299,9 @@ const messages={
   "spam": "迷惑メール対策",
   "usage": "適正利用",
   "disclaimer": "免責事項",
-  "dash": "ダッシュボード"
+  "dash": "ダッシュボード",
+  "enterpriseCopy": "月間のメール送信数と必要なドメイン数をお知らせください。個別にお見積もりします。",
+  "sales": "営業に問い合わせる"
  }
 };
 const {currencies,zones,snapshot}={"currencies":{"AC":"SHP","AD":"EUR","AE":"AED","AF":"AFN","AG":"XCD","AI":"XCD","AL":"ALL","AM":"AMD","AO":"AOA","AR":"ARS","AS":"USD","AT":"EUR","AU":"AUD","AW":"AWG","AX":"EUR","AZ":"AZN","BA":"BAM","BB":"BBD","BD":"BDT","BE":"EUR","BF":"XOF","BG":"EUR","BH":"BHD","BI":"BIF","BJ":"XOF","BL":"EUR","BM":"BMD","BN":"BND","BO":"BOB","BQ":"USD","BR":"BRL","BS":"BSD","BT":"BTN","BV":"NOK","BW":"BWP","BY":"BYN","BZ":"BZD","CA":"CAD","CC":"AUD","CD":"CDF","CF":"XAF","CG":"XAF","CH":"CHF","CI":"XOF","CK":"NZD","CL":"CLP","CM":"XAF","CN":"CNY","CO":"COP","CR":"CRC","CU":"CUP","CV":"CVE","CW":"XCG","CX":"AUD","CY":"EUR","CZ":"CZK","DE":"EUR","DG":"USD","DJ":"DJF","DK":"DKK","DM":"XCD","DO":"DOP","DZ":"DZD","EA":"EUR","EC":"USD","EE":"EUR","EG":"EGP","EH":"MAD","ER":"ERN","ES":"EUR","ET":"ETB","EU":"EUR","FI":"EUR","FJ":"FJD","FK":"FKP","FM":"USD","FO":"DKK","FR":"EUR","GA":"XAF","GB":"GBP","GD":"XCD","GE":"GEL","GF":"EUR","GG":"GBP","GH":"GHS","GI":"GIP","GL":"DKK","GM":"GMD","GN":"GNF","GP":"EUR","GQ":"XAF","GR":"EUR","GS":"GBP","GT":"GTQ","GU":"USD","GW":"XOF","GY":"GYD","HK":"HKD","HM":"AUD","HN":"HNL","HR":"EUR","HT":"HTG","HU":"HUF","IC":"EUR","ID":"IDR","IE":"EUR","IL":"ILS","IM":"GBP","IN":"INR","IO":"USD","IQ":"IQD","IR":"IRR","IS":"ISK","IT":"EUR","JE":"GBP","JM":"JMD","JO":"JOD","JP":"JPY","KE":"KES","KG":"KGS","KH":"KHR","KI":"AUD","KM":"KMF","KN":"XCD","KP":"KPW","KR":"KRW","KW":"KWD","KY":"KYD","KZ":"KZT","LA":"LAK","LB":"LBP","LC":"XCD","LI":"CHF","LK":"LKR","LR":"LRD","LS":"ZAR","LT":"EUR","LU":"EUR","LV":"EUR","LY":"LYD","MA":"MAD","MC":"EUR","MD":"MDL","ME":"EUR","MF":"EUR","MG":"MGA","MH":"USD","MK":"MKD","ML":"XOF","MM":"MMK","MN":"MNT","MO":"MOP","MP":"USD","MQ":"EUR","MR":"MRU","MS":"XCD","MT":"EUR","MU":"MUR","MV":"MVR","MW":"MWK","MX":"MXN","MY":"MYR","MZ":"MZN","NA":"NAD","NC":"XPF","NE":"XOF","NF":"AUD","NG":"NGN","NI":"NIO","NL":"EUR","NO":"NOK","NP":"NPR","NR":"AUD","NU":"NZD","NZ":"NZD","OM":"OMR","PA":"PAB","PE":"PEN","PF":"XPF","PG":"PGK","PH":"PHP","PK":"PKR","PL":"PLN","PM":"EUR","PN":"NZD","PR":"USD","PS":"ILS","PT":"EUR","PW":"USD","PY":"PYG","QA":"QAR","RE":"EUR","RO":"RON","RS":"RSD","RU":"RUB","RW":"RWF","SA":"SAR","SB":"SBD","SC":"SCR","SD":"SDG","SE":"SEK","SG":"SGD","SH":"SHP","SI":"EUR","SJ":"NOK","SK":"EUR","SL":"SLE","SM":"EUR","SN":"XOF","SO":"SOS","SR":"SRD","SS":"SSP","ST":"STN","SV":"USD","SX":"XCG","SY":"SYP","SZ":"SZL","TA":"GBP","TC":"USD","TD":"XAF","TF":"EUR","TG":"XOF","TH":"THB","TJ":"TJS","TK":"NZD","TL":"USD","TM":"TMT","TN":"TND","TO":"TOP","TR":"TRY","TT":"TTD","TV":"AUD","TW":"TWD","TZ":"TZS","UA":"UAH","UG":"UGX","UM":"USD","US":"USD","UY":"UYU","UZ":"UZS","VA":"EUR","VC":"XCD","VE":"VES","VG":"USD","VI":"USD","VN":"VND","VU":"VUV","WF":"XPF","WS":"WST","XK":"EUR","YE":"YER","YT":"EUR","ZA":"ZAR","ZM":"ZMW","ZW":"ZWG"},"zones":{"Europe/Andorra":"AD","Asia/Dubai":"AE","Asia/Kabul":"AF","America/Antigua":"AG","America/Anguilla":"AI","Europe/Tirane":"AL","Asia/Yerevan":"AM","Africa/Luanda":"AO","America/Argentina/Buenos_Aires":"AR","America/Buenos_Aires":"AR","America/Argentina/Cordoba":"AR","America/Cordoba":"AR","America/Argentina/Salta":"AR","America/Argentina/Jujuy":"AR","America/Jujuy":"AR","America/Argentina/Tucuman":"AR","America/Argentina/Catamarca":"AR","America/Catamarca":"AR","America/Argentina/La_Rioja":"AR","America/Argentina/San_Juan":"AR","America/Argentina/Mendoza":"AR","America/Mendoza":"AR","America/Argentina/San_Luis":"AR","America/Argentina/Rio_Gallegos":"AR","America/Argentina/Ushuaia":"AR","Pacific/Pago_Pago":"AS","Europe/Vienna":"AT","Australia/Lord_Howe":"AU","Antarctica/Macquarie":"AU","Australia/Hobart":"AU","Australia/Melbourne":"AU","Australia/Sydney":"AU","Australia/Broken_Hill":"AU","Australia/Brisbane":"AU","Australia/Lindeman":"AU","Australia/Adelaide":"AU","Australia/Darwin":"AU","Australia/Perth":"AU","Australia/Eucla":"AU","America/Aruba":"AW","Europe/Mariehamn":"AX","Asia/Baku":"AZ","Europe/Sarajevo":"BA","America/Barbados":"BB","Asia/Dhaka":"BD","Europe/Brussels":"BE","Africa/Ouagadougou":"BF","Europe/Sofia":"BG","Asia/Bahrain":"BH","Africa/Bujumbura":"BI","Africa/Porto-Novo":"BJ","America/St_Barthelemy":"BL","Atlantic/Bermuda":"BM","Asia/Brunei":"BN","America/La_Paz":"BO","America/Kralendijk":"BQ","America/Noronha":"BR","America/Belem":"BR","America/Fortaleza":"BR","America/Recife":"BR","America/Araguaina":"BR","America/Maceio":"BR","America/Bahia":"BR","America/Sao_Paulo":"BR","America/Campo_Grande":"BR","America/Cuiaba":"BR","America/Santarem":"BR","America/Porto_Velho":"BR","America/Boa_Vista":"BR","America/Manaus":"BR","America/Eirunepe":"BR","America/Rio_Branco":"BR","America/Nassau":"BS","Asia/Thimphu":"BT","Africa/Gaborone":"BW","Europe/Minsk":"BY","America/Belize":"BZ","America/St_Johns":"CA","America/Halifax":"CA","America/Glace_Bay":"CA","America/Moncton":"CA","America/Goose_Bay":"CA","America/Blanc-Sablon":"CA","America/Toronto":"CA","America/Iqaluit":"CA","America/Atikokan":"CA","America/Coral_Harbour":"CA","America/Winnipeg":"CA","America/Resolute":"CA","America/Rankin_Inlet":"CA","America/Regina":"CA","America/Swift_Current":"CA","America/Edmonton":"CA","America/Cambridge_Bay":"CA","America/Inuvik":"CA","America/Vancouver":"CA","America/Creston":"CA","America/Dawson_Creek":"CA","America/Fort_Nelson":"CA","America/Whitehorse":"CA","America/Dawson":"CA","Indian/Cocos":"CC","Africa/Kinshasa":"CD","Africa/Lubumbashi":"CD","Africa/Bangui":"CF","Africa/Brazzaville":"CG","Europe/Zurich":"CH","Africa/Abidjan":"CI","Pacific/Rarotonga":"CK","America/Santiago":"CL","America/Coyhaique":"CL","America/Punta_Arenas":"CL","Pacific/Easter":"CL","Africa/Douala":"CM","Asia/Shanghai":"CN","Asia/Urumqi":"CN","America/Bogota":"CO","America/Costa_Rica":"CR","America/Havana":"CU","Atlantic/Cape_Verde":"CV","America/Curacao":"CW","Indian/Christmas":"CX","Asia/Nicosia":"CY","Asia/Famagusta":"CY","Europe/Prague":"CZ","Europe/Berlin":"DE","Europe/Busingen":"DE","Africa/Djibouti":"DJ","Europe/Copenhagen":"DK","America/Dominica":"DM","America/Santo_Domingo":"DO","Africa/Algiers":"DZ","America/Guayaquil":"EC","Pacific/Galapagos":"EC","Europe/Tallinn":"EE","Africa/Cairo":"EG","Africa/El_Aaiun":"EH","Africa/Asmara":"ER","Africa/Asmera":"ER","Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Africa/Addis_Ababa":"ET","Europe/Helsinki":"FI","Pacific/Fiji":"FJ","Atlantic/Stanley":"FK","Pacific/Chuuk":"FM","Pacific/Truk":"FM","Pacific/Pohnpei":"FM","Pacific/Ponape":"FM","Pacific/Kosrae":"FM","Atlantic/Faroe":"FO","Atlantic/Faeroe":"FO","Europe/Paris":"FR","Africa/Libreville":"GA","Europe/London":"GB","America/Grenada":"GD","Asia/Tbilisi":"GE","America/Cayenne":"GF","Europe/Guernsey":"GG","Africa/Accra":"GH","Europe/Gibraltar":"GI","America/Nuuk":"GL","America/Godthab":"GL","America/Danmarkshavn":"GL","America/Scoresbysund":"GL","America/Thule":"GL","Africa/Banjul":"GM","Africa/Conakry":"GN","America/Guadeloupe":"GP","Africa/Malabo":"GQ","Europe/Athens":"GR","Atlantic/South_Georgia":"GS","America/Guatemala":"GT","Pacific/Guam":"GU","Africa/Bissau":"GW","America/Guyana":"GY","Asia/Hong_Kong":"HK","America/Tegucigalpa":"HN","Europe/Zagreb":"HR","America/Port-au-Prince":"HT","Europe/Budapest":"HU","Asia/Jakarta":"ID","Asia/Pontianak":"ID","Asia/Makassar":"ID","Asia/Jayapura":"ID","Europe/Dublin":"IE","Asia/Jerusalem":"IL","Europe/Isle_of_Man":"IM","Asia/Kolkata":"IN","Asia/Calcutta":"IN","Indian/Chagos":"IO","Asia/Baghdad":"IQ","Asia/Tehran":"IR","Atlantic/Reykjavik":"IS","Europe/Rome":"IT","Europe/Jersey":"JE","America/Jamaica":"JM","Asia/Amman":"JO","Asia/Tokyo":"JP","Africa/Nairobi":"KE","Asia/Bishkek":"KG","Asia/Phnom_Penh":"KH","Pacific/Tarawa":"KI","Pacific/Kanton":"KI","Pacific/Enderbury":"KI","Pacific/Kiritimati":"KI","Indian/Comoro":"KM","America/St_Kitts":"KN","Asia/Pyongyang":"KP","Asia/Seoul":"KR","Asia/Kuwait":"KW","America/Cayman":"KY","Asia/Almaty":"KZ","Asia/Qyzylorda":"KZ","Asia/Qostanay":"KZ","Asia/Aqtobe":"KZ","Asia/Aqtau":"KZ","Asia/Atyrau":"KZ","Asia/Oral":"KZ","Asia/Vientiane":"LA","Asia/Beirut":"LB","America/St_Lucia":"LC","Europe/Vaduz":"LI","Asia/Colombo":"LK","Africa/Monrovia":"LR","Africa/Maseru":"LS","Europe/Vilnius":"LT","Europe/Luxembourg":"LU","Europe/Riga":"LV","Africa/Tripoli":"LY","Africa/Casablanca":"MA","Europe/Monaco":"MC","Europe/Chisinau":"MD","Europe/Podgorica":"ME","America/Marigot":"MF","Indian/Antananarivo":"MG","Pacific/Majuro":"MH","Pacific/Kwajalein":"MH","Europe/Skopje":"MK","Africa/Bamako":"ML","Asia/Yangon":"MM","Asia/Rangoon":"MM","Asia/Ulaanbaatar":"MN","Asia/Hovd":"MN","Asia/Macau":"MO","Pacific/Saipan":"MP","America/Martinique":"MQ","Africa/Nouakchott":"MR","America/Montserrat":"MS","Europe/Malta":"MT","Indian/Mauritius":"MU","Indian/Maldives":"MV","Africa/Blantyre":"MW","America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX","America/Ciudad_Juarez":"MX","America/Ojinaga":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY","Africa/Maputo":"MZ","Africa/Windhoek":"NA","Pacific/Noumea":"NC","Africa/Niamey":"NE","Pacific/Norfolk":"NF","Africa/Lagos":"NG","America/Managua":"NI","Europe/Amsterdam":"NL","Europe/Oslo":"NO","Asia/Kathmandu":"NP","Asia/Katmandu":"NP","Pacific/Nauru":"NR","Pacific/Niue":"NU","Pacific/Auckland":"NZ","Pacific/Chatham":"NZ","Asia/Muscat":"OM","America/Panama":"PA","America/Lima":"PE","Pacific/Tahiti":"PF","Pacific/Marquesas":"PF","Pacific/Gambier":"PF","Pacific/Port_Moresby":"PG","Pacific/Bougainville":"PG","Asia/Manila":"PH","Asia/Karachi":"PK","Europe/Warsaw":"PL","America/Miquelon":"PM","Pacific/Pitcairn":"PN","America/Puerto_Rico":"PR","Asia/Gaza":"PS","Asia/Hebron":"PS","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","Atlantic/Azores":"PT","Pacific/Palau":"PW","America/Asuncion":"PY","Asia/Qatar":"QA","Indian/Reunion":"RE","Europe/Bucharest":"RO","Europe/Belgrade":"RS","Europe/Kaliningrad":"RU","Europe/Moscow":"RU","Europe/Simferopol":"UA","Europe/Kirov":"RU","Europe/Volgograd":"RU","Europe/Astrakhan":"RU","Europe/Saratov":"RU","Europe/Ulyanovsk":"RU","Europe/Samara":"RU","Asia/Yekaterinburg":"RU","Asia/Omsk":"RU","Asia/Novosibirsk":"RU","Asia/Barnaul":"RU","Asia/Tomsk":"RU","Asia/Novokuznetsk":"RU","Asia/Krasnoyarsk":"RU","Asia/Irkutsk":"RU","Asia/Chita":"RU","Asia/Yakutsk":"RU","Asia/Khandyga":"RU","Asia/Vladivostok":"RU","Asia/Ust-Nera":"RU","Asia/Magadan":"RU","Asia/Sakhalin":"RU","Asia/Srednekolymsk":"RU","Asia/Kamchatka":"RU","Asia/Anadyr":"RU","Africa/Kigali":"RW","Asia/Riyadh":"SA","Pacific/Guadalcanal":"SB","Indian/Mahe":"SC","Africa/Khartoum":"SD","Europe/Stockholm":"SE","Asia/Singapore":"SG","Atlantic/St_Helena":"SH","Europe/Ljubljana":"SI","Arctic/Longyearbyen":"SJ","Europe/Bratislava":"SK","Africa/Freetown":"SL","Europe/San_Marino":"SM","Africa/Dakar":"SN","Africa/Mogadishu":"SO","America/Paramaribo":"SR","Africa/Juba":"SS","Africa/Sao_Tome":"ST","America/El_Salvador":"SV","America/Lower_Princes":"SX","Asia/Damascus":"SY","Africa/Mbabane":"SZ","America/Grand_Turk":"TC","Africa/Ndjamena":"TD","Indian/Kerguelen":"TF","Africa/Lome":"TG","Asia/Bangkok":"TH","Asia/Dushanbe":"TJ","Pacific/Fakaofo":"TK","Asia/Dili":"TL","Asia/Ashgabat":"TM","Africa/Tunis":"TN","Pacific/Tongatapu":"TO","Europe/Istanbul":"TR","America/Port_of_Spain":"TT","Pacific/Funafuti":"TV","Asia/Taipei":"TW","Africa/Dar_es_Salaam":"TZ","Europe/Kyiv":"UA","Europe/Kiev":"UA","Africa/Kampala":"UG","Pacific/Midway":"UM","Pacific/Wake":"UM","America/New_York":"US","America/Detroit":"US","America/Kentucky/Louisville":"US","America/Louisville":"US","America/Kentucky/Monticello":"US","America/Indiana/Indianapolis":"US","America/Indianapolis":"US","America/Indiana/Vincennes":"US","America/Indiana/Winamac":"US","America/Indiana/Marengo":"US","America/Indiana/Petersburg":"US","America/Indiana/Vevay":"US","America/Chicago":"US","America/Indiana/Tell_City":"US","America/Indiana/Knox":"US","America/Menominee":"US","America/North_Dakota/Center":"US","America/North_Dakota/New_Salem":"US","America/North_Dakota/Beulah":"US","America/Denver":"US","America/Boise":"US","America/Phoenix":"US","America/Los_Angeles":"US","America/Anchorage":"US","America/Juneau":"US","America/Sitka":"US","America/Metlakatla":"US","America/Yakutat":"US","America/Nome":"US","America/Adak":"US","Pacific/Honolulu":"US","America/Montevideo":"UY","Asia/Samarkand":"UZ","Asia/Tashkent":"UZ","Europe/Vatican":"VA","America/St_Vincent":"VC","America/Caracas":"VE","America/Tortola":"VG","America/St_Thomas":"VI","Asia/Ho_Chi_Minh":"VN","Asia/Saigon":"VN","Pacific/Efate":"VU","Pacific/Wallis":"WF","Pacific/Apia":"WS","Asia/Aden":"YE","Indian/Mayotte":"YT","Africa/Johannesburg":"ZA","Africa/Lusaka":"ZM","Africa/Harare":"ZW","Asia/Dacca":"BD"},"snapshot":{"date":"2026-12-19","rates":{"USD":1,"SHP":0.78304347,"EUR":0.93743737,"AED":3.6725,"AFN":66.96507763,"XCD":2.69996569,"ALL":83.3596112,"AMD":358.24098913,"AOA":926.38382797,"ARS":1628.8643111,"AUD":1.54792592,"AWG":1.79,"AZN":1.70103582,"BAM":1.83346813,"BBD":2,"BDT":124.86659294,"XOF":614.91860438,"BHD":0.376,"BIF":3019.20813903,"BMD":1,"BND":1.30215433,"BOB":11.72950416,"BRL":5.66974078,"BSD":1,"BTN":92.43495976,"NOK":10.00728094,"BWP":14.44154427,"BYN":3.04899254,"BZD":2.01456748,"CAD":1.44280632,"CDF":2300.55976436,"XAF":614.91860438,"CHF":0.86898725,"NZD":1.86775233,"CLP":1010.96251335,"CNY":6.70570487,"COP":3437.27504018,"CRC":441.89372272,"CUP":24.09688851,"CVE":103.3712187,"XCG":1.80021923,"CZK":22.95759474,"DJF":178.28915908,"DKK":7.0083907,"DOP":61.56900524,"DZD":140.21817309,"EGP":54.28642848,"MAD":10.34447707,"ERN":15,"ETB":162.23113034,"FJD":2.33971547,"FKP":0.78304347,"GBP":0.78304347,"GEL":2.58460257,"GHS":11.99837692,"GIP":0.78304347,"GMD":73.97776968,"GNF":8993.86124149,"GTQ":7.65667712,"GYD":209.75661525,"HKD":7.83531253,"HNL":26.93453328,"HTG":131.42302028,"HUF":343.17857609,"IDR":18420.77728989,"ILS":3.32079265,"INR":92.43495976,"IQD":1515.52075257,"IRR":2033490.26623379,"ISK":127.8131976,"JMD":158.46824292,"JOD":0.709,"JPY":161.79542146,"KES":130.84275056,"KGS":87.45528693,"KHR":4087.05251754,"KMF":461.18895329,"KPW":900.5126121,"KRW":1344.07572328,"KWD":0.31270455,"KYD":0.83240004,"KZT":464.06722031,"LAK":22654.45692547,"LBP":90005.06392034,"LKR":333.35205204,"LRD":162.06311748,"ZAR":17.75780496,"LYD":6.55883153,"MDL":18.63675535,"MGA":4640.43886679,"MKD":57.68924041,"MMK":2100.16784319,"MNT":3624.35063771,"MOP":8.0703719,"MRU":41.19063613,"MUR":47.19349663,"MVR":15.40862143,"MWK":1740.0154851,"MXN":20.12109098,"MYR":4.18469238,"MZN":63.86638798,"NAD":17.75780496,"XPF":111.86603451,"NGN":1392.86101756,"NIO":36.90876935,"NPR":147.96526183,"OMR":0.38528818,"PAB":1,"PEN":3.47401664,"PGK":4.56857319,"PHP":64.17577278,"PKR":276.17057509,"PLN":4.15301313,"PYG":6278.04413318,"QAR":3.64,"RON":5.01158957,"RSD":110.42452642,"RUB":83.27644812,"RWF":1481.75394626,"SAR":3.75,"SBD":8.21494918,"SCR":14.62400009,"SDG":600.16438502,"SEK":10.54123159,"SGD":1.30215433,"SLE":23.74508079,"SOS":552.51370521,"SRD":37.57968711,"SSP":6047.13372854,"STN":22.95466183,"SYP":13009.40080785,"SZL":17.75780496,"THB":34.26293816,"TJS":9.2520099,"TMT":3.51011288,"TND":3.09161223,"TOP":2.4518638,"TRY":51.38380633,"TTD":6.78348081,"TWD":33.11840508,"TZS":2784.30465931,"UAH":45.23616022,"UGX":4325.14095138,"UYU":41.53844594,"UZS":12168.46605232,"VES":941.72432137,"VND":26133.97736363,"VUV":122.78100034,"WST":2.85506086,"YER":236.56013708,"ZMW":22.15344979,"ZWG":26.59356282}}};
@@ -1273,7 +1339,7 @@ let language=Object.hasOwn(languageNames,saved)?saved:'auto';
 let currency=codes.includes(setting('currency'))?setting('currency'):'auto';
 let lang,locale,words,display,rate,date,product=0,period=0,range=0;
 let table=snapshot;
-const options=[[1000,0],[10000,5],[50000,15,100000,25,200000,40],[300000,50,500000,80,1000000,150]];
+const options=[[1000,0],[10000,5],[50000,17,100000,29.75],[100000,76.50,200000,136,500000,297.50,1000000,552.50,1500000,701.25,2500000,977.50]];
 const volumes=[0,0,0,0];
 const t=(key,values={})=>words[key].replace(/\{(\w+)\}/g,(_,name)=>values[name]);
 const num=value=>value.toLocaleString(locale);
@@ -1334,7 +1400,7 @@ function prices(){
   const values={code:display,date:converted?new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(current.date+'T00:00:00Z')):''};
   write('#note',t(converted?'estimate':preferred==='USD'?'base':'outage',values));
   all('.buy').forEach((form,i)=>{
-    form.elements.sku.value=[['starter'],['pro50','pro100','pro200'],['scale300','scale500','scale1000']][i][volumes[i+1]/2];
+    form.elements.sku.value=[['starter'],['pro-v4-50k','pro-v4-100k'],['scale-v4-100k','scale-v4-200k','scale-v4-500k','scale-v4-1m','scale-v4-1500k','scale-v4-2500k']][i][volumes[i+1]/2];
     form.elements.term.value=period?'12':'1';
   });
 }
@@ -1366,7 +1432,7 @@ function render(){
     else{
       const sel=card.querySelector('select');
       sel.setAttribute('aria-label',card.querySelector('h3').textContent+' · '+t('pricingTitle'));
-      populate(sel,[0,2,4].map(k=>[String(k),label(list[k])]),String(volumes[i]));
+      populate(sel,Array.from({length:list.length/2},(_,j)=>j*2).map(k=>[String(k),label(list[k])]),String(volumes[i]));
       sel.onchange=()=>{volumes[i]=Number(sel.value);prices()};
     }
   });

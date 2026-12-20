@@ -1,4 +1,12 @@
-export const catalog = {free:[0,1000],starter:[500,12000],pro50:[1500,50000],pro100:[2500,100000],pro200:[4000,200000],scale300:[5000,300000],scale500:[8000,500000],scale1000:[15000,1000000]};
+export const catalog = {
+ free:[0,1000],starter:[500,12000],
+ 'pro-v4-50k':[1700,50000], 'pro-v4-100k':[2975,100000],
+ 'scale-v4-100k':[7650,100000], 'scale-v4-200k':[13600,200000],
+ 'scale-v4-500k':[29750,500000], 'scale-v4-1m':[55250,1000000],
+ 'scale-v4-1500k':[70125,1500000], 'scale-v4-2500k':[97750,2500000]
+};
+// Honor outstanding orders and active purchases at their original rate.
+export const purchasedPlans = {...catalog,pro50:[1500,50000],pro100:[2500,100000],pro200:[4000,200000],scale300:[5000,300000],scale500:[8000,500000],scale1000:[15000,1000000]};
 export const id=()=>crypto.randomUUID();
 export const digest=async str=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str))),x=>x.toString(16).padStart(2,'0')).join('');
 export function ensure(ok,message,status=400){if(!ok)throw Object.assign(new Error(message),{status,publicError:true})}
@@ -49,7 +57,7 @@ export async function api(req,db,identity,config={}){
   const allowedDomains=config.domainsFor?.(owner)||[fromDomain||'example.com'];
   const mode=fromDomain?'live':'test';
   const plan=await entitlement(db,owner);
-  const max=catalog[plan.sku][1];
+  const max=purchasedPlans[plan.sku][1];
   const day=new Date(now).toISOString().slice(0,10),month=day.slice(0,7);
   const audit=(action)=>stmt('INSERT INTO audit VALUES(?,?,?,?,?)',id(),owner,action,actor,now);
   const mailList=()=>list('SELECT id,sender,recipient,subject,state,created,due,campaign,variant,tag,mode FROM messages WHERE owner=? ORDER BY created DESC LIMIT 100',owner);
