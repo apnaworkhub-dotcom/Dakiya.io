@@ -227,13 +227,36 @@ html[data-theme=dark] .dk-count input{background:#161e34;border-color:#515974}
 html[data-theme=dark] .dns-demo code{color:#68ddbd}
 @media(max-width:900px){#plan-finder{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}.dk-suggest button{min-height:44px}}
 @media(max-width:500px){.dk-suggest button{width:100%}.dk-count{gap:10px}.dk-count input{padding:10px 7px}}
+</style><style>
+.dk-menu-login{display:none}
+@media(max-width:1160px){
+ #nav.open{max-height:calc(100dvh - 85px);overflow-y:auto;gap:4px;padding:12px}
+ #nav.open a{display:flex;align-items:center;min-height:42px;padding:6px 12px}
+ #nav.open .dk-menu-login,html body header .row a.signin{display:inline-flex;align-items:center;justify-content:center;color:white;background:#5643d7;border-radius:10px;padding:9px 12px;min-height:40px;font-weight:650}
+}
+@media(max-width:580px){
+ html body header .row a.signin{font-size:13px;padding:7px 9px;max-width:89px;text-align:center;white-space:normal;line-height:1.2}
+ html body header .picker svg{display:none}
+ html body header .logo{font-size:0;gap:0}
+ html body header .row{gap:7px}
+ #menu{font-size:0;padding:8px;width:38px;height:40px;align-items:center;justify-content:center}
+ #menu:before{content:'';width:18px;height:2px;background:currentColor;box-shadow:0 -6px currentColor,0 6px currentColor}
+}
+@media(min-width:346px) and (max-width:580px){html[lang=en] body header .logo{font-size:15px;gap:4px}}
+.dk-builder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:18px;text-align:start}
+.dk-builder label{min-width:0;display:grid;gap:5px;font-size:13px;font-weight:600}
+.dk-builder :is(input,select){width:100%;max-width:100%;min-width:0;border:1px solid #9a98bd80;background:#ffffff0a;color:inherit;font:400 16px/1.3 system-ui;padding:10px;border-radius:9px}
+.dk-builder option{background:white;color:#1a1b32}
+.dk-builder small{grid-column:1/-1;line-height:1.5}
+#features pre{max-height:330px;overflow:auto}
+@media(max-width:500px){.dk-builder{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
-<header><a class="logo" href="https://dakiya.io/"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" stroke="#5241da" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18a10 10 0 010 20H3zM3 11l13 11L32 5"/><path stroke="#0f927b" d="M15 6l4-4m3 4 4-4"/></svg>DAKIYA</a>
-<nav id="nav"><a data-i="products" class="" href="#features">Products</a><a data-i="pricing" class="" href="#plans">Pricing</a><a data-i="docs" class="" href="https://dakiya.io/docs">Docs</a><a data-i="check" class="" href="https://dakiya.io/tools/domain-check">Domain check</a><a style="display:none" class="mobile-login" href="/dashboard" data-i="dash">Dashboard</a></nav>
-<div class="row"><label class="picker"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span id="languageText" aria-hidden="true">EN</span><select data-label="lang" id="language" dir="auto"></select></label><a data-i="signin" class="signin" href="https://dakiya.io/login">Sign in</a><a data-i="dash" class="button primary" href="/dashboard">Dashboard</a><button data-i="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<header><a class="logo" aria-label="Dakiya" href="https://dakiya.io/"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" stroke="#5241da" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18a10 10 0 010 20H3zM3 11l13 11L32 5"/><path stroke="#0f927b" d="M15 6l4-4m3 4 4-4"/></svg>DAKIYA</a>
+<nav id="nav"><a class="dk-menu-login" href="https://dakiya.io/login" data-i="signin">Sign in</a><a data-i="products" class="" href="#features">Products</a><a data-i="pricing" class="" href="#plans">Pricing</a><a data-i="docs" class="" href="https://dakiya.io/docs">Docs</a><a data-i="check" class="" href="https://dakiya.io/tools/domain-check">Domain check</a><a style="display:none" class="mobile-login" href="/dashboard" data-i="dash">Dashboard</a></nav>
+<div class="row"><label class="picker"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span id="languageText" aria-hidden="true">EN</span><select data-label="lang" id="language" dir="auto"></select></label><a data-i="signin" class="signin" href="https://dakiya.io/login">Sign in</a><a data-i="dash" class="button primary" href="/dashboard">Dashboard</a><button data-i="menu" id="menu" data-label="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
 <main><div class="hero"><section class="split"><div><div class="eyebrow"><span data-i="api" >Email API</span> · <span data-i="campaigns" >Campaigns</span> · <span data-i="check" >Domain check</span></div>
-<h1><bdi data-i="headline" >One domain.</bdi><br><span data-i="accent" >Every email.</span></h1><p data-i="pitch" class="lead">Send login codes, order updates and newsletters from your domain. Track every delivery in one place.</p><div class="actions"><a data-i="signup" class="button primary" href="https://dakiya.io/signup">Create a free account</a><a data-i="see" class="button" href="#plans">See pricing</a></div><small data-i="limits" >1,000 emails/month · Up to 100/day · No card required</small><a data-i="dash" class="narrowdash" href="/dashboard">Dashboard</a><a href="#plans" class="pricelead" id="pricelead">Starter · US$5 per month</a></div><div class="world" aria-hidden="true">
+<h1><bdi data-i="headline" >One domain.</bdi><br><span data-i="accent" >Every email.</span></h1><p data-i="pitch" class="lead">Send login codes, order updates and newsletters from your domain. Track every delivery in one place.</p><div class="actions"><a data-i="signup" class="button primary" href="https://dakiya.io/signup">Create a free account</a><a data-i="see" class="button" href="#plans">See pricing</a></div><small data-i="limits" >1,000 emails/month · Up to 100/day · No card required</small><a data-i="signin" class="narrowdash" href="https://dakiya.io/login">Sign in</a><a href="#plans" class="pricelead" id="pricelead">Starter · US$5 per month</a></div><div class="world" aria-hidden="true">
 <svg viewBox="0 0 540 500" width="100%">
 <defs>
 <radialGradient id="planet" cx=".32" cy=".26" r=".79"><stop stop-color="#f0faff"/><stop offset=".48" stop-color="#bdcfff"/><stop offset=".88" stop-color="#8880fa"/><stop offset="1" stop-color="#5546d9"/></radialGradient>
@@ -258,7 +281,13 @@ html[data-theme=dark] .dns-demo code{color:#68ddbd}
 <div class="receipt r1"><b>✓</b><span data-i="deliveredOrder" >Order update delivered</span></div><div class="receipt r2"><b>↗</b><span data-i="opened" >Opened</span></div></div></section></div>
 <section class="split" id="features"><div><div data-i="explore" class="eyebrow">Explore Dakiya</div><h2 data-i="uses" >How will you use email?</h2><div class="tabs" role="group" data-label="products"><button data-i="api" aria-pressed="true">Email API</button><button data-i="campaigns" aria-pressed="false">Campaigns</button><button data-i="check" aria-pressed="false">Domain check</button></div>
 <div aria-live="polite"><h3 id="title">Send an order update</h3><p id="desc">Verify your domain and create an API key. Send up to 100 emails per request. Track delivery with webhooks.</p><a id="action" class="link" href="https://dakiya.io/docs">Read the API docs</a></div></div>
-<div class="panel example"><article><div class="row"><strong data-i="example" >cURL example</strong><button data-i="copy" id="copy" aria-live="polite">Copy code</button></div>
+<div class="panel example"><article><div class="row"><strong data-i="example">API Playground</strong><button data-i="copy" id="copy" aria-live="polite">Copy code</button></div>
+<div class="dk-builder" id="api-playground">
+<label><span data-i="lang">Language</span><select id="sdk"><option>cURL</option><option>Node.js</option><option>Python</option><option>JSON</option></select></label>
+<label><span data-i="devSubject">Subject</span><input id="dev-subject" type="text" maxlength="180"></label>
+<label><span data-i="devFrom">From</span><input type="email" id="dev-from" dir="ltr" placeholder="hello@example.com" autocomplete="off"></label>
+<label><span data-i="devTo">To</span><input type="email" id="dev-to" dir="ltr" placeholder="customer@example.com" autocomplete="off"></label>
+<small data-i="devHint">Local preview only. No email is sent. Set DAKIYA_API_KEY on your server.</small></div>
 <pre dir="ltr"><code id="code">curl -X POST https://dakiya.io/v1/emails \
   -H "Authorization: Bearer dk_your_api_key" \
   -H "Content-Type: application/json" \
@@ -374,7 +403,7 @@ const messages={
   "read": "Read the API docs",
   "campaignTitle": "Send a newsletter",
   "campaignBody": "Import subscribers from a CSV, personalize each email and send a test. Track opens and clicks after sending.",
-  "example": "cURL example",
+  "example": "API Playground",
   "copy": "Copy code",
   "copied": "Copied",
   "select": "Selected · Copy manually",
@@ -451,7 +480,11 @@ const messages={
   "peak": "Busiest day",
   "saveYear": "Save {n} a year",
   "invalidVolume": "Enter whole numbers. The busiest day must fit within the month.",
-  "useVolume": "Choose this volume"
+  "useVolume": "Choose this volume",
+  "devSubject": "Subject",
+  "devFrom": "From",
+  "devTo": "To",
+  "devHint": "Preview only. No email is sent. Set DAKIYA_API_KEY on your server."
  },
  "hi": {
   "lang": "भाषा",
@@ -480,7 +513,7 @@ const messages={
   "read": "API के दस्तावेज़ पढ़ें",
   "campaignTitle": "न्यूज़लेटर भेजें",
   "campaignBody": "CSV से ग्राहक जोड़ें, हर ईमेल को व्यक्तिगत बनाएँ और टेस्ट भेजें। फिर देखें कि किसने ईमेल खोला या लिंक पर क्लिक किया।",
-  "example": "cURL उदाहरण",
+  "example": "API Playground",
   "copy": "कोड कॉपी करें",
   "copied": "कॉपी हो गया",
   "select": "चयनित · खुद कॉपी करें",
@@ -557,7 +590,11 @@ const messages={
   "peak": "एक दिन में सबसे ज़्यादा",
   "saveYear": "साल में {n} बचाएं",
   "invalidVolume": "पूर्ण संख्या डालें। एक दिन की संख्या महीने के कुल से ज़्यादा नहीं हो सकती।",
-  "useVolume": "यह मात्रा चुनें"
+  "useVolume": "यह मात्रा चुनें",
+  "devSubject": "विषय",
+  "devFrom": "भेजने वाला",
+  "devTo": "प्राप्तकर्ता",
+  "devHint": "सिर्फ़ प्रीव्यू है। ईमेल नहीं भेजा जाएगा। अपने सर्वर पर DAKIYA_API_KEY सेट करें।"
  },
  "es": {
   "lang": "Idioma",
@@ -586,7 +623,7 @@ const messages={
   "read": "Consultar la API",
   "campaignTitle": "Envía un boletín",
   "campaignBody": "Importa suscriptores desde un CSV, personaliza cada correo y haz una prueba. Consulta aperturas y clics tras el envío.",
-  "example": "Ejemplo de cURL",
+  "example": "API Playground",
   "copy": "Copiar código",
   "copied": "Copiado",
   "select": "Seleccionado · Copia manualmente",
@@ -663,7 +700,11 @@ const messages={
   "peak": "Día de mayor envío",
   "saveYear": "Ahorra {n} al año",
   "invalidVolume": "Usa enteros. El máximo diario no puede superar el total mensual.",
-  "useVolume": "Elegir volumen"
+  "useVolume": "Elegir volumen",
+  "devSubject": "Asunto",
+  "devFrom": "De",
+  "devTo": "Para",
+  "devHint": "Solo vista previa. No se envía ningún correo. Configura DAKIYA_API_KEY en tu servidor."
  },
  "pt": {
   "lang": "Idioma",
@@ -692,7 +733,7 @@ const messages={
   "read": "Consultar a API",
   "campaignTitle": "Envie uma newsletter",
   "campaignBody": "Importe inscritos de um CSV, personalize as mensagens e faça um teste. Acompanhe aberturas e cliques após o envio.",
-  "example": "Exemplo em cURL",
+  "example": "API Playground",
   "copy": "Copiar código",
   "copied": "Copiado",
   "select": "Selecionado · Copie manualmente",
@@ -769,7 +810,11 @@ const messages={
   "peak": "Pico diário",
   "saveYear": "Economize {n} por ano",
   "invalidVolume": "Use números inteiros. O pico diário não pode superar o total mensal.",
-  "useVolume": "Escolher volume"
+  "useVolume": "Escolher volume",
+  "devSubject": "Assunto",
+  "devFrom": "De",
+  "devTo": "Para",
+  "devHint": "Apenas prévia. Nenhum email será enviado. Configure DAKIYA_API_KEY no servidor."
  },
  "fr": {
   "lang": "Langue",
@@ -798,7 +843,7 @@ const messages={
   "read": "Consulter la documentation",
   "campaignTitle": "Envoyez une newsletter",
   "campaignBody": "Importez vos abonnés au format CSV, personnalisez chaque e-mail et faites un test. Suivez les ouvertures et les clics.",
-  "example": "Exemple cURL",
+  "example": "API Playground",
   "copy": "Copier le code",
   "copied": "Copié",
   "select": "Sélectionné · Copiez le texte",
@@ -875,7 +920,11 @@ const messages={
   "peak": "Pic quotidien",
   "saveYear": "Économisez {n} par an",
   "invalidVolume": "Saisissez des entiers. Le pic journalier doit rester dans le total mensuel.",
-  "useVolume": "Choisir ce volume"
+  "useVolume": "Choisir ce volume",
+  "devSubject": "Objet",
+  "devFrom": "De",
+  "devTo": "À",
+  "devHint": "Aperçu uniquement. Aucun envoi. Configurez DAKIYA_API_KEY sur votre serveur."
  },
  "de": {
   "lang": "Sprache",
@@ -904,7 +953,7 @@ const messages={
   "read": "API-Doku lesen",
   "campaignTitle": "Newsletter versenden",
   "campaignBody": "Importiere Abonnenten per CSV, personalisiere die Nachrichten und teste den Versand. Verfolge Öffnungen und Klicks.",
-  "example": "cURL-Beispiel",
+  "example": "API Playground",
   "copy": "Code kopieren",
   "copied": "Kopiert",
   "select": "Markiert · Bitte kopieren",
@@ -981,7 +1030,11 @@ const messages={
   "peak": "Tagesmaximum",
   "saveYear": "{n} im Jahr sparen",
   "invalidVolume": "Ganze Zahlen eingeben. Das Tagesmaximum darf die Monatssumme nicht überschreiten.",
-  "useVolume": "Volumen wählen"
+  "useVolume": "Volumen wählen",
+  "devSubject": "Betreff",
+  "devFrom": "Von",
+  "devTo": "An",
+  "devHint": "Nur Vorschau. Keine E-Mail wird gesendet. DAKIYA_API_KEY auf dem Server einrichten."
  },
  "ar": {
   "lang": "اللغة",
@@ -1010,7 +1063,7 @@ const messages={
   "read": "اقرأ دليل API",
   "campaignTitle": "أرسل نشرة بريدية",
   "campaignBody": "استورد المشتركين من ملف CSV وخصّص الرسائل ثم أرسل نسخة تجريبية. تابع مرات الفتح والنقر.",
-  "example": "مثال cURL",
+  "example": "API Playground",
   "copy": "نسخ الكود",
   "copied": "تم النسخ",
   "select": "تم التحديد · انسخ يدويًا",
@@ -1087,7 +1140,11 @@ const messages={
   "peak": "أعلى عدد يومي",
   "saveYear": "وفّر {n} سنويًا",
   "invalidVolume": "أدخل أعدادًا صحيحة. يجب ألا يتجاوز الحد اليومي إجمالي الشهر.",
-  "useVolume": "اختر هذا العدد"
+  "useVolume": "اختر هذا العدد",
+  "devSubject": "الموضوع",
+  "devFrom": "من",
+  "devTo": "إلى",
+  "devHint": "معاينة فقط. لن يتم إرسال بريد. اضبط DAKIYA_API_KEY على الخادم."
  },
  "zh": {
   "lang": "语言",
@@ -1116,7 +1173,7 @@ const messages={
   "read": "阅读 API 文档",
   "campaignTitle": "发送电子简报",
   "campaignBody": "从 CSV 导入订阅者，定制每封邮件并测试发送。发送后跟踪打开和点击情况。",
-  "example": "cURL 示例",
+  "example": "API Playground",
   "copy": "复制代码",
   "copied": "已复制",
   "select": "已选中，请手动复制",
@@ -1193,7 +1250,11 @@ const messages={
   "peak": "单日最高邮件数",
   "saveYear": "每年节省 {n}",
   "invalidVolume": "请输入整数，单日最高数量不能超过每月总量。",
-  "useVolume": "选择此数量"
+  "useVolume": "选择此数量",
+  "devSubject": "主题",
+  "devFrom": "发件人",
+  "devTo": "收件人",
+  "devHint": "仅供预览，不发送邮件。请在服务器设置 DAKIYA_API_KEY。"
  },
  "ja": {
   "lang": "言語",
@@ -1222,7 +1283,7 @@ const messages={
   "read": "API ドキュメントを読む",
   "campaignTitle": "ニュースレターを配信",
   "campaignBody": "CSV から購読者を取り込み、内容を個別に調整してテスト送信。配信後は開封やクリックを確認できます。",
-  "example": "cURL の例",
+  "example": "API Playground",
   "copy": "コードをコピー",
   "copied": "コピーしました",
   "select": "選択済み・手動でコピー",
@@ -1299,11 +1360,15 @@ const messages={
   "peak": "1日の最大数",
   "saveYear": "年間 {n} お得",
   "invalidVolume": "整数を入力してください。1日の最大数は月間の合計以下にしてください。",
-  "useVolume": "この配信数を選択"
+  "useVolume": "この配信数を選択",
+  "devSubject": "件名",
+  "devFrom": "送信元",
+  "devTo": "宛先",
+  "devHint": "プレビューのみです。送信しません。サーバーに DAKIYA_API_KEY を設定してください。"
  }
 };
 const {currencies,zones,snapshot}={"currencies":{"AC":"SHP","AD":"EUR","AE":"AED","AF":"AFN","AG":"XCD","AI":"XCD","AL":"ALL","AM":"AMD","AO":"AOA","AR":"ARS","AS":"USD","AT":"EUR","AU":"AUD","AW":"AWG","AX":"EUR","AZ":"AZN","BA":"BAM","BB":"BBD","BD":"BDT","BE":"EUR","BF":"XOF","BG":"EUR","BH":"BHD","BI":"BIF","BJ":"XOF","BL":"EUR","BM":"BMD","BN":"BND","BO":"BOB","BQ":"USD","BR":"BRL","BS":"BSD","BT":"BTN","BV":"NOK","BW":"BWP","BY":"BYN","BZ":"BZD","CA":"CAD","CC":"AUD","CD":"CDF","CF":"XAF","CG":"XAF","CH":"CHF","CI":"XOF","CK":"NZD","CL":"CLP","CM":"XAF","CN":"CNY","CO":"COP","CR":"CRC","CU":"CUP","CV":"CVE","CW":"XCG","CX":"AUD","CY":"EUR","CZ":"CZK","DE":"EUR","DG":"USD","DJ":"DJF","DK":"DKK","DM":"XCD","DO":"DOP","DZ":"DZD","EA":"EUR","EC":"USD","EE":"EUR","EG":"EGP","EH":"MAD","ER":"ERN","ES":"EUR","ET":"ETB","EU":"EUR","FI":"EUR","FJ":"FJD","FK":"FKP","FM":"USD","FO":"DKK","FR":"EUR","GA":"XAF","GB":"GBP","GD":"XCD","GE":"GEL","GF":"EUR","GG":"GBP","GH":"GHS","GI":"GIP","GL":"DKK","GM":"GMD","GN":"GNF","GP":"EUR","GQ":"XAF","GR":"EUR","GS":"GBP","GT":"GTQ","GU":"USD","GW":"XOF","GY":"GYD","HK":"HKD","HM":"AUD","HN":"HNL","HR":"EUR","HT":"HTG","HU":"HUF","IC":"EUR","ID":"IDR","IE":"EUR","IL":"ILS","IM":"GBP","IN":"INR","IO":"USD","IQ":"IQD","IR":"IRR","IS":"ISK","IT":"EUR","JE":"GBP","JM":"JMD","JO":"JOD","JP":"JPY","KE":"KES","KG":"KGS","KH":"KHR","KI":"AUD","KM":"KMF","KN":"XCD","KP":"KPW","KR":"KRW","KW":"KWD","KY":"KYD","KZ":"KZT","LA":"LAK","LB":"LBP","LC":"XCD","LI":"CHF","LK":"LKR","LR":"LRD","LS":"ZAR","LT":"EUR","LU":"EUR","LV":"EUR","LY":"LYD","MA":"MAD","MC":"EUR","MD":"MDL","ME":"EUR","MF":"EUR","MG":"MGA","MH":"USD","MK":"MKD","ML":"XOF","MM":"MMK","MN":"MNT","MO":"MOP","MP":"USD","MQ":"EUR","MR":"MRU","MS":"XCD","MT":"EUR","MU":"MUR","MV":"MVR","MW":"MWK","MX":"MXN","MY":"MYR","MZ":"MZN","NA":"NAD","NC":"XPF","NE":"XOF","NF":"AUD","NG":"NGN","NI":"NIO","NL":"EUR","NO":"NOK","NP":"NPR","NR":"AUD","NU":"NZD","NZ":"NZD","OM":"OMR","PA":"PAB","PE":"PEN","PF":"XPF","PG":"PGK","PH":"PHP","PK":"PKR","PL":"PLN","PM":"EUR","PN":"NZD","PR":"USD","PS":"ILS","PT":"EUR","PW":"USD","PY":"PYG","QA":"QAR","RE":"EUR","RO":"RON","RS":"RSD","RU":"RUB","RW":"RWF","SA":"SAR","SB":"SBD","SC":"SCR","SD":"SDG","SE":"SEK","SG":"SGD","SH":"SHP","SI":"EUR","SJ":"NOK","SK":"EUR","SL":"SLE","SM":"EUR","SN":"XOF","SO":"SOS","SR":"SRD","SS":"SSP","ST":"STN","SV":"USD","SX":"XCG","SY":"SYP","SZ":"SZL","TA":"GBP","TC":"USD","TD":"XAF","TF":"EUR","TG":"XOF","TH":"THB","TJ":"TJS","TK":"NZD","TL":"USD","TM":"TMT","TN":"TND","TO":"TOP","TR":"TRY","TT":"TTD","TV":"AUD","TW":"TWD","TZ":"TZS","UA":"UAH","UG":"UGX","UM":"USD","US":"USD","UY":"UYU","UZ":"UZS","VA":"EUR","VC":"XCD","VE":"VES","VG":"USD","VI":"USD","VN":"VND","VU":"VUV","WF":"XPF","WS":"WST","XK":"EUR","YE":"YER","YT":"EUR","ZA":"ZAR","ZM":"ZMW","ZW":"ZWG"},"zones":{"Europe/Andorra":"AD","Asia/Dubai":"AE","Asia/Kabul":"AF","America/Antigua":"AG","America/Anguilla":"AI","Europe/Tirane":"AL","Asia/Yerevan":"AM","Africa/Luanda":"AO","America/Argentina/Buenos_Aires":"AR","America/Buenos_Aires":"AR","America/Argentina/Cordoba":"AR","America/Cordoba":"AR","America/Argentina/Salta":"AR","America/Argentina/Jujuy":"AR","America/Jujuy":"AR","America/Argentina/Tucuman":"AR","America/Argentina/Catamarca":"AR","America/Catamarca":"AR","America/Argentina/La_Rioja":"AR","America/Argentina/San_Juan":"AR","America/Argentina/Mendoza":"AR","America/Mendoza":"AR","America/Argentina/San_Luis":"AR","America/Argentina/Rio_Gallegos":"AR","America/Argentina/Ushuaia":"AR","Pacific/Pago_Pago":"AS","Europe/Vienna":"AT","Australia/Lord_Howe":"AU","Antarctica/Macquarie":"AU","Australia/Hobart":"AU","Australia/Melbourne":"AU","Australia/Sydney":"AU","Australia/Broken_Hill":"AU","Australia/Brisbane":"AU","Australia/Lindeman":"AU","Australia/Adelaide":"AU","Australia/Darwin":"AU","Australia/Perth":"AU","Australia/Eucla":"AU","America/Aruba":"AW","Europe/Mariehamn":"AX","Asia/Baku":"AZ","Europe/Sarajevo":"BA","America/Barbados":"BB","Asia/Dhaka":"BD","Europe/Brussels":"BE","Africa/Ouagadougou":"BF","Europe/Sofia":"BG","Asia/Bahrain":"BH","Africa/Bujumbura":"BI","Africa/Porto-Novo":"BJ","America/St_Barthelemy":"BL","Atlantic/Bermuda":"BM","Asia/Brunei":"BN","America/La_Paz":"BO","America/Kralendijk":"BQ","America/Noronha":"BR","America/Belem":"BR","America/Fortaleza":"BR","America/Recife":"BR","America/Araguaina":"BR","America/Maceio":"BR","America/Bahia":"BR","America/Sao_Paulo":"BR","America/Campo_Grande":"BR","America/Cuiaba":"BR","America/Santarem":"BR","America/Porto_Velho":"BR","America/Boa_Vista":"BR","America/Manaus":"BR","America/Eirunepe":"BR","America/Rio_Branco":"BR","America/Nassau":"BS","Asia/Thimphu":"BT","Africa/Gaborone":"BW","Europe/Minsk":"BY","America/Belize":"BZ","America/St_Johns":"CA","America/Halifax":"CA","America/Glace_Bay":"CA","America/Moncton":"CA","America/Goose_Bay":"CA","America/Blanc-Sablon":"CA","America/Toronto":"CA","America/Iqaluit":"CA","America/Atikokan":"CA","America/Coral_Harbour":"CA","America/Winnipeg":"CA","America/Resolute":"CA","America/Rankin_Inlet":"CA","America/Regina":"CA","America/Swift_Current":"CA","America/Edmonton":"CA","America/Cambridge_Bay":"CA","America/Inuvik":"CA","America/Vancouver":"CA","America/Creston":"CA","America/Dawson_Creek":"CA","America/Fort_Nelson":"CA","America/Whitehorse":"CA","America/Dawson":"CA","Indian/Cocos":"CC","Africa/Kinshasa":"CD","Africa/Lubumbashi":"CD","Africa/Bangui":"CF","Africa/Brazzaville":"CG","Europe/Zurich":"CH","Africa/Abidjan":"CI","Pacific/Rarotonga":"CK","America/Santiago":"CL","America/Coyhaique":"CL","America/Punta_Arenas":"CL","Pacific/Easter":"CL","Africa/Douala":"CM","Asia/Shanghai":"CN","Asia/Urumqi":"CN","America/Bogota":"CO","America/Costa_Rica":"CR","America/Havana":"CU","Atlantic/Cape_Verde":"CV","America/Curacao":"CW","Indian/Christmas":"CX","Asia/Nicosia":"CY","Asia/Famagusta":"CY","Europe/Prague":"CZ","Europe/Berlin":"DE","Europe/Busingen":"DE","Africa/Djibouti":"DJ","Europe/Copenhagen":"DK","America/Dominica":"DM","America/Santo_Domingo":"DO","Africa/Algiers":"DZ","America/Guayaquil":"EC","Pacific/Galapagos":"EC","Europe/Tallinn":"EE","Africa/Cairo":"EG","Africa/El_Aaiun":"EH","Africa/Asmara":"ER","Africa/Asmera":"ER","Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Africa/Addis_Ababa":"ET","Europe/Helsinki":"FI","Pacific/Fiji":"FJ","Atlantic/Stanley":"FK","Pacific/Chuuk":"FM","Pacific/Truk":"FM","Pacific/Pohnpei":"FM","Pacific/Ponape":"FM","Pacific/Kosrae":"FM","Atlantic/Faroe":"FO","Atlantic/Faeroe":"FO","Europe/Paris":"FR","Africa/Libreville":"GA","Europe/London":"GB","America/Grenada":"GD","Asia/Tbilisi":"GE","America/Cayenne":"GF","Europe/Guernsey":"GG","Africa/Accra":"GH","Europe/Gibraltar":"GI","America/Nuuk":"GL","America/Godthab":"GL","America/Danmarkshavn":"GL","America/Scoresbysund":"GL","America/Thule":"GL","Africa/Banjul":"GM","Africa/Conakry":"GN","America/Guadeloupe":"GP","Africa/Malabo":"GQ","Europe/Athens":"GR","Atlantic/South_Georgia":"GS","America/Guatemala":"GT","Pacific/Guam":"GU","Africa/Bissau":"GW","America/Guyana":"GY","Asia/Hong_Kong":"HK","America/Tegucigalpa":"HN","Europe/Zagreb":"HR","America/Port-au-Prince":"HT","Europe/Budapest":"HU","Asia/Jakarta":"ID","Asia/Pontianak":"ID","Asia/Makassar":"ID","Asia/Jayapura":"ID","Europe/Dublin":"IE","Asia/Jerusalem":"IL","Europe/Isle_of_Man":"IM","Asia/Kolkata":"IN","Asia/Calcutta":"IN","Indian/Chagos":"IO","Asia/Baghdad":"IQ","Asia/Tehran":"IR","Atlantic/Reykjavik":"IS","Europe/Rome":"IT","Europe/Jersey":"JE","America/Jamaica":"JM","Asia/Amman":"JO","Asia/Tokyo":"JP","Africa/Nairobi":"KE","Asia/Bishkek":"KG","Asia/Phnom_Penh":"KH","Pacific/Tarawa":"KI","Pacific/Kanton":"KI","Pacific/Enderbury":"KI","Pacific/Kiritimati":"KI","Indian/Comoro":"KM","America/St_Kitts":"KN","Asia/Pyongyang":"KP","Asia/Seoul":"KR","Asia/Kuwait":"KW","America/Cayman":"KY","Asia/Almaty":"KZ","Asia/Qyzylorda":"KZ","Asia/Qostanay":"KZ","Asia/Aqtobe":"KZ","Asia/Aqtau":"KZ","Asia/Atyrau":"KZ","Asia/Oral":"KZ","Asia/Vientiane":"LA","Asia/Beirut":"LB","America/St_Lucia":"LC","Europe/Vaduz":"LI","Asia/Colombo":"LK","Africa/Monrovia":"LR","Africa/Maseru":"LS","Europe/Vilnius":"LT","Europe/Luxembourg":"LU","Europe/Riga":"LV","Africa/Tripoli":"LY","Africa/Casablanca":"MA","Europe/Monaco":"MC","Europe/Chisinau":"MD","Europe/Podgorica":"ME","America/Marigot":"MF","Indian/Antananarivo":"MG","Pacific/Majuro":"MH","Pacific/Kwajalein":"MH","Europe/Skopje":"MK","Africa/Bamako":"ML","Asia/Yangon":"MM","Asia/Rangoon":"MM","Asia/Ulaanbaatar":"MN","Asia/Hovd":"MN","Asia/Macau":"MO","Pacific/Saipan":"MP","America/Martinique":"MQ","Africa/Nouakchott":"MR","America/Montserrat":"MS","Europe/Malta":"MT","Indian/Mauritius":"MU","Indian/Maldives":"MV","Africa/Blantyre":"MW","America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX","America/Ciudad_Juarez":"MX","America/Ojinaga":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY","Africa/Maputo":"MZ","Africa/Windhoek":"NA","Pacific/Noumea":"NC","Africa/Niamey":"NE","Pacific/Norfolk":"NF","Africa/Lagos":"NG","America/Managua":"NI","Europe/Amsterdam":"NL","Europe/Oslo":"NO","Asia/Kathmandu":"NP","Asia/Katmandu":"NP","Pacific/Nauru":"NR","Pacific/Niue":"NU","Pacific/Auckland":"NZ","Pacific/Chatham":"NZ","Asia/Muscat":"OM","America/Panama":"PA","America/Lima":"PE","Pacific/Tahiti":"PF","Pacific/Marquesas":"PF","Pacific/Gambier":"PF","Pacific/Port_Moresby":"PG","Pacific/Bougainville":"PG","Asia/Manila":"PH","Asia/Karachi":"PK","Europe/Warsaw":"PL","America/Miquelon":"PM","Pacific/Pitcairn":"PN","America/Puerto_Rico":"PR","Asia/Gaza":"PS","Asia/Hebron":"PS","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","Atlantic/Azores":"PT","Pacific/Palau":"PW","America/Asuncion":"PY","Asia/Qatar":"QA","Indian/Reunion":"RE","Europe/Bucharest":"RO","Europe/Belgrade":"RS","Europe/Kaliningrad":"RU","Europe/Moscow":"RU","Europe/Simferopol":"UA","Europe/Kirov":"RU","Europe/Volgograd":"RU","Europe/Astrakhan":"RU","Europe/Saratov":"RU","Europe/Ulyanovsk":"RU","Europe/Samara":"RU","Asia/Yekaterinburg":"RU","Asia/Omsk":"RU","Asia/Novosibirsk":"RU","Asia/Barnaul":"RU","Asia/Tomsk":"RU","Asia/Novokuznetsk":"RU","Asia/Krasnoyarsk":"RU","Asia/Irkutsk":"RU","Asia/Chita":"RU","Asia/Yakutsk":"RU","Asia/Khandyga":"RU","Asia/Vladivostok":"RU","Asia/Ust-Nera":"RU","Asia/Magadan":"RU","Asia/Sakhalin":"RU","Asia/Srednekolymsk":"RU","Asia/Kamchatka":"RU","Asia/Anadyr":"RU","Africa/Kigali":"RW","Asia/Riyadh":"SA","Pacific/Guadalcanal":"SB","Indian/Mahe":"SC","Africa/Khartoum":"SD","Europe/Stockholm":"SE","Asia/Singapore":"SG","Atlantic/St_Helena":"SH","Europe/Ljubljana":"SI","Arctic/Longyearbyen":"SJ","Europe/Bratislava":"SK","Africa/Freetown":"SL","Europe/San_Marino":"SM","Africa/Dakar":"SN","Africa/Mogadishu":"SO","America/Paramaribo":"SR","Africa/Juba":"SS","Africa/Sao_Tome":"ST","America/El_Salvador":"SV","America/Lower_Princes":"SX","Asia/Damascus":"SY","Africa/Mbabane":"SZ","America/Grand_Turk":"TC","Africa/Ndjamena":"TD","Indian/Kerguelen":"TF","Africa/Lome":"TG","Asia/Bangkok":"TH","Asia/Dushanbe":"TJ","Pacific/Fakaofo":"TK","Asia/Dili":"TL","Asia/Ashgabat":"TM","Africa/Tunis":"TN","Pacific/Tongatapu":"TO","Europe/Istanbul":"TR","America/Port_of_Spain":"TT","Pacific/Funafuti":"TV","Asia/Taipei":"TW","Africa/Dar_es_Salaam":"TZ","Europe/Kyiv":"UA","Europe/Kiev":"UA","Africa/Kampala":"UG","Pacific/Midway":"UM","Pacific/Wake":"UM","America/New_York":"US","America/Detroit":"US","America/Kentucky/Louisville":"US","America/Louisville":"US","America/Kentucky/Monticello":"US","America/Indiana/Indianapolis":"US","America/Indianapolis":"US","America/Indiana/Vincennes":"US","America/Indiana/Winamac":"US","America/Indiana/Marengo":"US","America/Indiana/Petersburg":"US","America/Indiana/Vevay":"US","America/Chicago":"US","America/Indiana/Tell_City":"US","America/Indiana/Knox":"US","America/Menominee":"US","America/North_Dakota/Center":"US","America/North_Dakota/New_Salem":"US","America/North_Dakota/Beulah":"US","America/Denver":"US","America/Boise":"US","America/Phoenix":"US","America/Los_Angeles":"US","America/Anchorage":"US","America/Juneau":"US","America/Sitka":"US","America/Metlakatla":"US","America/Yakutat":"US","America/Nome":"US","America/Adak":"US","Pacific/Honolulu":"US","America/Montevideo":"UY","Asia/Samarkand":"UZ","Asia/Tashkent":"UZ","Europe/Vatican":"VA","America/St_Vincent":"VC","America/Caracas":"VE","America/Tortola":"VG","America/St_Thomas":"VI","Asia/Ho_Chi_Minh":"VN","Asia/Saigon":"VN","Pacific/Efate":"VU","Pacific/Wallis":"WF","Pacific/Apia":"WS","Asia/Aden":"YE","Indian/Mayotte":"YT","Africa/Johannesburg":"ZA","Africa/Lusaka":"ZM","Africa/Harare":"ZW","Asia/Dacca":"BD"},"snapshot":{"date":"2026-12-19","rates":{"USD":1,"SHP":0.78304347,"EUR":0.93743737,"AED":3.6725,"AFN":66.96507763,"XCD":2.69996569,"ALL":83.3596112,"AMD":358.24098913,"AOA":926.38382797,"ARS":1628.8643111,"AUD":1.54792592,"AWG":1.79,"AZN":1.70103582,"BAM":1.83346813,"BBD":2,"BDT":124.86659294,"XOF":614.91860438,"BHD":0.376,"BIF":3019.20813903,"BMD":1,"BND":1.30215433,"BOB":11.72950416,"BRL":5.66974078,"BSD":1,"BTN":92.43495976,"NOK":10.00728094,"BWP":14.44154427,"BYN":3.04899254,"BZD":2.01456748,"CAD":1.44280632,"CDF":2300.55976436,"XAF":614.91860438,"CHF":0.86898725,"NZD":1.86775233,"CLP":1010.96251335,"CNY":6.70570487,"COP":3437.27504018,"CRC":441.89372272,"CUP":24.09688851,"CVE":103.3712187,"XCG":1.80021923,"CZK":22.95759474,"DJF":178.28915908,"DKK":7.0083907,"DOP":61.56900524,"DZD":140.21817309,"EGP":54.28642848,"MAD":10.34447707,"ERN":15,"ETB":162.23113034,"FJD":2.33971547,"FKP":0.78304347,"GBP":0.78304347,"GEL":2.58460257,"GHS":11.99837692,"GIP":0.78304347,"GMD":73.97776968,"GNF":8993.86124149,"GTQ":7.65667712,"GYD":209.75661525,"HKD":7.83531253,"HNL":26.93453328,"HTG":131.42302028,"HUF":343.17857609,"IDR":18420.77728989,"ILS":3.32079265,"INR":92.43495976,"IQD":1515.52075257,"IRR":2033490.26623379,"ISK":127.8131976,"JMD":158.46824292,"JOD":0.709,"JPY":161.79542146,"KES":130.84275056,"KGS":87.45528693,"KHR":4087.05251754,"KMF":461.18895329,"KPW":900.5126121,"KRW":1344.07572328,"KWD":0.31270455,"KYD":0.83240004,"KZT":464.06722031,"LAK":22654.45692547,"LBP":90005.06392034,"LKR":333.35205204,"LRD":162.06311748,"ZAR":17.75780496,"LYD":6.55883153,"MDL":18.63675535,"MGA":4640.43886679,"MKD":57.68924041,"MMK":2100.16784319,"MNT":3624.35063771,"MOP":8.0703719,"MRU":41.19063613,"MUR":47.19349663,"MVR":15.40862143,"MWK":1740.0154851,"MXN":20.12109098,"MYR":4.18469238,"MZN":63.86638798,"NAD":17.75780496,"XPF":111.86603451,"NGN":1392.86101756,"NIO":36.90876935,"NPR":147.96526183,"OMR":0.38528818,"PAB":1,"PEN":3.47401664,"PGK":4.56857319,"PHP":64.17577278,"PKR":276.17057509,"PLN":4.15301313,"PYG":6278.04413318,"QAR":3.64,"RON":5.01158957,"RSD":110.42452642,"RUB":83.27644812,"RWF":1481.75394626,"SAR":3.75,"SBD":8.21494918,"SCR":14.62400009,"SDG":600.16438502,"SEK":10.54123159,"SGD":1.30215433,"SLE":23.74508079,"SOS":552.51370521,"SRD":37.57968711,"SSP":6047.13372854,"STN":22.95466183,"SYP":13009.40080785,"SZL":17.75780496,"THB":34.26293816,"TJS":9.2520099,"TMT":3.51011288,"TND":3.09161223,"TOP":2.4518638,"TRY":51.38380633,"TTD":6.78348081,"TWD":33.11840508,"TZS":2784.30465931,"UAH":45.23616022,"UGX":4325.14095138,"UYU":41.53844594,"UZS":12168.46605232,"VES":941.72432137,"VND":26133.97736363,"VUV":122.78100034,"WST":2.85506086,"YER":236.56013708,"ZMW":22.15344979,"ZWG":26.59356282}}};
-const codeTemplate="curl -X POST https://dakiya.io/v1/emails \\\n  -H \"Authorization: Bearer dk_your_api_key\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"from\": \"Asha <asha@yourshop.in>\",\n    \"to\": \"customer@example.com\",\n    \"subject\": \"@@SUBJECT@@\",\n    \"html\": \"<p>@@MESSAGE@@</p>\"\n  }'";
+
 const q=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const languageNames={en:'English',hi:'हिन्दी',es:'Español',pt:'Português',fr:'Français',de:'Deutsch',ar:'العربية',zh:'简体中文',ja:'日本語'};
 const codes=[...new Set(Object.values(currencies))].sort();
@@ -1446,6 +1511,21 @@ function populate(select,labels,value){
   select.replaceChildren(...labels.map(([key,label])=>new Option(label,key)));
   select.value=value;
 }
+function buildRequest(){
+  const field=id=>q('#dev-'+id).value.trim()||q('#dev-'+id).placeholder;
+  const body=JSON.stringify({from:field('from'),to:field('to'),subject:field('subject'),html:'<p>'+t('message')+'</p>'},null,2);
+  const url='https://dakiya.io/v1/emails';
+  const shell=body.replaceAll("'", "'\\''");
+  const lines=[
+    'curl -X POST '+url+' \\\n  -H "Authorization: Bearer $DAKIYA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  --data '+String.fromCharCode(39)+shell+String.fromCharCode(39),
+    'const response = await fetch("'+url+'", {\n  method: "POST",\n  headers: {\n    Authorization: "Bearer " + process.env.DAKIYA_API_KEY,\n    "Content-Type": "application/json"\n  },\n  body: JSON.stringify('+body+')\n});\nconsole.log(response.status, await response.text());',
+    'import os, requests\n\nresponse = requests.post("'+url+'",\n    headers={"Authorization": "Bearer " + os.environ["DAKIYA_API_KEY"]},\n    json='+body+', timeout=20)\nprint(response.status_code, response.text)',
+    body
+  ];
+  write('#code',lines[q('#sdk').selectedIndex]);
+}
+q('#api-playground').oninput=buildRequest;
+q('#sdk').onchange=buildRequest;
 function render(){
   lang=language==='auto'?browser:language;
   locale=lang+(country?'-'+country:'');
@@ -1474,7 +1554,7 @@ function render(){
     }
   });
   write('.tier .bonus',t('extra',{n:num(2000)}));
-  write('#code',codeTemplate.replace('@@SUBJECT@@',t('subject')).replace('@@MESSAGE@@',t('message')));
+  q('#dev-subject').placeholder=t('subject');buildRequest();
   showProduct(product);chart(range);prices();
 }
 group('.switch',chart);group('.tabs',showProduct);

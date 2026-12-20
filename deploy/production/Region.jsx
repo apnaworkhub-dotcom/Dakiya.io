@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {currencies,zones,snapshot} from './_countries.json';
+import countryData from './_countries.json';
+const {currencies,zones,snapshot}=countryData;
 
 const choices=[...new Set(Object.values(currencies))].sort();
 function currencyHere(){

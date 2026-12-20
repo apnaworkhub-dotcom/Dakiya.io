@@ -47,3 +47,7 @@ The Enterprise button opens an email draft to the existing support mailbox. It d
 ## Administrator mailboxes
 
 On a release copy apply mail_design.py, pricing.py and then admin_mail.py. The last step regenerates the translated homepage, preserves the legacy feature anchor and gates both webmail and mailbox management. Login requires an active verified administrator session and the password of a mailbox owned by that administrator. The SMTP and inbound address lookups also check the owner. This change never deletes mail. Customer API sending, campaigns and bounce processing remain separate. Run admin-mail.test.mjs and check the original and candidate routes before deployment.
+
+## Mobile sign-in and developer playground
+
+Run python3 deploy/production/login_ui.py CANDIDATE on a copy of the admin-only release, then build and smoke-test only the web image. This changes no verification endpoints. Sign-in, confirmation and recovery keep one native one-time-code field behind six visible digits. Keep the Sign in links on narrow screens. The homepage API Playground formats snippets locally. Never request or persist an API key there. The examples read DAKIYA_API_KEY from the developer’s environment.

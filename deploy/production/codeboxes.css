@@ -1,0 +1,8 @@
+.dk-otp{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1.7vw,10px);width:100%;max-width:390px;min-width:0;margin:5px auto 7px}
+.dk-otp>span{box-sizing:border-box;display:grid;place-items:center;min-width:0;height:clamp(44px,13vw,58px);background:var(--surface,#fff);color:var(--ink,#181635);border:1.5px solid #b9bfd8;border-radius:11px;font:650 clamp(21px,6vw,27px)/1 system-ui;font-variant-numeric:tabular-nums}
+html[data-theme=dark] .dk-otp>span{background:#0d1426;border-color:#465171;color:#f7f8ff}
+.dk-otp>span:not(:empty){border-color:#8576ec}
+html body .dk-otp>span.active{border-color:#8270fa;box-shadow:0 0 0 3px #8777ff38;outline:1px solid #8676f2}
+html body .dk-otp>input{position:absolute;inset:0;display:block;margin:0;width:100%;height:100%;padding:0;z-index:1;opacity:0;cursor:text;font-size:20px}
+form:has(.dk-otp) b{overflow-wrap:anywhere}
+@media(forced-colors:active){html body .dk-otp>span.active{outline:3px solid Highlight}}

@@ -148,3 +148,5 @@ from admin_mail import install as install_admin_mail
 install_admin_mail(dest)
 # Leave the production configuration, auth middleware, payment providers, queue and worker untouched.
 print('Preserved application pages',len(list(app.rglob('page.js'))),'plus the root HTML handler')
+from login_ui import install as install_login
+install_login(dest)
