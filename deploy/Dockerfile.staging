@@ -1,0 +1,11 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund \
+ && mkdir /state && chown node:node /state && chmod 700 /state
+COPY index.html dashboard.html mail.html server.mjs localize.mjs database.mjs platform.mjs mailbox.mjs demo.mjs network.mjs provider.mjs relay.mjs stripe.mjs ./
+COPY drizzle ./drizzle
+COPY deploy/container-stage.mjs ./deploy/
+USER node
+WORKDIR /state
+CMD ["node","--max-old-space-size=256","/app/deploy/container-stage.mjs"]

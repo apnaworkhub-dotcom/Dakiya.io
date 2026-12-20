@@ -1,6 +1,32 @@
 # Dakiya on Hostinger KVM 1
 
-This guide targets a fresh Ubuntu 24.04 LTS VPS with systemd. Run one Node 24 process with a local SQLite disk. The service limits the Node heap to 512 MB and the systemd control group to 1 GB. This is a starting configuration. Measure peak memory, disk use, database latency and the queue before taking paying customers.
+## Private Docker staging on an existing VPS
+
+Use the Docker option on a VPS that already has a production website. Keep the production checkout, reverse proxy and databases separate. The following commands assume Docker Engine 28+ with the Compose plugin, a free local port 3000 and an account allowed to manage Docker. Check the expected Git commit first. Use synthetic data only. This project is a single-user demo for a trusted host. Anyone able to access this server's loopback interface can use it.
+
+```bash
+git clone https://github.com/apnaworkhub-dotcom/Dakiya.io.git /opt/dakiya-staging
+cd /opt/dakiya-staging
+git rev-parse HEAD
+docker compose -f compose.staging.yaml config --quiet
+docker compose -f compose.staging.yaml up -d --build --wait --wait-timeout 90
+docker compose -f compose.staging.yaml ps
+curl --noproxy '*' -fsS http://127.0.0.1:3000/mail/api/list >/dev/null
+```
+
+On the client device, open an SSH tunnel using an existing SSH account and the VPS hostname or IP from Hostinger.
+
+```bash
+ssh -N -L 127.0.0.1:3000:127.0.0.1:3000 YOUR_SSH_USER@YOUR_VPS_HOST
+```
+
+Keep the tunnel open and visit [Home](http://127.0.0.1:3000/), [Dashboard](http://127.0.0.1:3000/dashboard) and [Mail](http://127.0.0.1:3000/mail) on the same device. A mobile SSH app can use the same local port forwarding settings. Use the numeric loopback address for the browser URL. Links to external account and policy pages can still open the live website.
+
+The container has its own SQLite volume, CPU and memory limits. No production secrets, SMTP, delivery or Stripe configuration is used. Never connect this demo to a public hostname or production network. For updates, review the new commit in the staging checkout, then use git pull --ff-only and repeat the Compose checks and build. Stop with docker compose -f compose.staging.yaml stop from that checkout. Keep the named volume to preserve test data.
+
+## Standalone systemd alternative
+
+The following steps target a fresh Ubuntu 24.04 LTS VPS with systemd. Run one Node 24 process with a local SQLite disk. The service limits the Node heap to 512 MB and the systemd control group to 1 GB. This is a starting configuration. Measure peak memory, disk use, database latency and the queue before taking paying customers.
 
 ## Private first run
 

@@ -1,0 +1,38 @@
+name: dakiya-staging
+services:
+  preview:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.staging
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 64
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    environment:
+      NODE_ENV: development
+      DAKIYA_PRIVATE_STAGE: "1"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - preview-data:/state
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/mail/api/list',{signal:AbortSignal.timeout(3500)}).then(async r=>{if(!r.ok||(await r.json()).test!==true)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 10s
+      start_interval: 3s
+    logging:
+      driver: local
+      options:
+        max-size: 5m
+        max-file: "2"
+volumes:
+  preview-data:
