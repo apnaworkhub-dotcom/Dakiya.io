@@ -3,28 +3,18 @@ async function automationStart(){
   const start=await getSetting('dakiya_automation_start');
   return typeof start==='string'&&Number.isFinite(Date.parse(start))?start:null;
 }
-function lifecycleMessage({heading,copy,cta,code,unsub}){
-  const safe=v=>escapeHtml(String(v||''));
+function lifecycleMessage({kind,heading,copy,cta,code,unsub,note}){
   const base=config.appUrl.replace(/\/$/,'');
-  const footer=unsub?`<a style="color:#594acb" href="${safe(unsub)}">Unsubscribe</a> &nbsp;·&nbsp; <a style="color:#594acb" href="${safe(base)}/dashboard/billing#email-preferences">Preferences</a>`:'';
-  const action=unsub?'/dashboard/billing':'/dashboard';
-  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<style>@media (prefers-color-scheme:dark){.canvas{background:#101729!important}.sheet{background:#1c2439!important;color:#f1f3ff!important;border-color:#34415d!important}.sheet p,.sheet small{color:#c8d3e9!important}.sheet a{color:#cac1ff!important}.sheet a.cta{color:#fff!important}.sheet .promo{background:#332f5f!important;color:#eeeaff!important}}@media(max-width:480px){.inset{padding:24px 18px!important}.canvas{padding:14px 8px!important}}</style></head>
-<body style="margin:0"><table role="presentation" cellspacing="0" cellpadding="0" width="100%"><tr><td class="canvas" align="center" style="background:#f3f5fc;padding:32px 12px">
-<table role="presentation" width="100%" class="sheet" cellspacing="0" cellpadding="0" style="max-width:520px;background:#fff;border:1px solid #e1e5f1;border-radius:20px;color:#142043">
-<tr><td class="inset" style="font-family:Arial,Helvetica,sans-serif;padding:32px;text-align:left;overflow-wrap:anywhere">
-<div style="font-size:18px;font-weight:bold;letter-spacing:1px"><img alt="" width="32" height="32" style="padding:4px;border-radius:9px;background:#f3f2ff;vertical-align:middle" src="${safe(base)}/dakiya-mail-v3.png">&nbsp; ${safe(brand())}</div>
-<h1 style="font-size:25px;line-height:1.25;margin:24px 0 12px;letter-spacing:-.6px">${safe(heading)}</h1>
-${copy.map(p=>`<p style="margin:0 0 14px;font-size:16px;line-height:1.55;color:#4c5976">${safe(p)}</p>`).join('')}
-${code?`<div class="promo" style="font-size:22px;font-family:monospace;letter-spacing:1px;color:#42329f;background:#f2f0ff;text-align:center;border-radius:14px;padding:18px 8px;margin:14px 0;word-break:break-all">${safe(code)}</div>`:''}
-<a class="cta" href="${safe(base+action)}" style="display:inline-block;background:#5742d6;border-radius:12px;padding:14px 20px;color:white;text-decoration:none;font-weight:bold;line-height:20px">${safe(cta)}</a>
-<div style="border-top:1px solid #d9dff1;margin-top:24px;padding-top:16px;line-height:21px;font-size:13px;color:#54617f">
-<small style="font-size:13px">${unsub?'You opted in to this email in your account.':'You received this email because you opened an account.'}</small><br>
-${footer}${unsub?' &nbsp;·&nbsp; ':''}<a style="color:#594acb" href="${safe(base)}/contact">Support</a><br>
-<small style="font-size:13px">&copy; ${new Date().getFullYear()} ${safe(config.companyName||brand())}${config.companyAddress?'<br>'+safe(config.companyAddress):''}</small></div>
-</td></tr></table></td></tr></table></body></html>`;
-  const text=[heading,...copy,code,cta+' '+base+action,unsub?'Unsubscribe '+unsub:''].filter(Boolean).join('\n\n')+textFooter();
+  const action=kind==='welcome'?'/dashboard':'/dashboard/billing';
+  const html=renderDakiyaNotice({kind,heading,paragraphs:copy,cta,promo:code,unsub,
+    note:note?escapeHtml(note):'',preheader:copy[0]});
+  const text=[heading,...copy,code,cta+' '+base+action,note,unsub?'Unsubscribe '+unsub:''].filter(Boolean).join('\n\n')+textFooter();
   return {html,text};
+}
+function welcomeContent(first){
+  return {kind:'welcome',heading:first?'Welcome, '+first+'!':'Welcome to Dakiya!',
+    copy:['Your workspace is ready. Connect your domain to send email from an address you own.'],
+    cta:'Open dashboard',note:'Once your domain is verified, create a mailbox or send your first email with the API.'};
 }
 async function enqueueLifecycle(address,subject,message){
   const {html,text}=lifecycleMessage(message);
@@ -38,11 +28,7 @@ export async function sendWelcome(user){
     AND email_verified AND status='active' AND role='user' AND created_at>=$2::timestamptz RETURNING email,name`,[user.id,start]);
   if(!claimed)return false;
   const first=String(claimed.name||'').trim().split(/\s+/)[0].slice(0,50);
-  const ok=await enqueueLifecycle(claimed.email,'Welcome to '+brand(),{
-    heading:first?'Welcome, '+first:'Welcome to '+brand(),
-    copy:['Your account is ready. Start by adding a domain you own and verifying its DNS records.',
-      'Create an API key to send from your app, or set up a mailbox to send and receive email from your browser.'],
-    cta:'Open dashboard'});
+  const ok=await enqueueLifecycle(claimed.email,'Welcome to '+brand(),welcomeContent(first));
   if(!ok)await run('UPDATE users SET welcome_sent_at=NULL WHERE id=$1',[user.id]);
   return Boolean(ok);
 }
@@ -80,9 +66,9 @@ async function runRecovery(start){
         JOIN payments p ON p.user_id=u.id WHERE ${canRemind} AND u.id=$2 AND p.id=$3`,[start,item.id,item.payment_id]);
       if(fresh){
         const ok=await enqueueLifecycle(fresh.email,'Continue your '+brand()+' checkout',{
-          heading:'Ready to finish your checkout?',
-          copy:['You started choosing a paid plan. You can review the current price and billing period in your dashboard.',
-                'If you already paid, check your payment status before trying again. You can ignore this email if you want to stay on the free plan.'],
+          kind:'checkout',heading:'Continue your checkout',
+          copy:['Review your plan, billing period and current price before you pay. You can also stay on the free plan.'],
+          note:'Already paid? Check your payment status before trying again.',
           cta:'Review checkout',unsub:unsubUrl(fresh.email)});
         state=ok?'queued':'failed';
       }
@@ -106,8 +92,8 @@ async function runOffers(cfg){
       RETURNING u.email`,[days,item.id,code,percent]);
     if(!claimed)continue;
     const ok=await enqueueLifecycle(claimed.email,percent+'% off your first paid plan',{
-      heading:'Save '+percent+'% on your first paid plan',
-      copy:['Enter this promo code at checkout. Review the discounted total before paying.'],
+      kind:'offer',heading:'Save '+percent+'% on your first payment',
+      copy:['Enter the code at checkout and check your discounted total before paying.'],
       code,cta:'Compare plans',unsub:unsubUrl(claimed.email)});
     if(!ok)await run('UPDATE users SET offer_sent_at=NULL WHERE id=$1',[item.id]);
   }

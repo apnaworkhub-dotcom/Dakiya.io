@@ -22,7 +22,7 @@ The mobile-v3 web and API images use the same component and template hooks as th
 
 Billing uses the width available to the plan grid, with one, two or four columns. Narrow payment tables show labelled fields. The workspace footer follows page content and moves to the bottom of the viewport on short pages.
 
-The verification message branch is limited to sign-up, sign-in and password reset codes. The reusable API wrapper, custom mail, plain text, validation, rate limits and credentials stay separate. The raster mark is the existing Dakiya header vector exported at 100 pixels for mail clients. Keep web/public/dakiya-mail-v3.png with each release. Run node deploy/production/verification.test.mjs for offline checks. Test color schemes in the target mail clients as some providers apply their own colors.
+Verification messages use a dedicated code block inside the shared layout. Custom mail, plain text, validation, rate limits and credentials stay separate. The raster mark is the existing Dakiya header vector exported at 100 pixels for mail clients. Keep web/public/dakiya-mail-v3.png with each release. Run node deploy/production/verification.test.mjs for offline checks. Test color schemes in the target mail clients as some providers apply their own colors.
 
 ## Account email automation
 
@@ -31,3 +31,9 @@ Build web, API and the existing background worker together. Before enabling the 
 Welcome is limited to newly created, verified, active user accounts. The optional checkout reminder and free-account offer use independent, unchecked preferences under Plan and billing. The global opt-out and a change of verified address override those settings. A paid or under-review payment suppresses both. Checkout reminders cover the latest recorded payment attempt, not visits to pricing. They start two hours after the attempt, stop after 26 hours and are limited to one per account in seven days. The billing link opens a review step, never an automatic charge. The offer uses the current administrator settings and does not reactivate disabled coupons.
 
 The worker checks eligibility every five minutes. Database claims favor avoiding duplicates on an uncertain enqueue outcome. Check queue and SMTP delivery status separately. Run automation.test.mjs beside the SQL and include files in an isolated Node test directory with Zod 3 and PGlite installed.
+
+## Illustrated system messages
+
+For a copy of the live mobile-v3.1 release, run `python3 deploy/production/mail_design.py CANDIDATE` on the isolated directory containing web and api. The clean assembler runs this automatically. Verify the common emailShell, lifecycle.js and all five web/public/mail-v4/*.png files before switching. The templates use the existing public brand mark. Only the system wrapper and the account messages use this design. Customer HTML, sender authentication, consent, checkout and queue settings stay under the existing application.
+
+Run verification.test.mjs and automation.test.mjs with maildesign.inc present. Test narrow devices, disabled images and the light and dark color schemes. For new artwork, render.mjs regenerates the included PNGs with local Inkscape and ImageMagick. Rebuild the web, API and worker containers and check each artwork URL. No database migration is needed for this template update.

@@ -29,6 +29,7 @@ const deps={config:{appUrl:'https://example.invalid'},q,one,run,escapeHtml:s=>s.
  getSetting:async key=>(await one('SELECT value FROM settings WHERE key=$1',[key]))?.value,
  unsubUrl:()=> 'https://example.invalid/u/n/test',
  sendSystemEmail:async(to,subject,html,text,opts)=>{deliveries.push({to,subject,html,text,opts});return true}};
+deps.renderDakiyaNotice=Function('config','brand','escapeHtml',read('maildesign.inc').replace('export function','function')+';return emailShell')(deps.config,deps.brand,deps.escapeHtml);
 const {sendWelcome,runAccountMessages}=Function(...Object.keys(deps),read('lifecycle.inc').replace('export async','async')+';return {sendWelcome,runAccountMessages}')(...Object.values(deps));
 const account=async(key,age=5)=>{
  const id=crypto.randomUUID();
@@ -71,6 +72,12 @@ try{
  await Promise.all([runAccountMessages(cfg),runAccountMessages(cfg)]);
  await runAccountMessages(cfg);
  assert.deepEqual(deliveries.map(m=>m.to.split('@')[0]).sort(),['new','offer','recovery']);
+ for(const [key,kind] of [['new','welcome'],['offer','offer'],['recovery','checkout']]){
+   const message=deliveries.find(m=>m.to.startsWith(key));
+   assert.ok(message.html.includes('/mail-v4/'+kind+'.png'));
+   assert.doesNotMatch(message.html,/undefined|logo[.]png|#0f1218/);
+   assert.ok(message.html.includes('href="https://example.invalid/dashboard'+(kind==='welcome'?'':'/billing')+'"'));
+ }
  assert.match(deliveries.find(m=>m.to.startsWith('offer')).html,/TEST10/);
  for(const mail of deliveries.slice(1)){
    assert.match(mail.html,/Unsubscribe/);assert.match(mail.text,/Unsubscribe/);

@@ -104,15 +104,11 @@ def apply(web,api):
         return ('<td data-field="'+field+'"') if field else '<td'
     body=body[:pos]+re.sub(r'<td(?=[ >])',label,row)+body[stop:]
     billing.write_text(s+body)
-    # Keep customer templates, the general-purpose email wrapper and every auth rule intact.
+    # Add the mark and pass the three auth codes to the common renderer.
     image=base64.b64decode(text('mark.png.b64'))
     assert image.startswith(b'\x89PNG')
     (web/'public/dakiya-mail-v3.png').write_bytes(image)
     lib=api/'src/lib'
-    tpl=lib/'emailtpl.js'
-    old="export function emailShell({ heading, intro, body = '', note = '', preheader = '', unsub = '' }) {"
-    new=old.replace("unsub = ''","unsub = '', verificationCode")+"\n  if (verificationCode !== undefined) return verificationEmail({heading,intro,note,preheader,verificationCode});"
-    tpl.write_text(change(tpl.read_text(),old,new)+'\n'+text('verification.inc'))
     system=lib/'sysmail.js'
     s=system.read_text()
     if s.count('body: codeBlock(code)')!=3:
