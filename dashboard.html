@@ -37,8 +37,9 @@ const templates=()=>select('Use a saved template','template',[['','Write a new m
 const content=()=>templates()+field('Subject','subject')+area('Plain text · Use {{name}} or {{email}}','text');
 function draw(){
  const d=data,test=d.mode==='test';
+ if(page==='inbox'&&!d.mailbox)page='overview';
  $('#mode').textContent=test?'Test mode · No emails leave Dakiya':'Live · '+d.domain;
- $('nav').innerHTML=Object.entries(pages).map(([k,[label,icon]])=>'<a href="#'+k+'" '+(page===k?'aria-current="page"':'')+'><svg width="19" height="19" viewBox="0 0 24 24"><path d="'+icon+'"/></svg>'+label+'</a>').join('');
+ $('nav').innerHTML=Object.entries(pages).filter(([key])=>key!=='inbox'||d.mailbox).map(([k,[label,icon]])=>'<a href="#'+k+'" '+(page===k?'aria-current="page"':'')+'><svg width="19" height="19" viewBox="0 0 24 24"><path d="'+icon+'"/></svg>'+label+'</a>').join('');
  let h='<div class="line"><h1>'+pages[page][0]+'</h1>'+btn('Refresh','refresh')+'</div>';
  const stat=k=>d.stats.find(s=>s.kind===k)?.n||0;
  if(page==='overview'){
@@ -107,7 +108,7 @@ document.onclick=async e=>{
   if(act==='edit'){const t=data.templates[v],f=$('form').elements;for(const k of ['body','name','subject'])f[k].value=t[k];f.name.focus();return}
   if(act==='reply'){replyId=v;location.hash='compose';return}
   if(act==='simulate'||act==='move'){
-   $('#tools').innerHTML=form(act==='move'?'emails/reschedule':'simulate','<input type="hidden" name="id" value="'+esc(v)+'">'+(act==='move'?field('New time','scheduled_at','','datetime-local'):select('Test event','kind',[['opened','Open'],['clicked','Click'],['received','Reply'],['bounced','Bounce and suppress'],['complained','Complaint and suppress']])),'Apply');return;
+   $('#tools').innerHTML=form(act==='move'?'emails/reschedule':'simulate','<input type="hidden" name="id" value="'+esc(v)+'">'+(act==='move'?field('New time','scheduled_at','','datetime-local'):select('Test event','kind',[['opened','Open'],['clicked','Click'],...(data.mailbox?[['received','Reply']]:[]),['bounced','Bounce and suppress'],['complained','Complaint and suppress']])),'Apply');return;
   }
   if(act!=='refresh'){
    if(!confirm(b.textContent+'?'))return;

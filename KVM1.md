@@ -101,3 +101,7 @@ sudo systemctl status dakiya --no-pager
 The updater keeps the old release, unit and environment. Check for changes in service templates separately. For recovery, stop dakiya, preserve the failed database together with its WAL and SHM files, point /opt/dakiya/current at the previous release and restore the matching backup to a fresh path owned by dakiya with mode 0600. Update DATABASE_FILE and restart the service. Check queue and payment records against the providers before resuming. Never blindly restore over a database with accepted mail or new paid orders. Encrypt off-server backups and rehearse restoration.
 
 Use journalctl -u dakiya for startup failures. Monitor disk space, process restarts, messages stuck in review, callback failures and delays. The installer has been checked locally. No Hostinger account, DNS record or live server is provisioned by this repository.
+
+### Standalone mailbox access
+
+The standalone server blocks mailbox access by default. Only place authenticated administrator account IDs in MAILBOX_ADMIN_IDS, separated by commas. Remove an ID when its administrator role is revoked and restart the standalone server. Never use a user-supplied email or request header for the list. Local demonstration mode uses a single fixture administrator. The production application uses its own verified database role and session checks in deploy/production.

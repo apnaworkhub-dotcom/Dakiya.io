@@ -33,7 +33,7 @@ const transport=async(url,opts)=>{
  throw Error('Unexpected request');
 };
 const {app,tick}=createApp({origin,store,account:async req=>req.get('x-fixture')||null,
- providers:{approved:{domain:'mail.example.org',domainId:'domain_1',key:'re_mock',receive:true,postal:'Sample business postal address',hook:'https://events.example.org',hookSecret}},
+ mailboxAdmins:['alice','approved'],providers:{approved:{domain:'mail.example.org',domainId:'domain_1',key:'re_mock',receive:true,postal:'Sample business postal address',hook:'https://events.example.org',hookSecret}},
  webhook:webSecret,checkout:{key,secret,client},transport});
 server.on('request',app);
 const req=(path,owner='alice',body,headers={})=>fetch(origin+path,{method:body?'POST':'GET',redirect:'manual',headers:{origin,...(owner?{'x-fixture':owner}:{}),'content-type':'application/json',...headers},body:body?typeof body==='string'?body:JSON.stringify(body):undefined});

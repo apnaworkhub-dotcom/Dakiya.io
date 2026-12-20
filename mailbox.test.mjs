@@ -10,7 +10,7 @@ import {joinReceived} from './mailbox.mjs';
 const store=database(),{db}=store;sampleMail(store);sampleMail(store);
 const server=createServer();server.listen(0,'127.0.0.1');await once(server,'listening');
 const origin='http://127.0.0.1:'+server.address().port,owner='local-demo';
-server.on('request',createApp({origin,store,account:async r=>r.get('x-test')||null}).app);
+server.on('request',createApp({origin,store,mailboxAdmins:[owner,'bob'],account:async r=>r.get('x-test')||null}).app);
 const call=(path,body,who=owner,h={})=>fetch(origin+'/mail/api/'+path,{method:body?'POST':'GET',headers:{origin,'x-test':who,'content-type':'application/json',...h},body:body?JSON.stringify(body):undefined});
 async function json(path,body,who){const r=await call(path,body,who);assert(r.ok,path+' '+r.status);return r.json()}
 const row='i-sample-0',move=(action,value)=>json('move',{threads:[row],action,value});
@@ -19,6 +19,9 @@ const draft={from:'hello@example.com',to:'maya@example.org',subject:'Re: Deliver
 try{
  await test('Mime-safe draft storage, session isolation, CSRF and stale tab protection',async()=>{
   assert.equal((await call('list',null,'')).status,401);
+  assert.equal((await call('list',null,'customer')).status,403);
+  assert.equal((await call('draft',draft,'customer')).status,403);
+  assert.equal((await fetch(origin+'/mail',{headers:{'x-test':'customer'}})).status,403);
   assert.equal((await call('list',null,owner,{authorization:'Bearer test'})).status,403);
   assert.equal((await call('draft',draft,owner,{origin:'https://other.example'})).status,403);
   assert.equal((await call('draft',{...draft,subject:'x\r\nHeader'})).status,400);

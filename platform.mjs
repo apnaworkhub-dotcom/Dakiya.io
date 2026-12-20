@@ -70,7 +70,7 @@ export async function api(req,db,identity,config={}){
     mailList(),list('SELECT name,email,segment,blocked,consent FROM contacts WHERE owner=? ORDER BY created DESC LIMIT 250',owner),
     list('SELECT name,subject,body FROM templates WHERE owner=? ORDER BY updated DESC LIMIT 60',owner),
     list('SELECT id,label,scope,mode,created FROM api_keys WHERE owner=? AND revoked IS NULL',owner),events(),
-    list('SELECT id,sender,recipient,subject,body,created FROM inbox WHERE owner=? ORDER BY created DESC LIMIT 40',owner),
+    config.mailbox?list('SELECT id,sender,recipient,subject,body,created FROM inbox WHERE owner=? ORDER BY created DESC LIMIT 40',owner):[],
     one('SELECT used FROM usage WHERE owner=? AND bucket=?',owner,mode+month),
     list('SELECT sku,months,currency,amount,paid,expires,status FROM purchases WHERE owner=? ORDER BY paid DESC LIMIT 15',owner),
     list('SELECT email,reason FROM suppressions WHERE owner=? ORDER BY created DESC LIMIT 100',owner),
@@ -79,7 +79,7 @@ export async function api(req,db,identity,config={}){
     list('SELECT m.campaign,m.variant,e.kind,count(DISTINCT m.id) AS n FROM messages m JOIN events e ON e.mail=m.id AND e.owner=m.owner WHERE m.owner=? AND m.campaign IS NOT NULL GROUP BY m.campaign,m.variant,e.kind ORDER BY max(m.created) DESC LIMIT 40',owner)
    ]);
    const workflows=await list('SELECT segment,sender,template,delay FROM workflows WHERE owner=? AND mode=?',owner,mode);
-   return result({canReplay:!!config.canReplay,workflows,allowedDomains,mode,domain:fromDomain||'example.com',plan,max,used:usage?.used||0,messages,contacts,templates,keys,timeline,inbox,purchases,suppressed,log,stats,variants,billing:!!config.billing});
+   return result({mailbox:!!config.mailbox,canReplay:!!config.canReplay,workflows,allowedDomains,mode,domain:fromDomain||'example.com',plan,max,used:usage?.used||0,messages,contacts,templates,keys,timeline,inbox,purchases,suppressed,log,stats,variants,billing:!!config.billing});
   }
   ensure(post,'Unknown endpoint',404);
   ensure(req.headers.get('content-type')?.split(';')[0]==='application/json','Send JSON',415);
@@ -151,6 +151,7 @@ export async function api(req,db,identity,config={}){
    actions.push(stmt('INSERT INTO events(id,owner,mail,kind,created) VALUES(?,?,?,?,?)',eid,owner,m.id,b.kind,now));
    if(['bounced','complained'].includes(b.kind))actions.push(stmt('INSERT OR IGNORE INTO suppressions VALUES(?,?,?,?)',owner,m.recipient,b.kind,now),stmt('UPDATE messages SET state=? WHERE owner=? AND id=?',b.kind,owner,m.id));
    if(b.kind==='received'){
+    ensure(config.mailbox,'Administrator access required',403);
     actions.push(stmt('INSERT INTO inbox VALUES(?,?,?,?,?,?,?,?)',eid,owner,m.recipient,m.sender,'Re: '+m.subject,'Thanks, I received your test email.',now,'<'+eid+'@example.com>'));
     if(config.mailbox&&!m.campaign)actions.push(
      stmt('UPDATE letter SET thread=(SELECT thread FROM letter WHERE owner=? AND id=?) WHERE owner=? AND id=?',owner,'o-'+m.id,owner,'i-'+eid),
@@ -193,6 +194,7 @@ export async function api(req,db,identity,config={}){
     const mid=id();ids.push(mid);
     let reply=null;
     if(row.reply_id){
+     ensure(config.mailbox,'Administrator access required',403);
      const original=await one('SELECT reference,sender,recipient FROM inbox WHERE owner=? AND id=?',owner,clean(row.reply_id));
      ensure(original&&original.sender===to&&(!config.sentDraft||sender===original.recipient),'Invalid reply');reply=original.reference||null;
     }

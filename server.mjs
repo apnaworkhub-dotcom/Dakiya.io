@@ -14,7 +14,7 @@ import {installBilling} from './stripe.mjs';
 import {delivery} from './provider.mjs';
 
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8');
-const home=read('index.html').replaceAll('https://dakiya.io/mail/login','/mail').replace("q('#action').href='https://dakiya.io/'+path","q('#action').href=path==='mail/login'?'/mail':'https://dakiya.io/'+path"),
+const home=read('index.html'),
  dashboard=read('dashboard.html').replace('<b id="mode">','<a href="/mail">Open mailbox &#8599;&#65038;</a><b id="mode">'),mail=read('mail.html');
 function html(res,page){
  const nonce=randomBytes(18).toString('base64');
@@ -33,7 +33,7 @@ export function installHomepage(app,{countryFor=()=>'',canBuy=()=>false}={}){
  });
 }
 // An existing Dakiya backend can pass a callback that resolves its own verified user session.
-export function createApp({origin,store,account,providers={},webhook,checkout,countryFor,transport,proxy}){
+export function createApp({origin,store,account,providers={},webhook,checkout,countryFor,transport,proxy,mailboxAdmins=[]}){
  if(new URL(origin).origin!==origin||typeof account!=='function')throw Error('Set canonical ORIGIN and a verified session resolver');
  const app=express();
  if(proxy&&proxy!=='loopback')throw Error('Only a controlled loopback proxy is supported');
@@ -56,7 +56,9 @@ export function createApp({origin,store,account,providers={},webhook,checkout,co
   return owner&&(!checkout.live||sender.domain(owner))?owner:null;
  },origin,store});
  if(Object.keys(providers).length&&!webhook)throw Error('Set the email signing secret first');
- const sender=delivery(store,origin,providers,transport);sender.mount(app,webhook);
+ const admins=new Set(mailboxAdmins);
+ const mailboxAllowed=owner=>Boolean(owner)&&admins.has(owner);
+ const sender=delivery(store,origin,providers,transport,undefined,mailboxAllowed);sender.mount(app,webhook);
  app.use(limiter(180));
  app.use('/v1',limiter(100));
  installHomepage(app,{countryFor,canBuy:async req=>{
@@ -64,12 +66,18 @@ export function createApp({origin,store,account,providers={},webhook,checkout,co
   const owner=await account(req);
   return !!owner&&permitted(owner,'dashboard',req.sourceAddress)&&(!checkout.live||!!sender.domain(owner))&&(await entitlement(store,owner)).sku==='free';
  }});
+ app.use('/mail',async(req,res,next)=>{
+  const owner=await account(req);
+  if(!owner)return res.sendStatus(401);
+  if(!mailboxAllowed(owner))return res.sendStatus(403);
+  next();
+ });
  installMailbox(app,{store,origin,account,permitted,sender});
  app.get(['/dashboard','/mail'],async(req,res)=>{
   const owner=await account(req);
   if(!owner)return res.status(401).type('html').send('<p>Sign in to Dakiya to continue.</p><a href="/login">Sign in</a>');
   if(!permitted(owner,'dashboard',req.sourceAddress))return res.sendStatus(403);
-  html(res,req.path==='/dashboard'?dashboard:mail);
+  html(res,req.path==='/dashboard'?(mailboxAllowed(owner)?dashboard:read('dashboard.html')):mail);
  });
  app.use(['/v1','/unsubscribe'],express.raw({type:()=>true,limit:'500kb'}),async(req,res)=>{
   const headers=new Headers();
@@ -77,7 +85,7 @@ export function createApp({origin,store,account,providers={},webhook,checkout,co
   const payload=['GET','HEAD'].includes(req.method)?undefined:req.body;
   const request=new Request(origin+req.originalUrl,{method:req.method,headers,body:payload});
   const owner=headers.has('authorization')?null:await account(req);
-  const response=await api(request,store,owner,{sourceAllowed:(who,channel)=>permitted(who,channel,req.sourceAddress),mailbox:true,domainFor:sender.domain,domainsFor:sender.all,canReplay:sender.hasHook(owner),billing:!!checkout});
+  const response=await api(request,store,owner,{sourceAllowed:(who,channel)=>permitted(who,channel,req.sourceAddress),mailbox:mailboxAllowed(owner),domainFor:sender.domain,domainsFor:sender.all,canReplay:sender.hasHook(owner),billing:!!checkout});
   response.headers.forEach((v,k)=>res.set(k,v));
   res.status(response.status).send(Buffer.from(await response.arrayBuffer()));
  });
@@ -115,6 +123,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(realpathSync(process.argv[1]
  store.db.prepare('INSERT OR IGNORE INTO runtime_profile VALUES(1,?)').run(profile);
  if(store.db.prepare('SELECT name FROM runtime_profile').get().name!==profile)throw Error('Use a separate database for each environment profile');
  const cfg=createApp({origin,store,account,providers,checkout,webhook:e.RESEND_WEBHOOK_SECRET,
+  mailboxAdmins:dev?['local-demo']:(e.MAILBOX_ADMIN_IDS||'').split(',').map(s=>s.trim()).filter(Boolean),
   proxy:!dev&&e.TRUST_LOOPBACK_PROXY==='true'?'loopback':undefined,
   countryFor:req=>!dev&&e.TRUST_COUNTRY_HEADER==='true'?req.get('cf-ipcountry'):''});
  if(!dev&&e.SMTP_ENABLED==='true'){

@@ -127,7 +127,7 @@ export function installMailbox(app,{store,origin,account,permitted,sender}){
    ensure(false,'Draft changed or unavailable',409);
   }
   const response=await api(new Request(origin+'/v1/emails',{method:'POST',headers:{origin,'content-type':'application/json','idempotency-key':'mail:'+key+':'+rev},body:d.data}),store,owner,
-   {domainFor:sender.domain,domainsFor:sender.all,sentDraft:{id:key,rev}});
+   {mailbox:true,domainFor:sender.domain,domainsFor:sender.all,sentDraft:{id:key,rev}});
   res.status(response.status).json(await response.json());
  });
  app.use('/mail/api',(err,req,res,next)=>{

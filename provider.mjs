@@ -5,7 +5,7 @@ import {createHmac} from 'node:crypto';
 import {address,id} from './platform.mjs';
 import express from 'express';
 
-export function delivery(store,origin,settings={},request=fetch,createRelay){
+export function delivery(store,origin,settings={},request=fetch,createRelay,mailboxAllowed=()=>false){
  const {db,tx}=store;
  const one=(s,...a)=>db.prepare(s).get(...a),run=(s,...a)=>db.prepare(s).run(...a);
  const routes=new Map();
@@ -116,7 +116,7 @@ export function delivery(store,origin,settings={},request=fetch,createRelay){
     const to=recipients.find(r=>domains.has(r.split('@')[1]));
     if(!to)return res.sendStatus(200);
     const owner=domains.get(to.split('@')[1]),conf=byDomain.get(to.split('@')[1]);
-    if(!conf.receive)return res.sendStatus(200);
+    if(!conf.receive||!mailboxAllowed(owner))return res.sendStatus(200);
     await domainCheck(conf);
     const inbound=await remote(conf,'emails/receiving/'+data.email_id);
     const from=address(String(inbound.from).replace(/^[^<>]*<([^<>]+)>$/,'$1'));
