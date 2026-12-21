@@ -155,3 +155,6 @@ install_story(dest)
 
 from login_security import install as install_security
 install_security(dest)
+
+from protect import install as install_protection
+install_protection(dest)
