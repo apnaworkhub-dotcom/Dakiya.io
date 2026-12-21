@@ -158,3 +158,6 @@ install_security(dest)
 
 from protect import install as install_protection
 install_protection(dest)
+
+from google_return import install as install_google_return
+install_google_return(dest)

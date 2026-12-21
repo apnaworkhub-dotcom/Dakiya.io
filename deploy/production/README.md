@@ -63,3 +63,7 @@ Apply login_security.py after story.py. Rebuild both API and worker from the upd
 ### Password screening and missing pages
 
 On a private copy of the security release, run protect.py and rebuild API and web. Run node password-policy.test.mjs first. This release requires outbound HTTPS to api.pwnedpasswords.com during password creation only. Never log passwords, lookup URLs or responses. Only a five-character SHA-1 prefix is sent for a padded range lookup. The service has no role in login or password storage. An outage asks users to retry. The minimum is 12 characters with a 72-byte maximum for the current bcrypt implementation. Existing credentials remain valid. The custom not-found component retains the HTTP 404 status.
+
+### Google sign-in return
+
+Use google_return.py on a fresh copy of the password screening release. Build API and web together. The callback redirects only to the local dashboard after session creation. A login page with an existing verified customer session returns to the dashboard once, with a loop guard. Errors remain visible. Run node google-return.test.mjs before deployment. Verify a real customer login on the callback host and check the session response before diagnosing any further redirect. Never record callback URLs, codes or cookies.
