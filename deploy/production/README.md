@@ -51,3 +51,11 @@ On a release copy apply mail_design.py, pricing.py and then admin_mail.py. The l
 ## Mobile sign-in and developer playground
 
 Run python3 deploy/production/login_ui.py CANDIDATE on a copy of the admin-only release, then build and smoke-test only the web image. This changes no verification endpoints. Sign-in, confirmation and recovery keep one native one-time-code field behind six visible digits. Keep the Sign in links on narrow screens. The homepage API Playground formats snippets locally. Never request or persist an API key there. The examples read DAKIYA_API_KEY from the developer’s environment.
+
+## Story campaign
+
+Apply story.py to an isolated copy of the mobile login release. Run story.sql once during cutover with ON_ERROR_STOP. All verified active customers can submit. Offers require address-specific consent and are claimed at most once. Check dk_story_notices after rollout. The administrator overview shows the oldest 40 pending stories first. Inspect each link and match the campaign code and disclosure before approving. An X follow is optional and is never checked. Bonus sends use the existing balance after monthly quota and keep the daily cap. Reverting images must preserve the claims and account balances. Run story.test.mjs with PGlite and Zod 3 in an isolated directory.
+
+### Account security
+
+Apply login_security.py after story.py. Rebuild both API and worker from the updated API package and run story.sql before switching images. Only a successful code check returns a five-minute grant, kept in React memory. Use the Google Cloud Web application client type and register the exact callback https://app.dakiya.io/api/auth/google/callback for the production APP_URL. Configure GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in the private runtime environment only. Leave both empty to disable the button. Existing verified customer accounts can link an authoritative Gmail or Workspace identity. Staff and admins keep their current sign-in method. Login alerts use a local GeoLite country lookup via geoip-country. Update the data package regularly. This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.

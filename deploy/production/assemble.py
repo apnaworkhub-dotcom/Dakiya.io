@@ -150,3 +150,8 @@ install_admin_mail(dest)
 print('Preserved application pages',len(list(app.rglob('page.js'))),'plus the root HTML handler')
 from login_ui import install as install_login
 install_login(dest)
+from story import install as install_story
+install_story(dest)
+
+from login_security import install as install_security
+install_security(dest)

@@ -1,0 +1,10 @@
+.dk-story{min-width:0;overflow-wrap:anywhere;border:1px solid #8b7aff66;background-image:linear-gradient(122deg,#7956eb0d,transparent 70%);margin:14px 0}
+.dk-story a,.dk-story summary{color:var(--accent,#5241cf);font-weight:650;cursor:pointer}
+.dk-story summary{padding:10px 0}
+.dk-story ol{padding-inline-start:22px;margin:12px 0 20px;list-style:decimal}
+.dk-story li{margin-bottom:9px;line-height:1.55}
+.dk-story code{font-weight:700;white-space:nowrap;background:#8275fc20;padding:3px 6px;border-radius:6px}
+.dk-story .spread,.dk-story .actions{display:flex;gap:10px;flex-wrap:wrap}
+.dk-story .input{width:100%;margin-top:6px;font-size:16px;min-width:0}
+.dk-story .btn{min-height:42px;white-space:normal}
+.dk-proof{border-top:1px solid var(--line);padding:14px 0}

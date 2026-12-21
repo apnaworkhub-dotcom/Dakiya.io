@@ -250,12 +250,19 @@ html[data-theme=dark] .dns-demo code{color:#68ddbd}
 .dk-builder small{grid-column:1/-1;line-height:1.5}
 #features pre{max-height:330px;overflow:auto}
 @media(max-width:500px){.dk-builder{grid-template-columns:minmax(0,1fr)}}
+</style><style>
+.hero .dev-pill{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:7px 14px;border-radius:24px;color:#4832af;background:#7660ff12;border:1px solid #8b7dfc55;font-size:14px;font-weight:700;line-height:1.5;text-decoration:none}
+.hero .dev-pill code{color:#087760;font:700 15px monospace}
+html[data-theme=dark] .hero .dev-pill{color:#ccc5ff}
+html[data-theme=dark] .hero .dev-pill code{color:#6ee0ca}
+.hero .dev-pill:hover{background:#7660ff28}
+#api-playground{scroll-margin-top:112px}
 </style></head>
 <body>
 <header><a class="logo" aria-label="Dakiya" href="https://dakiya.io/"><svg width="33" height="33" viewBox="0 0 34 34" fill="none" stroke="#5241da" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18a10 10 0 010 20H3zM3 11l13 11L32 5"/><path stroke="#0f927b" d="M15 6l4-4m3 4 4-4"/></svg>DAKIYA</a>
 <nav id="nav"><a class="dk-menu-login" href="https://dakiya.io/login" data-i="signin">Sign in</a><a data-i="products" class="" href="#features">Products</a><a data-i="pricing" class="" href="#plans">Pricing</a><a data-i="docs" class="" href="https://dakiya.io/docs">Docs</a><a data-i="check" class="" href="https://dakiya.io/tools/domain-check">Domain check</a><a style="display:none" class="mobile-login" href="/dashboard" data-i="dash">Dashboard</a></nav>
 <div class="row"><label class="picker"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span id="languageText" aria-hidden="true">EN</span><select data-label="lang" id="language" dir="auto"></select></label><a data-i="signin" class="signin" href="https://dakiya.io/login">Sign in</a><a data-i="dash" class="button primary" href="/dashboard">Dashboard</a><button data-i="menu" id="menu" data-label="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
-<main><div class="hero"><section class="split"><div><div class="eyebrow"><span data-i="api" >Email API</span> · <span data-i="campaigns" >Campaigns</span> · <span data-i="check" >Domain check</span></div>
+<main><div class="hero"><section class="split"><div><a class="dev-pill" href="#api-playground"><code aria-hidden="true">&lt;/&gt;</code><span data-i="developer">Built for developers</span><span aria-hidden="true">↘</span></a>
 <h1><bdi data-i="headline" >One domain.</bdi><br><span data-i="accent" >Every email.</span></h1><p data-i="pitch" class="lead">Send login codes, order updates and newsletters from your domain. Track every delivery in one place.</p><div class="actions"><a data-i="signup" class="button primary" href="https://dakiya.io/signup">Create a free account</a><a data-i="see" class="button" href="#plans">See pricing</a></div><small data-i="limits" >1,000 emails/month · Up to 100/day · No card required</small><a data-i="signin" class="narrowdash" href="https://dakiya.io/login">Sign in</a><a href="#plans" class="pricelead" id="pricelead">Starter · US$5 per month</a></div><div class="world" aria-hidden="true">
 <svg viewBox="0 0 540 500" width="100%">
 <defs>
@@ -484,7 +491,8 @@ const messages={
   "devSubject": "Subject",
   "devFrom": "From",
   "devTo": "To",
-  "devHint": "Preview only. No email is sent. Set DAKIYA_API_KEY on your server."
+  "devHint": "Preview only. No email is sent. Set DAKIYA_API_KEY on your server.",
+  "developer": "Built for developers"
  },
  "hi": {
   "lang": "भाषा",
@@ -594,7 +602,8 @@ const messages={
   "devSubject": "विषय",
   "devFrom": "भेजने वाला",
   "devTo": "प्राप्तकर्ता",
-  "devHint": "सिर्फ़ प्रीव्यू है। ईमेल नहीं भेजा जाएगा। अपने सर्वर पर DAKIYA_API_KEY सेट करें।"
+  "devHint": "सिर्फ़ प्रीव्यू है। ईमेल नहीं भेजा जाएगा। अपने सर्वर पर DAKIYA_API_KEY सेट करें।",
+  "developer": "डेवलपर्स के लिए बनाया गया"
  },
  "es": {
   "lang": "Idioma",
@@ -704,7 +713,8 @@ const messages={
   "devSubject": "Asunto",
   "devFrom": "De",
   "devTo": "Para",
-  "devHint": "Solo vista previa. No se envía ningún correo. Configura DAKIYA_API_KEY en tu servidor."
+  "devHint": "Solo vista previa. No se envía ningún correo. Configura DAKIYA_API_KEY en tu servidor.",
+  "developer": "Diseñado para desarrolladores"
  },
  "pt": {
   "lang": "Idioma",
@@ -814,7 +824,8 @@ const messages={
   "devSubject": "Assunto",
   "devFrom": "De",
   "devTo": "Para",
-  "devHint": "Apenas prévia. Nenhum email será enviado. Configure DAKIYA_API_KEY no servidor."
+  "devHint": "Apenas prévia. Nenhum email será enviado. Configure DAKIYA_API_KEY no servidor.",
+  "developer": "Feito para desenvolvedores"
  },
  "fr": {
   "lang": "Langue",
@@ -924,7 +935,8 @@ const messages={
   "devSubject": "Objet",
   "devFrom": "De",
   "devTo": "À",
-  "devHint": "Aperçu uniquement. Aucun envoi. Configurez DAKIYA_API_KEY sur votre serveur."
+  "devHint": "Aperçu uniquement. Aucun envoi. Configurez DAKIYA_API_KEY sur votre serveur.",
+  "developer": "Pensé pour les développeurs"
  },
  "de": {
   "lang": "Sprache",
@@ -1034,7 +1046,8 @@ const messages={
   "devSubject": "Betreff",
   "devFrom": "Von",
   "devTo": "An",
-  "devHint": "Nur Vorschau. Keine E-Mail wird gesendet. DAKIYA_API_KEY auf dem Server einrichten."
+  "devHint": "Nur Vorschau. Keine E-Mail wird gesendet. DAKIYA_API_KEY auf dem Server einrichten.",
+  "developer": "Für Entwickler gebaut"
  },
  "ar": {
   "lang": "اللغة",
@@ -1144,7 +1157,8 @@ const messages={
   "devSubject": "الموضوع",
   "devFrom": "من",
   "devTo": "إلى",
-  "devHint": "معاينة فقط. لن يتم إرسال بريد. اضبط DAKIYA_API_KEY على الخادم."
+  "devHint": "معاينة فقط. لن يتم إرسال بريد. اضبط DAKIYA_API_KEY على الخادم.",
+  "developer": "مصمم للمطوّرين"
  },
  "zh": {
   "lang": "语言",
@@ -1254,7 +1268,8 @@ const messages={
   "devSubject": "主题",
   "devFrom": "发件人",
   "devTo": "收件人",
-  "devHint": "仅供预览，不发送邮件。请在服务器设置 DAKIYA_API_KEY。"
+  "devHint": "仅供预览，不发送邮件。请在服务器设置 DAKIYA_API_KEY。",
+  "developer": "专为开发者打造"
  },
  "ja": {
   "lang": "言語",
@@ -1364,7 +1379,8 @@ const messages={
   "devSubject": "件名",
   "devFrom": "送信元",
   "devTo": "宛先",
-  "devHint": "プレビューのみです。送信しません。サーバーに DAKIYA_API_KEY を設定してください。"
+  "devHint": "プレビューのみです。送信しません。サーバーに DAKIYA_API_KEY を設定してください。",
+  "developer": "開発者のための設計"
  }
 };
 const {currencies,zones,snapshot}={"currencies":{"AC":"SHP","AD":"EUR","AE":"AED","AF":"AFN","AG":"XCD","AI":"XCD","AL":"ALL","AM":"AMD","AO":"AOA","AR":"ARS","AS":"USD","AT":"EUR","AU":"AUD","AW":"AWG","AX":"EUR","AZ":"AZN","BA":"BAM","BB":"BBD","BD":"BDT","BE":"EUR","BF":"XOF","BG":"EUR","BH":"BHD","BI":"BIF","BJ":"XOF","BL":"EUR","BM":"BMD","BN":"BND","BO":"BOB","BQ":"USD","BR":"BRL","BS":"BSD","BT":"BTN","BV":"NOK","BW":"BWP","BY":"BYN","BZ":"BZD","CA":"CAD","CC":"AUD","CD":"CDF","CF":"XAF","CG":"XAF","CH":"CHF","CI":"XOF","CK":"NZD","CL":"CLP","CM":"XAF","CN":"CNY","CO":"COP","CR":"CRC","CU":"CUP","CV":"CVE","CW":"XCG","CX":"AUD","CY":"EUR","CZ":"CZK","DE":"EUR","DG":"USD","DJ":"DJF","DK":"DKK","DM":"XCD","DO":"DOP","DZ":"DZD","EA":"EUR","EC":"USD","EE":"EUR","EG":"EGP","EH":"MAD","ER":"ERN","ES":"EUR","ET":"ETB","EU":"EUR","FI":"EUR","FJ":"FJD","FK":"FKP","FM":"USD","FO":"DKK","FR":"EUR","GA":"XAF","GB":"GBP","GD":"XCD","GE":"GEL","GF":"EUR","GG":"GBP","GH":"GHS","GI":"GIP","GL":"DKK","GM":"GMD","GN":"GNF","GP":"EUR","GQ":"XAF","GR":"EUR","GS":"GBP","GT":"GTQ","GU":"USD","GW":"XOF","GY":"GYD","HK":"HKD","HM":"AUD","HN":"HNL","HR":"EUR","HT":"HTG","HU":"HUF","IC":"EUR","ID":"IDR","IE":"EUR","IL":"ILS","IM":"GBP","IN":"INR","IO":"USD","IQ":"IQD","IR":"IRR","IS":"ISK","IT":"EUR","JE":"GBP","JM":"JMD","JO":"JOD","JP":"JPY","KE":"KES","KG":"KGS","KH":"KHR","KI":"AUD","KM":"KMF","KN":"XCD","KP":"KPW","KR":"KRW","KW":"KWD","KY":"KYD","KZ":"KZT","LA":"LAK","LB":"LBP","LC":"XCD","LI":"CHF","LK":"LKR","LR":"LRD","LS":"ZAR","LT":"EUR","LU":"EUR","LV":"EUR","LY":"LYD","MA":"MAD","MC":"EUR","MD":"MDL","ME":"EUR","MF":"EUR","MG":"MGA","MH":"USD","MK":"MKD","ML":"XOF","MM":"MMK","MN":"MNT","MO":"MOP","MP":"USD","MQ":"EUR","MR":"MRU","MS":"XCD","MT":"EUR","MU":"MUR","MV":"MVR","MW":"MWK","MX":"MXN","MY":"MYR","MZ":"MZN","NA":"NAD","NC":"XPF","NE":"XOF","NF":"AUD","NG":"NGN","NI":"NIO","NL":"EUR","NO":"NOK","NP":"NPR","NR":"AUD","NU":"NZD","NZ":"NZD","OM":"OMR","PA":"PAB","PE":"PEN","PF":"XPF","PG":"PGK","PH":"PHP","PK":"PKR","PL":"PLN","PM":"EUR","PN":"NZD","PR":"USD","PS":"ILS","PT":"EUR","PW":"USD","PY":"PYG","QA":"QAR","RE":"EUR","RO":"RON","RS":"RSD","RU":"RUB","RW":"RWF","SA":"SAR","SB":"SBD","SC":"SCR","SD":"SDG","SE":"SEK","SG":"SGD","SH":"SHP","SI":"EUR","SJ":"NOK","SK":"EUR","SL":"SLE","SM":"EUR","SN":"XOF","SO":"SOS","SR":"SRD","SS":"SSP","ST":"STN","SV":"USD","SX":"XCG","SY":"SYP","SZ":"SZL","TA":"GBP","TC":"USD","TD":"XAF","TF":"EUR","TG":"XOF","TH":"THB","TJ":"TJS","TK":"NZD","TL":"USD","TM":"TMT","TN":"TND","TO":"TOP","TR":"TRY","TT":"TTD","TV":"AUD","TW":"TWD","TZ":"TZS","UA":"UAH","UG":"UGX","UM":"USD","US":"USD","UY":"UYU","UZ":"UZS","VA":"EUR","VC":"XCD","VE":"VES","VG":"USD","VI":"USD","VN":"VND","VU":"VUV","WF":"XPF","WS":"WST","XK":"EUR","YE":"YER","YT":"EUR","ZA":"ZAR","ZM":"ZMW","ZW":"ZWG"},"zones":{"Europe/Andorra":"AD","Asia/Dubai":"AE","Asia/Kabul":"AF","America/Antigua":"AG","America/Anguilla":"AI","Europe/Tirane":"AL","Asia/Yerevan":"AM","Africa/Luanda":"AO","America/Argentina/Buenos_Aires":"AR","America/Buenos_Aires":"AR","America/Argentina/Cordoba":"AR","America/Cordoba":"AR","America/Argentina/Salta":"AR","America/Argentina/Jujuy":"AR","America/Jujuy":"AR","America/Argentina/Tucuman":"AR","America/Argentina/Catamarca":"AR","America/Catamarca":"AR","America/Argentina/La_Rioja":"AR","America/Argentina/San_Juan":"AR","America/Argentina/Mendoza":"AR","America/Mendoza":"AR","America/Argentina/San_Luis":"AR","America/Argentina/Rio_Gallegos":"AR","America/Argentina/Ushuaia":"AR","Pacific/Pago_Pago":"AS","Europe/Vienna":"AT","Australia/Lord_Howe":"AU","Antarctica/Macquarie":"AU","Australia/Hobart":"AU","Australia/Melbourne":"AU","Australia/Sydney":"AU","Australia/Broken_Hill":"AU","Australia/Brisbane":"AU","Australia/Lindeman":"AU","Australia/Adelaide":"AU","Australia/Darwin":"AU","Australia/Perth":"AU","Australia/Eucla":"AU","America/Aruba":"AW","Europe/Mariehamn":"AX","Asia/Baku":"AZ","Europe/Sarajevo":"BA","America/Barbados":"BB","Asia/Dhaka":"BD","Europe/Brussels":"BE","Africa/Ouagadougou":"BF","Europe/Sofia":"BG","Asia/Bahrain":"BH","Africa/Bujumbura":"BI","Africa/Porto-Novo":"BJ","America/St_Barthelemy":"BL","Atlantic/Bermuda":"BM","Asia/Brunei":"BN","America/La_Paz":"BO","America/Kralendijk":"BQ","America/Noronha":"BR","America/Belem":"BR","America/Fortaleza":"BR","America/Recife":"BR","America/Araguaina":"BR","America/Maceio":"BR","America/Bahia":"BR","America/Sao_Paulo":"BR","America/Campo_Grande":"BR","America/Cuiaba":"BR","America/Santarem":"BR","America/Porto_Velho":"BR","America/Boa_Vista":"BR","America/Manaus":"BR","America/Eirunepe":"BR","America/Rio_Branco":"BR","America/Nassau":"BS","Asia/Thimphu":"BT","Africa/Gaborone":"BW","Europe/Minsk":"BY","America/Belize":"BZ","America/St_Johns":"CA","America/Halifax":"CA","America/Glace_Bay":"CA","America/Moncton":"CA","America/Goose_Bay":"CA","America/Blanc-Sablon":"CA","America/Toronto":"CA","America/Iqaluit":"CA","America/Atikokan":"CA","America/Coral_Harbour":"CA","America/Winnipeg":"CA","America/Resolute":"CA","America/Rankin_Inlet":"CA","America/Regina":"CA","America/Swift_Current":"CA","America/Edmonton":"CA","America/Cambridge_Bay":"CA","America/Inuvik":"CA","America/Vancouver":"CA","America/Creston":"CA","America/Dawson_Creek":"CA","America/Fort_Nelson":"CA","America/Whitehorse":"CA","America/Dawson":"CA","Indian/Cocos":"CC","Africa/Kinshasa":"CD","Africa/Lubumbashi":"CD","Africa/Bangui":"CF","Africa/Brazzaville":"CG","Europe/Zurich":"CH","Africa/Abidjan":"CI","Pacific/Rarotonga":"CK","America/Santiago":"CL","America/Coyhaique":"CL","America/Punta_Arenas":"CL","Pacific/Easter":"CL","Africa/Douala":"CM","Asia/Shanghai":"CN","Asia/Urumqi":"CN","America/Bogota":"CO","America/Costa_Rica":"CR","America/Havana":"CU","Atlantic/Cape_Verde":"CV","America/Curacao":"CW","Indian/Christmas":"CX","Asia/Nicosia":"CY","Asia/Famagusta":"CY","Europe/Prague":"CZ","Europe/Berlin":"DE","Europe/Busingen":"DE","Africa/Djibouti":"DJ","Europe/Copenhagen":"DK","America/Dominica":"DM","America/Santo_Domingo":"DO","Africa/Algiers":"DZ","America/Guayaquil":"EC","Pacific/Galapagos":"EC","Europe/Tallinn":"EE","Africa/Cairo":"EG","Africa/El_Aaiun":"EH","Africa/Asmara":"ER","Africa/Asmera":"ER","Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Africa/Addis_Ababa":"ET","Europe/Helsinki":"FI","Pacific/Fiji":"FJ","Atlantic/Stanley":"FK","Pacific/Chuuk":"FM","Pacific/Truk":"FM","Pacific/Pohnpei":"FM","Pacific/Ponape":"FM","Pacific/Kosrae":"FM","Atlantic/Faroe":"FO","Atlantic/Faeroe":"FO","Europe/Paris":"FR","Africa/Libreville":"GA","Europe/London":"GB","America/Grenada":"GD","Asia/Tbilisi":"GE","America/Cayenne":"GF","Europe/Guernsey":"GG","Africa/Accra":"GH","Europe/Gibraltar":"GI","America/Nuuk":"GL","America/Godthab":"GL","America/Danmarkshavn":"GL","America/Scoresbysund":"GL","America/Thule":"GL","Africa/Banjul":"GM","Africa/Conakry":"GN","America/Guadeloupe":"GP","Africa/Malabo":"GQ","Europe/Athens":"GR","Atlantic/South_Georgia":"GS","America/Guatemala":"GT","Pacific/Guam":"GU","Africa/Bissau":"GW","America/Guyana":"GY","Asia/Hong_Kong":"HK","America/Tegucigalpa":"HN","Europe/Zagreb":"HR","America/Port-au-Prince":"HT","Europe/Budapest":"HU","Asia/Jakarta":"ID","Asia/Pontianak":"ID","Asia/Makassar":"ID","Asia/Jayapura":"ID","Europe/Dublin":"IE","Asia/Jerusalem":"IL","Europe/Isle_of_Man":"IM","Asia/Kolkata":"IN","Asia/Calcutta":"IN","Indian/Chagos":"IO","Asia/Baghdad":"IQ","Asia/Tehran":"IR","Atlantic/Reykjavik":"IS","Europe/Rome":"IT","Europe/Jersey":"JE","America/Jamaica":"JM","Asia/Amman":"JO","Asia/Tokyo":"JP","Africa/Nairobi":"KE","Asia/Bishkek":"KG","Asia/Phnom_Penh":"KH","Pacific/Tarawa":"KI","Pacific/Kanton":"KI","Pacific/Enderbury":"KI","Pacific/Kiritimati":"KI","Indian/Comoro":"KM","America/St_Kitts":"KN","Asia/Pyongyang":"KP","Asia/Seoul":"KR","Asia/Kuwait":"KW","America/Cayman":"KY","Asia/Almaty":"KZ","Asia/Qyzylorda":"KZ","Asia/Qostanay":"KZ","Asia/Aqtobe":"KZ","Asia/Aqtau":"KZ","Asia/Atyrau":"KZ","Asia/Oral":"KZ","Asia/Vientiane":"LA","Asia/Beirut":"LB","America/St_Lucia":"LC","Europe/Vaduz":"LI","Asia/Colombo":"LK","Africa/Monrovia":"LR","Africa/Maseru":"LS","Europe/Vilnius":"LT","Europe/Luxembourg":"LU","Europe/Riga":"LV","Africa/Tripoli":"LY","Africa/Casablanca":"MA","Europe/Monaco":"MC","Europe/Chisinau":"MD","Europe/Podgorica":"ME","America/Marigot":"MF","Indian/Antananarivo":"MG","Pacific/Majuro":"MH","Pacific/Kwajalein":"MH","Europe/Skopje":"MK","Africa/Bamako":"ML","Asia/Yangon":"MM","Asia/Rangoon":"MM","Asia/Ulaanbaatar":"MN","Asia/Hovd":"MN","Asia/Macau":"MO","Pacific/Saipan":"MP","America/Martinique":"MQ","Africa/Nouakchott":"MR","America/Montserrat":"MS","Europe/Malta":"MT","Indian/Mauritius":"MU","Indian/Maldives":"MV","Africa/Blantyre":"MW","America/Mexico_City":"MX","America/Cancun":"MX","America/Merida":"MX","America/Monterrey":"MX","America/Matamoros":"MX","America/Chihuahua":"MX","America/Ciudad_Juarez":"MX","America/Ojinaga":"MX","America/Mazatlan":"MX","America/Bahia_Banderas":"MX","America/Hermosillo":"MX","America/Tijuana":"MX","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY","Africa/Maputo":"MZ","Africa/Windhoek":"NA","Pacific/Noumea":"NC","Africa/Niamey":"NE","Pacific/Norfolk":"NF","Africa/Lagos":"NG","America/Managua":"NI","Europe/Amsterdam":"NL","Europe/Oslo":"NO","Asia/Kathmandu":"NP","Asia/Katmandu":"NP","Pacific/Nauru":"NR","Pacific/Niue":"NU","Pacific/Auckland":"NZ","Pacific/Chatham":"NZ","Asia/Muscat":"OM","America/Panama":"PA","America/Lima":"PE","Pacific/Tahiti":"PF","Pacific/Marquesas":"PF","Pacific/Gambier":"PF","Pacific/Port_Moresby":"PG","Pacific/Bougainville":"PG","Asia/Manila":"PH","Asia/Karachi":"PK","Europe/Warsaw":"PL","America/Miquelon":"PM","Pacific/Pitcairn":"PN","America/Puerto_Rico":"PR","Asia/Gaza":"PS","Asia/Hebron":"PS","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","Atlantic/Azores":"PT","Pacific/Palau":"PW","America/Asuncion":"PY","Asia/Qatar":"QA","Indian/Reunion":"RE","Europe/Bucharest":"RO","Europe/Belgrade":"RS","Europe/Kaliningrad":"RU","Europe/Moscow":"RU","Europe/Simferopol":"UA","Europe/Kirov":"RU","Europe/Volgograd":"RU","Europe/Astrakhan":"RU","Europe/Saratov":"RU","Europe/Ulyanovsk":"RU","Europe/Samara":"RU","Asia/Yekaterinburg":"RU","Asia/Omsk":"RU","Asia/Novosibirsk":"RU","Asia/Barnaul":"RU","Asia/Tomsk":"RU","Asia/Novokuznetsk":"RU","Asia/Krasnoyarsk":"RU","Asia/Irkutsk":"RU","Asia/Chita":"RU","Asia/Yakutsk":"RU","Asia/Khandyga":"RU","Asia/Vladivostok":"RU","Asia/Ust-Nera":"RU","Asia/Magadan":"RU","Asia/Sakhalin":"RU","Asia/Srednekolymsk":"RU","Asia/Kamchatka":"RU","Asia/Anadyr":"RU","Africa/Kigali":"RW","Asia/Riyadh":"SA","Pacific/Guadalcanal":"SB","Indian/Mahe":"SC","Africa/Khartoum":"SD","Europe/Stockholm":"SE","Asia/Singapore":"SG","Atlantic/St_Helena":"SH","Europe/Ljubljana":"SI","Arctic/Longyearbyen":"SJ","Europe/Bratislava":"SK","Africa/Freetown":"SL","Europe/San_Marino":"SM","Africa/Dakar":"SN","Africa/Mogadishu":"SO","America/Paramaribo":"SR","Africa/Juba":"SS","Africa/Sao_Tome":"ST","America/El_Salvador":"SV","America/Lower_Princes":"SX","Asia/Damascus":"SY","Africa/Mbabane":"SZ","America/Grand_Turk":"TC","Africa/Ndjamena":"TD","Indian/Kerguelen":"TF","Africa/Lome":"TG","Asia/Bangkok":"TH","Asia/Dushanbe":"TJ","Pacific/Fakaofo":"TK","Asia/Dili":"TL","Asia/Ashgabat":"TM","Africa/Tunis":"TN","Pacific/Tongatapu":"TO","Europe/Istanbul":"TR","America/Port_of_Spain":"TT","Pacific/Funafuti":"TV","Asia/Taipei":"TW","Africa/Dar_es_Salaam":"TZ","Europe/Kyiv":"UA","Europe/Kiev":"UA","Africa/Kampala":"UG","Pacific/Midway":"UM","Pacific/Wake":"UM","America/New_York":"US","America/Detroit":"US","America/Kentucky/Louisville":"US","America/Louisville":"US","America/Kentucky/Monticello":"US","America/Indiana/Indianapolis":"US","America/Indianapolis":"US","America/Indiana/Vincennes":"US","America/Indiana/Winamac":"US","America/Indiana/Marengo":"US","America/Indiana/Petersburg":"US","America/Indiana/Vevay":"US","America/Chicago":"US","America/Indiana/Tell_City":"US","America/Indiana/Knox":"US","America/Menominee":"US","America/North_Dakota/Center":"US","America/North_Dakota/New_Salem":"US","America/North_Dakota/Beulah":"US","America/Denver":"US","America/Boise":"US","America/Phoenix":"US","America/Los_Angeles":"US","America/Anchorage":"US","America/Juneau":"US","America/Sitka":"US","America/Metlakatla":"US","America/Yakutat":"US","America/Nome":"US","America/Adak":"US","Pacific/Honolulu":"US","America/Montevideo":"UY","Asia/Samarkand":"UZ","Asia/Tashkent":"UZ","Europe/Vatican":"VA","America/St_Vincent":"VC","America/Caracas":"VE","America/Tortola":"VG","America/St_Thomas":"VI","Asia/Ho_Chi_Minh":"VN","Asia/Saigon":"VN","Pacific/Efate":"VU","Pacific/Wallis":"WF","Pacific/Apia":"WS","Asia/Aden":"YE","Indian/Mayotte":"YT","Africa/Johannesburg":"ZA","Africa/Lusaka":"ZM","Africa/Harare":"ZW","Asia/Dacca":"BD"},"snapshot":{"date":"2026-12-19","rates":{"USD":1,"SHP":0.78304347,"EUR":0.93743737,"AED":3.6725,"AFN":66.96507763,"XCD":2.69996569,"ALL":83.3596112,"AMD":358.24098913,"AOA":926.38382797,"ARS":1628.8643111,"AUD":1.54792592,"AWG":1.79,"AZN":1.70103582,"BAM":1.83346813,"BBD":2,"BDT":124.86659294,"XOF":614.91860438,"BHD":0.376,"BIF":3019.20813903,"BMD":1,"BND":1.30215433,"BOB":11.72950416,"BRL":5.66974078,"BSD":1,"BTN":92.43495976,"NOK":10.00728094,"BWP":14.44154427,"BYN":3.04899254,"BZD":2.01456748,"CAD":1.44280632,"CDF":2300.55976436,"XAF":614.91860438,"CHF":0.86898725,"NZD":1.86775233,"CLP":1010.96251335,"CNY":6.70570487,"COP":3437.27504018,"CRC":441.89372272,"CUP":24.09688851,"CVE":103.3712187,"XCG":1.80021923,"CZK":22.95759474,"DJF":178.28915908,"DKK":7.0083907,"DOP":61.56900524,"DZD":140.21817309,"EGP":54.28642848,"MAD":10.34447707,"ERN":15,"ETB":162.23113034,"FJD":2.33971547,"FKP":0.78304347,"GBP":0.78304347,"GEL":2.58460257,"GHS":11.99837692,"GIP":0.78304347,"GMD":73.97776968,"GNF":8993.86124149,"GTQ":7.65667712,"GYD":209.75661525,"HKD":7.83531253,"HNL":26.93453328,"HTG":131.42302028,"HUF":343.17857609,"IDR":18420.77728989,"ILS":3.32079265,"INR":92.43495976,"IQD":1515.52075257,"IRR":2033490.26623379,"ISK":127.8131976,"JMD":158.46824292,"JOD":0.709,"JPY":161.79542146,"KES":130.84275056,"KGS":87.45528693,"KHR":4087.05251754,"KMF":461.18895329,"KPW":900.5126121,"KRW":1344.07572328,"KWD":0.31270455,"KYD":0.83240004,"KZT":464.06722031,"LAK":22654.45692547,"LBP":90005.06392034,"LKR":333.35205204,"LRD":162.06311748,"ZAR":17.75780496,"LYD":6.55883153,"MDL":18.63675535,"MGA":4640.43886679,"MKD":57.68924041,"MMK":2100.16784319,"MNT":3624.35063771,"MOP":8.0703719,"MRU":41.19063613,"MUR":47.19349663,"MVR":15.40862143,"MWK":1740.0154851,"MXN":20.12109098,"MYR":4.18469238,"MZN":63.86638798,"NAD":17.75780496,"XPF":111.86603451,"NGN":1392.86101756,"NIO":36.90876935,"NPR":147.96526183,"OMR":0.38528818,"PAB":1,"PEN":3.47401664,"PGK":4.56857319,"PHP":64.17577278,"PKR":276.17057509,"PLN":4.15301313,"PYG":6278.04413318,"QAR":3.64,"RON":5.01158957,"RSD":110.42452642,"RUB":83.27644812,"RWF":1481.75394626,"SAR":3.75,"SBD":8.21494918,"SCR":14.62400009,"SDG":600.16438502,"SEK":10.54123159,"SGD":1.30215433,"SLE":23.74508079,"SOS":552.51370521,"SRD":37.57968711,"SSP":6047.13372854,"STN":22.95466183,"SYP":13009.40080785,"SZL":17.75780496,"THB":34.26293816,"TJS":9.2520099,"TMT":3.51011288,"TND":3.09161223,"TOP":2.4518638,"TRY":51.38380633,"TTD":6.78348081,"TWD":33.11840508,"TZS":2784.30465931,"UAH":45.23616022,"UGX":4325.14095138,"UYU":41.53844594,"UZS":12168.46605232,"VES":941.72432137,"VND":26133.97736363,"VUV":122.78100034,"WST":2.85506086,"YER":236.56013708,"ZMW":22.15344979,"ZWG":26.59356282}}};
@@ -1558,6 +1574,7 @@ function render(){
   showProduct(product);chart(range);prices();
 }
 group('.switch',chart);group('.tabs',showProduct);
+q('.dev-pill').onclick=()=>all('.tabs button')[0].click();
 group('#period',i=>{period=i;prices()});
 q('#language').onchange=e=>{language=e.target.value;setting('language',language);render()};
 q('#currency').onchange=e=>{currency=e.target.value;setting('currency',currency);prices()};

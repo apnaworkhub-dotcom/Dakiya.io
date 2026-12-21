@@ -1,0 +1,24 @@
+.dk-recover.auth{min-height:100svh;height:auto;display:flex;padding:clamp(12px,4vw,48px);align-items:flex-start;overflow:visible}
+.dk-recover .auth-card{width:min(100%,470px);min-width:0;margin:auto}
+.dk-recover .auth-card .body{padding:clamp(18px,5vw,34px);display:grid;grid-template-columns:minmax(0,1fr);gap:19px;overflow-wrap:anywhere}
+.dk-recover .brand{color:var(--ink);justify-self:start;padding:0}
+.dk-recover .spread{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+.dk-process,.dk-eyebrow{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.dk-process>div{display:flex;gap:6px;margin-top:10px}
+.dk-process i{background:var(--line-2);height:4px;flex:1;border-radius:4px}
+.dk-process i[data-active=true]{background:var(--accent)}
+body .auth-form h1{font-size:clamp(25px,5vw,33px);line-height:1.16;letter-spacing:-.042em;margin:0 0 9px;text-wrap:balance}
+body .auth-form .muted{line-height:1.55}
+body .auth-form .input{border-radius:12px;min-height:48px}
+body .auth-form .input:focus{outline:2px solid var(--accent);outline-offset:2px}
+body .auth-form .btn.google{background:#fff;color:#1f1f1f;border:1px solid #b8bfd1;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;font:500 16px Arial,sans-serif;box-shadow:0 2px 5px #1617460a}
+body .auth-form .btn.google:hover{background:#f3f6ff;border-color:#838ead}
+.dk-eyebrow{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.dk-eyebrow:before{content:"";width:16px;height:3px;border-radius:4px;background:var(--accent)}
+.dk-access .auth-box{box-shadow:0 28px 72px -30px #2d227a45,0 4px 14px #33316b09}
+@media(max-width:560px){
+body .dk-access .dk-entry main{min-width:0;padding-inline:0}
+body .dk-access .auth-box{padding:clamp(16px,5vw,24px);border-radius:20px}
+body .auth-form{min-width:0;overflow-wrap:anywhere;gap:16px}
+body .auth-form .btn[type=submit]{min-height:48px}
+}
