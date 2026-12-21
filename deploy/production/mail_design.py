@@ -43,6 +43,7 @@ def install(dest):
         if src.read_bytes()[:8]!=b'\x89PNG\r\n\x1a\n':
             raise ValueError('Invalid artwork '+name)
         shutil.copyfile(src,art/src.name)
+    shutil.copyfile(art/"offer.png",art/"story.png")
     tpl.write_text(rendered)
     lifecycle.write_text(new_life)
     print('System messages use mail-v4. Customer templates and existing settings preserved.')
