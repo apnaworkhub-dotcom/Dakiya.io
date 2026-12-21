@@ -11,7 +11,7 @@ create table suppressions(email text);create table newsletter_optouts(email text
 insert into users(email) select n||'@example.org' from generate_series(1,5)n;
 insert into dakiya_mail_choices select id,email,email!='1@example.org' from users;
 insert into suppressions values('2@EXAMPLE.ORG');insert into newsletter_optouts values('3@example.org');
-update users set email_verified=false where email='4@example.org';`+read('story.sql'));
+update users set email_verified=false where email='4@example.org';`+read('story.sql')+"create table emails(to_addrs text[],subject text);"+read('follow.sql'));
 const sent=[],noop=()=>{},actions={};
 const ctx={r:{post:(path,...args)=>actions[path]=args.at(-1)},limiter:noop,accountLimiter:noop,wrap:f=>f,creds:z.object({email:z.string(),password:z.string().min(8)}),code:z.string(),HttpError:Error,one,q,run:q,sha256:v=>createHash('sha256').update(v).digest('hex'),randomToken:n=>randomBytes(n).toString('base64url'),hashPassword:s=>'new'+s,useCode:async(_,p,c)=>assert.equal(c,'123456'),forgetDevices:noop,trustDevice:noop,recordLogin:noop,setSession:noop,securityMail:()=>sent.push('reset'),enqueueLifecycle:async a=>sent.push(a),unsubUrl:noop,z};
 const notify=Function(...Object.keys(ctx),read('reset.inc')+read('story_notice.inc')+';return sendStoryOffers')(...Object.values(ctx));

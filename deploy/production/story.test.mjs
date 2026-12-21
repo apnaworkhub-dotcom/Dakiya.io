@@ -12,6 +12,7 @@ await db.exec("create table users(id uuid primary key default gen_random_uuid(),
 const user=role=>one("insert into users(role) values($1) returning *",[role]);
 const old=await user('user');
 await db.exec(sql('story.sql'));
+await db.exec("create table emails(to_addrs text[],subject text);update users set email='original@example.org';insert into emails values(array['original@example.org'],'Tag Dakiya and earn 3,000 free email sends');"+sql('follow.sql'));
 const admin=await user('admin'),a=await user('user'),b=await user('user'),staff=await user('staff');
 await db.exec(sql('story.sql'));
 async function call(user,body,review=false){
@@ -24,8 +25,14 @@ assert.equal((await call(old)).data.balance,45);
 assert.equal((await call(a,undefined,true)).code,403);
 assert.equal((await call(staff,undefined,true)).code,403);
 assert.equal((await call(a,{...entry,link:'https://x.com.evil.com/demo/status/123456'})).code,400);
+assert.equal((await call(old)).data.required,false);
+assert.equal((await call(a)).data.required,true);
+assert.equal((await call(a,entry)).code,400);
+Object.assign(entry,{x:'demo',ig:'test',followed:true,tagged:true});
+assert.equal((await call(a,{...entry,x:'other'})).code,400);
+assert.equal((await call(a,{...entry,tagged:false})).code,400);
 assert.equal((await call(a,entry)).data.state,'pending');
-assert.equal((await call(b,{...entry,link:'https://twitter.com/Other/status/123456'})).code,409);
+assert.equal((await call(b,{...entry,link:'https://twitter.com/demo/status/123456'})).code,409);
 const decision=async()=>({id:(await call(admin,null,true)).data.rows[0].id,decision:'approved',note:''});
 const first=await decision();
 assert.equal((await call(admin,{...first,decision:'revise',note:'Update story'},true)).code,200);
@@ -33,9 +40,15 @@ assert.equal((await call(a)).data.balance,45);
 assert.equal((await call(a,{...entry,link:'https://www.instagram.com/stories/test/123456/'})).code,200);
 assert.equal((await call(admin,first,true)).code,409);
 const approve=await decision();
+for(const key of ['checkedX','checkedIg','checkedTag']){
+ assert.equal((await call(admin,{...approve,checkedX:true,checkedIg:true,checkedTag:true,[key]:false},true)).code,409);
+}
+Object.assign(approve,{checkedX:true,checkedIg:true,checkedTag:true});
 const res=await Promise.all([call(admin,approve,true),call(admin,approve,true)]);
 assert.deepEqual(res.map(x=>x.code).sort(),[200,409]);
 assert.equal((await call(a)).data.balance,3045);
 assert.equal((await call(a,entry)).code,409);
 console.log('Eligibility, duplicate, access, invalid URLs, resubmission and one-time +3000 verified');
+assert.equal((await call(old,{link:'https://x.com/original/status/999999',disclosed:true})).code,200);
+assert.equal((await call(admin,await decision(),true)).code,200);
 await db.close();

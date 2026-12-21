@@ -1,0 +1,8 @@
+.dk-story .dk-social{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}
+.dk-story .dk-social a{display:flex;align-items:center;gap:12px;padding:13px 16px;color:white!important;background:linear-gradient(115deg,#090e23,#15488e);font:700 15px/1.3 system-ui;border-radius:15px;box-shadow:inset 0 0 0 1px #ffffff30,0 4px 10px #151d4a1f;text-decoration:none}
+.dk-story .dk-social a+a{background:linear-gradient(112deg,#a93412 0%,#c81755 34%,#8f22b6 75%,#612fd3)}
+.dk-social img{flex:none}
+.dk-story .dk-social a small{display:block;color:#fff;font-size:13px;font-weight:500;margin-top:2px}
+.dk-social a span:last-child{margin-inline-start:auto;font-size:19px}
+.dk-story .dk-social a:hover{filter:brightness(1.09)}
+.dk-story .dk-social a:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
