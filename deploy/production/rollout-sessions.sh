@@ -55,7 +55,7 @@ echo '2/4 Testing API'
 printf 'FROM dakiya-api:before-%s\nUSER root\nCOPY package.json ./\nRUN npm install --ignore-scripts --omit=dev --no-audit --no-fund\nCOPY src/ ./src/\nUSER node\n' "$ts" |
   docker build --pull=false -t "dakiya-api:login-$ts" -f - "$stage/api" >>"$log" 2>&1
 docker run --rm --network none --env-file .env "dakiya-api:login-$ts" node --input-type=module -e "import './src/routes/auth.js';process.exit(0)" >>"$log" 2>&1
-docker run --rm --network none -v "$here:/tests:ro" "dakiya-api:login-$ts" node /tests/sessions.test.mjs >>"$log" 2>&1
+docker run --rm --network none -v "$here/sessions.test.mjs:/app/sessions.test.mjs:ro" "dakiya-api:login-$ts" node /app/sessions.test.mjs >>"$log" 2>&1
 step=web
 echo '3/4 Building web and checking routes'
 docker build --build-arg NEXT_PUBLIC_APP_NAME="$(docker exec dakiya-api-1 printenv APP_NAME)" -t "dakiya-web:login-$ts" "$stage/web" >>"$log" 2>&1
