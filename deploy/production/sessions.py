@@ -14,7 +14,7 @@ j=s.index('export const clearSession',i)
 s=s[:i]+(base/'sessions.inc').read_text()+s[j:]
 i=s.index('if (config.ipLock && payload.net')
 s=s[:i]+s[s.index('const user = await loadUser(payload.uid);',i):]
-p.write_text(sub(s,'delete user.pv;','await checkSession(req,user,payload,token);\n  delete user.pv;'))
+p.write_text(sub(s,'const user = await loadUser(payload.uid);','const user = await loadUser(payload.uid); if(user)await checkSession(req,user,payload,token);'))
 p=lib.parent/'routes/auth.js'
 s=sub(p.read_text(),'checkPassword, clearSession,','checkPassword, endSession,')
 s=sub(s,"r.post('/auth/logout', (req, res) => { clearSession(res); res.json({ ok: true }); });","""r.post('/auth/logout', wrap(async (req,res)=>{
